@@ -19,6 +19,7 @@
 - 本人の再起動は語彙・学習値を保持。ホスト例は初回8→再開10tick、明示的な `--new` のときだけ別ID/年齢0。死亡台帳を先に保存する。頭脳単独では台帳を隠す不正ホストの古い生存checkpointを識別できない。認証済みsnapshotを提供するという主張ではない。
 - 346テスト成功、Ruff check/format成功、mypy52ソース成功。旧Rustの24テストと共通1,350遷移対照を維持。旧APIは本人復元のphase表示以外の数値を保持する。
 - macOS/Windows × Python3.12/3.13とRust対照の全5CIジョブ成功。コード固定commit `cbcc50831a203db4526c39e6a0c0dc52277cc565`、[run51519483235](https://github.com/haruhiro907/kodama/actions/runs/51519483235)、証拠 `results/v03/ci.json`。以後の変更は研究スクリプト・結果・文書だけである。
+- 結果・研究コード込みのcommit `ddbdbb2` でも全5ジョブ成功。[run51521620431](https://github.com/haruhiro907/kodama/actions/runs/51521620431)、証拠 `results/v03/ci-evaluation.json`。その後はCI記録と文書だけを更新した。
 - wheelは52個の本番Pythonソースとメタデータのみ。検査器はファイル集合とソース本文を照合し、知識・重み・研究snapshotの混入を拒否する。研究結果はリポジトリの研究領域にだけ保存し、本番wheelには入れない。
 
 ## 選定と再現性
@@ -127,7 +128,7 @@ A→B→Aの二択好み、900経験、5%誤feedback、未練習文脈Y保持を
 
 | 学習器 | 累積後悔 | Bへの回復 | Aへの再回復 | 未練習文脈保持 |
 |---|---:|---:|---:|---:|
-| fixed | 1173.0 | 0/10未回復 | 0/10未回復 | 0% |
+| fixed | 1173.0 | 10/10未回復 | 10/10未回復 | 0% |
 | Bandit | 144.0 | 53.5 | 77.3 | 100% |
 | retention Bandit | 131.6 | 51.1 | 70.4 | 100% |
 | diagonal LinUCB | 360.2 | 93.9 | 233.7 | 100% |
