@@ -42,8 +42,11 @@ observeで検証済み観測と異常スコアを更新する。tickで代謝と
 ## 実行
 
 ```sh
+cd kodama-brain
 python3.12 -m venv .venv
-# Windowsは .venv\Scripts\python、macOSは .venv/bin/python
+source .venv/bin/activate
+# Windows: py -3.12 -m venv .venv
+# 続いて .venv\Scripts\Activate.ps1
 python -m pip install -e '.[dev]'
 python -m pytest
 ruff check src tests examples experiments
@@ -56,3 +59,12 @@ python examples/ui_client.py
 研究比較は `python experiments/benchmark.py 新しい結果名 --split dev --steps 400 --profiles KCE-5-Python KCE-6-completion`。既存の結果名は拒否される。`experiments/benchmarks/parity.py RustCLIのパス` で数値許容1e-10の共通入力比較。旧Rustは `cargo build --release --manifest-path legacy/rust/Cargo.toml` で再構築できる。研究用の文章・重みをsrcへコピーしない。
 
 実際の最終評価は先にEVALUATION_PLAN.mdとselection-v02.jsonを固定してから行う。観測済みのseedは次の改良の最終評価に使わない。UI統合はAPI.mdの手順とexamples/ui_client.pyを参照する。実行するのは安全なホストであり、頭脳はintentを返すだけ。
+
+
+## 今回の結果を確認する
+
+`python experiments/analyze_v02.py` は保存済み1540試行からsummary-v02.json/CSVと図を再生成する。生試行は再実行しない。seedごとの標準偏差と全条件の集計を出す。描画キャッシュの書込先が必要なら `MPLCONFIGDIR` を書込可能な一時フォルダへ設定する。
+
+個別実験の入口はlanguage_eval.py（独立文の経験数曲線）、grounding_eval.py（cue評価前後）、adaptation_eval.py（好み反転）、prediction_eval.py（1/3/5段MSE）、immune_eval.py（本番検知器）、crisis_eval.py（新生危機）、performance_eval.py（別プロセスCPU/RSS/P95）。保存済みの生データは上書きしない。新しい生実験は別の結果名・別の未使用seedを選び、固定出力名の個別スクリプトはコピーして出力先を新規名へ変更する。parityは既存結果と一致するかを照合し、不一致時は上書きせず停止する。
+
+最終source hashからの差分はpost-evaluation-typecheck.jsonに記載した型注釈とデモのJSON escapingのみ。benchmark.pyのverify_frozen_sourcesがこの明示的な差分だけを受理する。それ以外を変えたモデルは新たな評価計画・選定・未使用holdoutを用意する。

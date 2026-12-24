@@ -28,7 +28,7 @@ Python3.12パッケージ、共通Pydantic型、既存JSON APIと任意のversio
 
 ローカル273テスト、Ruff check/format、mypy39ファイル、1350遷移のRust対照、別プロセスUI例を通過。Rust保存物はmanifestの全hashが一致。
 
-初回821d418をtaiseiへpush。macOS Python3.12/3.13の全CI成功、Windows両版は273件目を追加する前の272テストと静的検査に成功したが、デモのcp1252出力で失敗。Rustは24テスト・build・1350遷移比較を通過したが結果フォルダ未作成で最後の保存に失敗。JSON ASCII escaping、保存先作成/既存結果不変の照合へ修正。Windows文字コードの回帰テストを追加。修正版CIの最終確認待ち。
+初回821d418をtaiseiへpush。macOS Python3.12/3.13の全CI成功、Windows両版は273件目を追加する前の272テストと静的検査に成功したが、デモのcp1252出力で失敗。Rustは24テスト・build・1350遷移比較を通過したが結果フォルダ未作成で最後の保存に失敗。JSON ASCII escaping、保存先作成/既存結果不変の照合へ修正。Windows文字コードの回帰テストを追加。修正版a113cbeのCIはmacOS/Windows × Python3.12/3.13の4ジョブとRust対照の計5ジョブすべて成功。各Pythonジョブ273テスト、Ruff/mypy、寿命デモ、UI別プロセス例を通過。Rust24テスト・release build・共通1350遷移も成功。結果のジョブ一覧はexperiments/results/ci-v02.json。
 
 最終評価後のソース差分はIPCの型注釈とデモのJSON表記のみ。post-evaluation-typecheck.jsonにhash/diffを記録。認知機構と選定設定は据え置き。使用済みholdoutを調整に再利用していない。
 
@@ -37,3 +37,5 @@ Python3.12パッケージ、共通Pydantic型、既存JSON APIと任意のversio
 完全なSMDP/Options学習、食料探索→接近→摂食の学習階層、Thompson Sampling/SARSA(λ)/Dyna-Q、校正済み確率世界モデル、SVD/オンライン分散表現、意味理解、骨import、言語統計全体の忘却、実ユーザー自然さ評価、実UI担当者とのOS統合。すべての遺伝子の効果が接続済みではない。Windows実機・常駐CPU・最悪メモリは未検証。
 
 次回はこの記録とEXPERIMENT_REPORT.md、selection-v02.jsonを読む。最終に使ったseedを新モデルの最終に再利用しない。Rust保存物を改変しない。
+
+配布wheelをローカルで構築し、39ソースモジュールを収録し実験データ/legacy/testsを含まないことを確認。最後の追記は資料と検証記録のみ。次の研究課題はEXPERIMENT_REPORT.md末尾に列挙。

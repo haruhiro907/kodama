@@ -139,7 +139,7 @@ P95≤10ms/RSS≤100MBはこの典型試行では満たした。全評価tickを
 
 禁止能力はhard policyで学習値から解除できない。頭脳の出力はActionIntentのみで、ファイルの移動/削除/OS実行は行わない。snapshotは本人の信頼済みローカルデータで、公開boneは明示的に許可した項目に限定する。OS sandboxや認証済みsnapshotを提供したという意味ではない。
 
-JSON LinesとPythonAPI、UI側timeout例を提供。既存v0.1 JSON契約を維持し、version/idを任意追加。別担当者のharuhiroブランチのWindows UI prototypeは別APIであり、直接差替えを確認したものではない。初回CIではWindows demoのcp1252出力と、まだ結果ディレクトリのないRust parityの保存で失敗。ASCII JSON出力と保存先の処理を修正し再検証する。CI最終状況はPROGRESS.mdに記録する。
+JSON LinesとPythonAPI、UI側timeout例を提供。既存v0.1 JSON契約を維持し、version/idを任意追加。別担当者のharuhiroブランチのWindows UI prototypeは別APIであり、直接差替えを確認したものではない。初回CIではWindows demoのcp1252出力と、まだ結果ディレクトリのないRust parityの保存で失敗。ASCII JSON出力と保存先の処理を修正し再検証する。修正版a113cbeではmacOS/Windows × Python3.12/3.13の4ジョブとRust対照の全5ジョブが成功。各Pythonジョブ273テスト・静的検査・デモ・UI例、Rust24テスト・build・1350遷移を確認した。これはGitHub runnerでの互換性確認であり、担当者の実PC/UIの統合確認ではない。CI一覧はci-v02.json、進捗はPROGRESS.md。
 
 ## 目標の判定と次の研究
 
