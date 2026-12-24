@@ -75,6 +75,14 @@ class CreatureConfig(Contract):
     detector: Literal["ewma", "window", "online_z"] = "ewma"
     language_mode: Literal["legacy", "ppm"] = "legacy"
     grounding_mode: Literal["legacy", "reward", "cooccurrence"] = "legacy"
+    purpose: Literal["production", "research"] = "production"
+    goal_policy: bool = False
+    belief_policy: bool = False
+    context_grounding: bool = False
+    concept_learning: bool = False
+    sleep_replay: bool = False
+    adaptive_world: bool = False
+    adaptive_horizon: bool = False
     vocabulary_replacement: bool = False
     use_world_model: bool = True
     use_curiosity: bool = True

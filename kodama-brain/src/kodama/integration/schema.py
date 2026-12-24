@@ -17,10 +17,12 @@ from kodama.core.contracts import (
     Observation,
     UserInteraction,
 )
+from kodama.lifecycle.identity import LifeIdentity
 
 
 def contract_schema() -> dict:
     types = (
+        LifeIdentity,
         CreatureConfig,
         Genome,
         CreatureState,
@@ -37,5 +39,5 @@ def contract_schema() -> dict:
     definitions: dict[str, Any] = {model.__name__: (model, ...) for model in types}
     contract = create_model("KCEContract", **definitions)
     schema = contract.model_json_schema()
-    schema["$id"] = "https://kodama.local/schemas/kce-v0.2.json"
+    schema["$id"] = "https://kodama.local/schemas/kce-v0.3.json"
     return schema

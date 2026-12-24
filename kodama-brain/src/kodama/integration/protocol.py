@@ -10,26 +10,55 @@ from kodama.core.contracts import ActionResult, AuthorizedText, Observation, Use
 from kodama.engine import CognitiveEngine
 from kodama.persistence.snapshot import jsonable
 
-PROTOCOL_VERSION = "0.2"
+PROTOCOL_VERSION = "0.3"
 MAX_REQUEST_BYTES = 2 * 1024 * 1024
 
 
 class Protocol:
     def __init__(self):
-        self.engine = CognitiveEngine()
+        self.engine = CognitiveEngine.birth()
+        self.deceased_ids: set[str] = set()
+        self.used_ids: set[str] = set()
 
     def request(self, request: dict[str, Any]) -> dict[str, Any]:
         """旧{method,data}は受理。version付き要求には同じversionとidを返す。"""
         try:
-            if request.get("protocol_version", PROTOCOL_VERSION) not in ("0.1", "0.2"):
+            if request.get("protocol_version", PROTOCOL_VERSION) not in ("0.1", "0.2", "0.3"):
                 raise ValueError("未対応のprotocol_version")
             method = request["method"]
             argument: Any = request.get("data")
             result: Any
             engine = self.engine
-            if method == "initialize":
-                self.engine = CognitiveEngine(CreatureConfig.model_validate(argument))
+            if engine.cognition.life.phase != "NEWBORN":
+                self.used_ids.add(engine.config.instance_id)
+            if not engine.get_state().alive:
+                self.deceased_ids.add(engine.config.instance_id)
+            if method in ("initialize", "birth"):
+                config = CreatureConfig.model_validate(argument)
+                if config.instance_id in self.deceased_ids or config.instance_id in self.used_ids:
+                    raise ValueError("同一IDの再誕生はできない。本人復元を使用する")
+                self.engine = CognitiveEngine.birth(config)
+                self.used_ids.add(config.instance_id)
                 result = self.engine.get_state()
+            elif method == "restore":
+                if not isinstance(argument, dict) or set(argument) != {"config", "snapshot"}:
+                    raise ValueError("restoreにはconfigとsnapshotが必要")
+                config = CreatureConfig.model_validate(argument["config"])
+                restored = CognitiveEngine.restore(
+                    json.dumps(argument["snapshot"], allow_nan=False).encode(),
+                    config,
+                    deceased_ids=frozenset(self.deceased_ids),
+                )
+                self.engine = restored
+                self.used_ids.add(config.instance_id)
+                result = self.engine.get_state()
+            elif method == "learn_bone":
+                if not isinstance(argument, dict) or set(argument) != {"source_id", "bone"}:
+                    raise ValueError("骨学習にはsource_idとboneが必要")
+                engine.learn_bone(argument["source_id"], argument["bone"])
+                result = None
+            elif method == "get_cognition":
+                result = engine.get_cognition()
             elif method == "observe":
                 engine.observe(Observation.model_validate(argument))
                 result = None

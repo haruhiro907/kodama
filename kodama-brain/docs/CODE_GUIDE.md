@@ -1,6 +1,6 @@
 # コードの読み方
 
-最初に `examples/basic_life.py`、`core/contracts.py`、`engine.py` の順で読む。新生設定は `config.py`、数式の対応はALGORITHMS.mdにある。
+最初に `NEWBORN_SPEC.md`、`examples/basic_life.py`、`core/contracts.py`、`engine.py` の順で読む。新生設定は `config.py`、数式の対応はALGORITHMS.mdにある。
 
 | ファイル | 責務 |
 |---|---|
@@ -61,10 +61,34 @@ python examples/ui_client.py
 実際の最終評価は先にEVALUATION_PLAN.mdとselection-v02.jsonを固定してから行う。観測済みのseedは次の改良の最終評価に使わない。UI統合はAPI.mdの手順とexamples/ui_client.pyを参照する。実行するのは安全なホストであり、頭脳はintentを返すだけ。
 
 
-## 今回の結果を確認する
+## v0.2の保存済み結果を確認する
 
 `python experiments/analyze_v02.py` は保存済み1540試行からsummary-v02.json/CSVと図を再生成する。生試行は再実行しない。seedごとの標準偏差と全条件の集計を出す。描画キャッシュの書込先が必要なら `MPLCONFIGDIR` を書込可能な一時フォルダへ設定する。
 
 個別実験の入口はlanguage_eval.py（独立文の経験数曲線）、grounding_eval.py（cue評価前後）、adaptation_eval.py（好み反転）、prediction_eval.py（1/3/5段MSE）、immune_eval.py（本番検知器）、crisis_eval.py（新生危機）、performance_eval.py（別プロセスCPU/RSS/P95）。保存済みの生データは上書きしない。新しい生実験は別の結果名・別の未使用seedを選び、固定出力名の個別スクリプトはコピーして出力先を新規名へ変更する。parityは既存結果と一致するかを照合し、不一致時は上書きせず停止する。
 
 最終source hashからの差分はpost-evaluation-typecheck.jsonに記載した型注釈とデモのJSON escapingのみ。benchmark.pyのverify_frozen_sourcesがこの明示的な差分だけを受理する。それ以外を変えたモデルは新たな評価計画・選定・未使用holdoutを用意する。
+
+## v0.3を読む順序
+
+まずNEWBORN_SPEC.mdとtests/test_newborn_v03.pyで「初期知識なし」と復元の境界を確認する。次にcognition/decision.py、development.py、goals.py、belief.py、social/context_grounding.pyの順に読む。engine.pyはAPI/時間/結果の調停で、具体的な目的選択と実行説明はdecision.pyに分けた。
+
+| 追加ファイル | 責務 |
+|---|---|
+| lifecycle/identity.py | 5状態と研究由来、経験イベント数 |
+| lifecycle/factory.py | 本人/研究復元、旧形式の明示移行、死亡台帳照合 |
+| lifecycle/inheritance.py | 公開骨を出生後の文字学習に変換 |
+| cognition/development.py | 独立スイッチと学習後フック・知識量監査 |
+| cognition/decision.py | 一回の選択、TD、intent、全候補の説明 |
+| cognition/goals.py | 目的選択、終了、目的内TD、SMDP |
+| cognition/belief.py | 観測reliability、矛盾、時間減衰、再探索価値 |
+| social/context_grounding.py | 文脈と結果を持つcue関連・信頼度 |
+| cognition/concepts.py | 生理deltaのオンラインprototype |
+| learning/replay.py | 本人の有限記憶の睡眠再生 |
+| world_model/adaptive.py | 対象別EMA残差と不確実性 |
+| persistence/development_validation.py | 新snapshotの由来・次元・容量の検証 |
+| examples/persistent_life.py | UI/ホスト側の本人再開と死亡台帳。頭脳と分離 |
+
+`purpose` はproduction/research、`goal_policy`/`belief_policy`/`context_grounding`/`concept_learning`/`sleep_replay`/`adaptive_world`/`adaptive_horizon` は独立スイッチ。既存呼出の挙動を維持するため、CreatureConfigの追加スイッチは既定false。採用候補の未学習設定だけをexperiments/configsへ保存する。
+
+研究の入口はexperiments/v03/benchmark.py。結果名は毎回新規にし、最終seedはselection.jsonとソースhashを固定した後だけ使う。grounding.pyは可行候補内の指示推定と実選択を分け、goals.pyは共通外部目的と計画価値の除去、continual.pyはA→B→A、mechanisms.pyはbelief/概念/語彙保持、check_wheel.pyは配布知識混入を検証する。比較目的で研究個体の状態を制御する操作を、製品の知識初期化へ転用しない。

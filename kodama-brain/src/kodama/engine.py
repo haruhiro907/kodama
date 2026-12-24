@@ -3,6 +3,7 @@
 from math import ceil, isfinite
 from typing import Any
 
+from kodama.cognition.development import CognitiveDevelopment
 from kodama.config import CreatureConfig
 from kodama.core.contracts import (
     ACTION_INDEX,
@@ -17,19 +18,20 @@ from kodama.core.contracts import (
     UserInteraction,
 )
 from kodama.core.random import RandomStream
-from kodama.core.runtime import PendingAction, Runtime
-from kodama.homeostasis.dynamics import metabolize, predict_effect
+from kodama.core.runtime import Runtime
+from kodama.homeostasis.dynamics import metabolize
 from kodama.immune.detector import AnomalyDetector
 from kodama.language.character_model import CharacterModel
 from kodama.learning.experience import apply_feedback
 from kodama.learning.lin_ucb import DiagonalLinUCB
 from kodama.learning.linear import LinearLearner, clip
+from kodama.lifecycle.identity import LifeIdentity, LifePhase
 from kodama.memory.episodic import Memory
 from kodama.safety.policy import allowed
 from kodama.social.grounding import SocialMemory
 from kodama.utility.action_selection import ActionController
 from kodama.utility.evaluator import evaluate_candidates
-from kodama.world_model.planner import rescore_with_planning
+from kodama.world_model.adaptive import AdaptiveTransitionModel
 from kodama.world_model.transition import TransitionModel
 
 
@@ -58,7 +60,9 @@ class CognitiveEngine:
                 algorithm, self.config.genome.learning_rate, self.config.learning_retention
             )
         )
-        self.world = TransitionModel()
+        self.world: TransitionModel = (
+            AdaptiveTransitionModel() if self.config.adaptive_world else TransitionModel()
+        )
         self.memory = Memory(self.config.genome.memory_capacity)
         self.language = CharacterModel(
             mode=self.config.language_mode, replacement=self.config.vocabulary_replacement
@@ -66,10 +70,68 @@ class CognitiveEngine:
         self.social = SocialMemory()
         self.immune = AnomalyDetector(self.config.detector)
         self.controller = ActionController()
+        self.cognition = CognitiveDevelopment(
+            LifeIdentity(
+                instance_id=self.config.instance_id,
+                origin=self.config.purpose,
+                phase=LifePhase.RESEARCH
+                if self.config.purpose == "research"
+                else LifePhase.NEWBORN,
+            )
+        )
 
     @classmethod
     def initialize(cls, config: CreatureConfig) -> "CognitiveEngine":
         return cls(config)
+
+    @classmethod
+    def birth(cls, config: CreatureConfig | None = None) -> "CognitiveEngine":
+        """知識・snapshotを受け取らない新生API。個体IDの一意性はホストが管理。"""
+        config = config if config is not None else CreatureConfig.seeded()
+        if not isinstance(config, CreatureConfig):
+            raise ValueError("birthは設定だけを受け取る。snapshotはrestoreで扱う")
+        if config.purpose != "production":
+            raise ValueError("研究個体はcreate_researchから生成する")
+        return cls(config)
+
+    @classmethod
+    def create_research(cls, config: CreatureConfig) -> "CognitiveEngine":
+        values = config.model_dump()
+        values["purpose"] = "research"
+        return cls(CreatureConfig.model_validate(values))
+
+    @classmethod
+    def restore(
+        cls,
+        data: bytes,
+        config: CreatureConfig,
+        *,
+        deceased_ids: frozenset[str] = frozenset(),
+        allow_legacy: bool = False,
+    ) -> "CognitiveEngine":
+        from kodama.lifecycle.factory import restore_existing
+
+        return restore_existing(data, config, deceased_ids=deceased_ids, allow_legacy=allow_legacy)
+
+    @classmethod
+    def restore_research(cls, data: bytes, config: CreatureConfig) -> "CognitiveEngine":
+        from kodama.lifecycle.factory import restore_existing
+
+        return restore_existing(data, config, research=True)
+
+    def get_cognition(self) -> dict[str, Any]:
+        return self.cognition.audit() | dict(
+            vocabulary=len(self.language.vocabulary()),
+            experience_memories=len(self.memory.episodes),
+            action_learning_observations=sum(self.learner.visits),
+            world_learning_observations=sum(self.world.count),
+        )
+
+    def learn_bone(self, source_id: str, bone: dict[str, Any]) -> None:
+        from kodama.lifecycle.inheritance import bone_as_text
+
+        self._require_alive()
+        self.ingest_text(bone_as_text(source_id, bone))
 
     def observe(self, observation: Observation) -> None:
         observation = Observation.model_validate(observation.model_dump())
@@ -79,6 +141,16 @@ class CognitiveEngine:
             and observation.source_id not in self.config.readable_ids
         ):
             raise ValueError("許可されていない観測対象")
+        self.cognition.life.experience()
+        if self.config.belief_policy:
+            self.cognition.beliefs.observe(
+                observation.source_id,
+                observation.food_available,
+                self.runtime.state.tick,
+                observation.reliability,
+            )
+        if isinstance(self.world, AdaptiveTransitionModel):
+            self.world.context = observation.source_id or ""
         alert = self.immune.observe(observation.file_changes, observation.security_warning)
         self.runtime.state.fear = 0.8 if alert else self.runtime.state.fear * 0.9
         self.runtime.observation = observation.model_copy()
@@ -88,7 +160,7 @@ class CognitiveEngine:
 
     def _scores(self):
         runtime = self.runtime
-        return evaluate_candidates(
+        scores, rejected = evaluate_candidates(
             self.config,
             runtime.state,
             runtime.observation,
@@ -101,6 +173,7 @@ class CognitiveEngine:
             self.immune.alert,
             bool(self.language.approved),
         )
+        return scores, rejected
 
     def tick(self, delta_time: float) -> list[ActionIntent]:
         """時間経過→死亡判定→結果待ち→候補評価→安全なintentの順で進める。"""
@@ -109,6 +182,7 @@ class CognitiveEngine:
         runtime = self.runtime
         if not runtime.state.alive or delta_time == 0:
             return []
+        self.cognition.life.experience()
         runtime.decision_clock = min(1.0, runtime.decision_clock + delta_time)
         reward_before = runtime.state.model_copy()
         divisions = ceil(delta_time / 0.25)
@@ -131,45 +205,14 @@ class CognitiveEngine:
         if runtime.decision_clock + 1e-9 < 1.0:
             return []
         runtime.decision_clock = 0.0
-        scores, rejected = self._scores()
-        scores = rescore_with_planning(
-            scores, runtime.state, self.config, self.world, runtime.observation
-        )
-        selected = self.controller.choose(
-            scores, runtime.state, self.config, self.random, runtime.last
-        )
-        if runtime.td is not None:
-            transition = runtime.td
-            self.learner.update(
-                transition.action,
-                transition.features,
-                transition.reward,
-                self.learner.predict(ACTION_INDEX[selected.action], runtime.state.features()),
-            )
-            runtime.td = None
-        intent = self._intent(selected.action)
-        nominal = predict_effect(runtime.state, selected.action).vector()
-        predicted, _ = self.world.predict(runtime.state, selected.action)
-        runtime.pending = PendingAction(
-            intent=intent,
-            before=runtime.state.model_copy(),
-            reward_before=reward_before,
-            nominal=nominal,
-            predicted=predicted.vector(),
-        )
-        self.memory.working = ACTION_INDEX[selected.action]
-        runtime.explanation = DecisionExplanation(
-            tick=runtime.state.tick,
-            selected=selected.action,
-            reason=f"生理的利益={selected.homeostasis:.4f}、学習価値={selected.learned:.4f}、予測不確実性罰則={selected.risk:.4f}",
-            scores=scores,
-            rejected=rejected,
-            controller_reason=self.controller.reason,
-        )
-        return [intent.model_copy(deep=True)]
+        from kodama.cognition.decision import choose_intent
+
+        return choose_intent(self, reward_before)
 
     def feedback(self, result: ActionResult) -> None:
+        self._require_alive()
         result = ActionResult.model_validate(result.model_dump())
+        pending = self.runtime.pending
         # Q bootstrapは行動結果反映後の状態を用いる。候補の安全マスクは同じ関数を使う。
         next_values = []
         if isinstance(self.learner, LinearLearner) and self.learner.algorithm == "q_learning":
@@ -190,6 +233,12 @@ class CognitiveEngine:
                     for candidate in candidates
                 ]
                 self.runtime.state = future
+        if (
+            isinstance(self.world, AdaptiveTransitionModel)
+            and pending
+            and pending.intent.id == result.intent_id
+        ):
+            self.world.context = self.cognition.pending_source
         apply_feedback(
             self.runtime,
             result,
@@ -200,12 +249,32 @@ class CognitiveEngine:
             self.social,
             next_values,
         )
+        if isinstance(self.world, AdaptiveTransitionModel):
+            self.world.context = self.runtime.observation.source_id or ""
+        if pending is not None:
+            self.cognition.feedback(
+                self.config,
+                pending.before,
+                self.runtime.state,
+                pending.intent.action,
+                result.success,
+                result.effectiveness,
+                self.runtime.observation,
+                self.learner,
+                max(1.0, pending.elapsed),
+            )
 
     def interact(self, interaction: UserInteraction) -> None:
         self._require_alive()
         interaction = UserInteraction.model_validate(interaction.model_dump())
         if len(interaction.text.encode()) > 8192:
             raise ValueError("interactionが大きすぎる")
+        self.cognition.life.experience()
+        if self.config.context_grounding:
+            if interaction.approval:
+                self.cognition.grounding.evaluate(interaction.approval, self.runtime.state)
+            if interaction.text:
+                self.cognition.grounding.instruction(interaction.text)
         last = ACTION_INDEX[self.runtime.last] if self.runtime.last else None
         trust_delta, loneliness_delta = self.social.interaction(
             interaction.text,
@@ -227,6 +296,7 @@ class CognitiveEngine:
             or any(len(term.encode()) > 128 for term in input.export_approved_terms)
         ):
             raise ValueError("未許可または容量超過の文章")
+        self.cognition.life.experience()
         novelty = self.language.ingest(input.text, input.export_approved_terms)
         self.runtime.state.knowledge = len(self.language.vocabulary())
         self.runtime.state.curiosity = clip(
@@ -258,6 +328,15 @@ class CognitiveEngine:
     def _die(self, cause: str) -> list[ActionIntent]:
         from kodama.lifecycle.death import finish_life
 
+        self.cognition.life.phase = LifePhase.DECEASED
+        if self.config.goal_policy:
+            self.cognition.goals.finish(
+                self.runtime.state,
+                self.cognition.goals.context(
+                    self.runtime.state, self.runtime.observation.food_available
+                ),
+                terminal=True,
+            )
         return finish_life(
             self.runtime, self.learner, cause, bool(self.config.nest_ids), self._intent
         )
@@ -293,5 +372,6 @@ class CognitiveEngine:
     def load(self, data: bytes) -> None:
         from kodama.persistence.snapshot import load_snapshot
 
+        self._require_alive()
         restored = load_snapshot(data, self.config)
         self.__dict__.update(restored.__dict__)

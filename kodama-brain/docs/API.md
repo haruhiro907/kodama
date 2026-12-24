@@ -40,10 +40,28 @@ ActionResultは一意なintent_id、success、0–1のeffectiveness。存在し�
 
 ## 保存・公開の互換性
 
-Python snapshotはversion2。Rust v1の同じconfigを明示変換して復元できる。逆方向の変換は提供しない。configが異なるsnapshotや未知versionは拒否し、現在状態は保持する。新生個体への知識継承とは区別し、学習済みsnapshotを初期設定として配布しない。
+Python snapshotはversion3（v0.2の保存形式はversion2）。Rust v1の同じconfigを明示変換して復元できる。逆方向の変換は提供しない。configが異なるsnapshotや未知versionは拒否し、現在状態は保持する。新生個体への知識継承とは区別し、学習済みsnapshotを初期設定として配布しない。
 
 骨はformat=kce.bone/version1で公開許可語だけ、メモリアルは別。許可語が0なら骨も空。privateのsaveは全文を再構成し得る文字統計を含み、公開禁止。古いsnapshotへ巻き戻すと同じIDが再出現するため、外部実行レイヤーは個体ID+intent IDの永続重複防止台帳を持つ。
 
 ## 他ブランチのUI試作
 
 haruhiroブランチのSprint0は `Brain.choose()/reward()/tick_state()` を直接呼ぶ別の試作API。今回そのコードは変更しない。本パッケージをimportだけで置換できるとは扱わず、`examples/ui_client.py` の明示的なobserve→intent→実行→feedbackへ移行する。旧UI actionのwander/approach_cursor/hide等と本契約のmove/approach/fleeの対応は、UI担当者が実行の意味を確認して定義する。自動でOS操作へ読み替えない。
+
+## v0.3の追加と移行
+
+現在のsnapshotはversion3、JSON protocol_versionは0.3。旧0.1/0.2の要求も引き続き受け付ける。Observationに `reliability`（0–1、既定.75）を追加した。旧スコアモードはこの値を使わず、beliefを有効にした個体だけが利用する。欠測を `food_available=false` に変換せず、新しい観測がなければobserveを呼ばない。
+
+birth(config)、create_research(config)、restore(data,config,deceased_ids=...)、restore_research(data,research_config)、learn_bone(source_id,bone)、get_cognition()を追加。仕様・初期値・本人/研究由来の境界・死亡台帳・旧形式の扱いはNEWBORN_SPEC.mdを優先する。既存loadは復元として扱い、NEWBORNへ戻らない。死亡個体へのloadは拒否する。
+
+JSONのbirth/initializeは設定だけ、restoreは `{config,snapshot}` をdataとして受け取る。同じIPCプロセス内で既に使用したIDのbirth/initializeは拒否して経験の消去を防ぐ。get_cognitionは由来・知識量・目的成績を返す。learn_boneは `{source_id,bone}` をdataとして受け取り、誕生後の明示的な読書イベントとして扱う。研究個体生成/復元は製品IPCへ露出せずPythonの研究APIに限定する。
+
+```python
+config = CreatureConfig.seeded(42, instance_id="unique-id-from-host")
+newborn = CognitiveEngine.birth(config)
+# ホストがprivate保存した本人データを、通常再起動で復元する。
+resumed = CognitiveEngine.restore(newborn.save(), config, deceased_ids=frozenset())
+assert resumed.get_cognition()["life"]["phase"] == "RESTORED"
+```
+
+再探索のActionIntentを実行したホストは、実際に追加観測できたときだけobserveで結果を返す。reliability=.99は実際の検証済み観測に用い、真値を知る採点器の情報を通常のエージェントへ直接渡さない。ActionResultの成功だけでは資源不存在を確定できない。

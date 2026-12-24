@@ -28,3 +28,31 @@ flowchart TD
 世界モデルは行動別の平均残差を縮小して加える。文脈条件付きモデルや校正済み確率分布ではない。3/5段beamは既知代謝と残差を反復する軽量な候補。毎段の行動可能性を再確認するが、未来の食料位置やユーザー反応は既知として与えない。未知の外生変化を予知できない。
 
 Pythonへの移行では、Rustと一致させる互換アルゴリズムと、改善候補を混ぜない。保存形式はversion2へ変更し、旧v1は明示変換。version2からRustへ逆変換は提供しない。JSONの既存要求field・action名は保つ。
+
+## v0.3の認知階層と由来
+
+```mermaid
+flowchart TD
+  Host[UI・許可された観測・永続死亡台帳] --> Birth[birth または restore]
+  Birth --> Identity[個体ID・production/research由来]
+  Host --> Observation[観測値とreliability]
+  Observation --> Belief[対象別信念・時間減衰・矛盾]
+  Internal[内部状態と欲求] --> Goal[目的Utility・目的終了条件]
+  Goal --> Plan[目的内TD・SMDP option価値]
+  Belief --> Candidate[既存の許可候補だけを評価]
+  Plan --> Candidate
+  Cue[未知文字列] --> Grounding[文脈・行動結果・後続の評価]
+  Grounding --> Candidate
+  World[本能効果 + 対象別の学習残差] --> Candidate
+  Candidate --> Intent[ActionIntent]
+  Intent --> Host
+  Host --> Result[実行結果]
+  Result --> Learning[行動学習・目的学習・記憶]
+  Result --> Concept[経験deltaのprototype]
+  Learning --> Sleep[睡眠時の有限経験再生]
+  Learning --> World
+```
+
+belief/goal/context grounding/concept/replay/adaptive worldは別々に有効化する。v0.2互換のスコアは既存evaluatorに残し、新しい加算項はcognition/development.pyで調停する。安全候補を新機構で追加しない。食料なしの観測はbeliefだけでeat許可へ変更せず、許される範囲で探索し、ホストの新たな観測を待つ。
+
+誕生と復元の責務はNEWBORN_SPEC.md、数式はALGORITHMS.md、採用/棄却は実験レポートを参照する。個体IDと遺伝子は独立であり、同じ遺伝子でも全学習状態は個別に構築する。

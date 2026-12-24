@@ -41,7 +41,8 @@ def test_checkpoint_including_pending(config, algorithm):
     checkpoint = first.save()
     second = CognitiveEngine(config)
     second.load(checkpoint)
-    assert checkpoint == second.save()
+    assert second.get_cognition()["life"]["phase"] == "RESTORED"
+    assert_saved_experience_equal(checkpoint, second.save())
     finish(first, intents)
     finish(second, intents)
     for _ in range(80):
@@ -50,7 +51,17 @@ def test_checkpoint_including_pending(config, algorithm):
         assert a == b
         finish(first, a)
         finish(second, b)
-    assert first.save() == second.save()
+    assert_saved_experience_equal(first.save(), second.save())
+
+
+def assert_saved_experience_equal(first, second):
+    """復元の識別表示だけは変わり、すべての数値・経験は完全に保持する。"""
+    first, second = json.loads(first), json.loads(second)
+    first["cognition"]["life"]["phase"] = second["cognition"]["life"]["phase"]
+    first["cognition"]["life"]["restored_from_snapshot"] = second["cognition"]["life"][
+        "restored_from_snapshot"
+    ]
+    assert first == second
 
 
 def test_no_permission_from_text(config):

@@ -86,6 +86,7 @@ class CreatureState(Contract):
 class Observation(Contract):
     source_id: str | None = None
     food_available: bool = False
+    reliability: Unit = 0.75
     user_present: bool = False
     file_changes: float = Field(default=0.0, ge=0, le=1e9)
     resource_load: Unit = 0.0
