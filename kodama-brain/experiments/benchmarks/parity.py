@@ -122,7 +122,12 @@ def main():
             finally:
                 rust.close()
     target = ROOT / "experiments/results/parity.json"
-    target.write_text(json.dumps({"tolerance": 1e-10, "rows": rows}, indent=2) + "\n")
+    result = {"tolerance": 1e-10, "rows": rows}
+    target.parent.mkdir(parents=True, exist_ok=True)
+    if target.exists():
+        assert json.loads(target.read_text()) == result, "saved parity report differs"
+    else:
+        target.write_text(json.dumps(result, indent=2) + "\n")
     print(f"PASS: {len(rows)} common streams, {sum(row['ticks'] for row in rows)} transitions")
 
 

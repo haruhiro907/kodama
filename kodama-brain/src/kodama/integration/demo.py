@@ -24,7 +24,7 @@ def demo() -> None:
         if engine.get_state().alive:
             engine.observe(Observation(source_id="book", food_available=True, user_present=True))
         for intent in engine.tick(1.0):
-            print(json.dumps(jsonable(intent), ensure_ascii=False))
+            print(json.dumps(jsonable(intent), ensure_ascii=True))
             if intent.action != Action.EXPORT_BONE:
                 engine.feedback(ActionResult(intent_id=intent.id, success=True))
     print(
@@ -34,6 +34,6 @@ def demo() -> None:
                 "bone": engine.bone(),
                 "memorial": jsonable(engine.runtime.memorial),
             },
-            ensure_ascii=False,
+            ensure_ascii=True,
         )
     )

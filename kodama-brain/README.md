@@ -30,3 +30,11 @@ python experiments/benchmark.py my-new-dev --split dev --profiles KCE-5-Python K
 ```
 
 合成・人工文の研究結果を汎用認知や意味理解の証明として扱わない。3/5段計画・継続方式など、性能を悪化させた候補も比較結果として残す。未使用holdoutを再利用した調整は禁止。
+
+
+## 評価と開発資料
+
+[実験レポート](docs/EXPERIMENT_REPORT.md)、[コードの読み方](docs/CODE_GUIDE.md)、[進捗と未達項目](docs/PROGRESS.md)を参照。
+未使用seedの最終1540試行、Rust共通1350遷移、独立文章・cue接地・1万tick長期・CPU/RSSの測定データをexperiments/resultsへ保存している。
+統合候補は13生活環境でDrive3.44%改善・未完了非緊急中断19.36%減だが、50%削減と誤観測込み危機95%は未達。
+出生時はどの設定でも未学習。examples/personality_comparison.pyとexamples/full_lifecycle.pyで個体比較と死亡までを確認できる。

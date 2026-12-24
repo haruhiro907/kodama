@@ -1,0 +1,185 @@
+{
+  "note": "constant hidden effectiveness with independent transition samples; point forecast and variance proxy, not calibrated predictive distribution",
+  "rows": [
+    {
+      "seed": 200,
+      "horizon": 1,
+      "nominal_mse": 0.0007238820361498073,
+      "learned_mse": 0.00014439730313170265
+    },
+    {
+      "seed": 200,
+      "horizon": 3,
+      "nominal_mse": 0.0024289633651946602,
+      "learned_mse": 0.0004992337352149567
+    },
+    {
+      "seed": 200,
+      "horizon": 5,
+      "nominal_mse": 0.004335813152748552,
+      "learned_mse": 0.0008484313394857656
+    },
+    {
+      "seed": 201,
+      "horizon": 1,
+      "nominal_mse": 0.0007213674195483693,
+      "learned_mse": 0.00015515433872169244
+    },
+    {
+      "seed": 201,
+      "horizon": 3,
+      "nominal_mse": 0.0021983186861498135,
+      "learned_mse": 0.00045707921927070835
+    },
+    {
+      "seed": 201,
+      "horizon": 5,
+      "nominal_mse": 0.004034943457193194,
+      "learned_mse": 0.0007438280689723635
+    },
+    {
+      "seed": 202,
+      "horizon": 1,
+      "nominal_mse": 0.0006607262450760402,
+      "learned_mse": 0.0001603883216879502
+    },
+    {
+      "seed": 202,
+      "horizon": 3,
+      "nominal_mse": 0.0026638658806315547,
+      "learned_mse": 0.000551065304336099
+    },
+    {
+      "seed": 202,
+      "horizon": 5,
+      "nominal_mse": 0.004338345740308983,
+      "learned_mse": 0.0008860932041127119
+    },
+    {
+      "seed": 203,
+      "horizon": 1,
+      "nominal_mse": 0.0006742924651984369,
+      "learned_mse": 0.00013741101291097466
+    },
+    {
+      "seed": 203,
+      "horizon": 3,
+      "nominal_mse": 0.002547500332039493,
+      "learned_mse": 0.0005394891522790903
+    },
+    {
+      "seed": 203,
+      "horizon": 5,
+      "nominal_mse": 0.0037527192504393627,
+      "learned_mse": 0.0007653511417775806
+    },
+    {
+      "seed": 204,
+      "horizon": 1,
+      "nominal_mse": 0.0009140035250522225,
+      "learned_mse": 0.00018353907723776087
+    },
+    {
+      "seed": 204,
+      "horizon": 3,
+      "nominal_mse": 0.0022681780560347637,
+      "learned_mse": 0.0005120461573377116
+    },
+    {
+      "seed": 204,
+      "horizon": 5,
+      "nominal_mse": 0.004214656872028281,
+      "learned_mse": 0.0009711994686134208
+    },
+    {
+      "seed": 205,
+      "horizon": 1,
+      "nominal_mse": 0.0009720070940199162,
+      "learned_mse": 0.00024201939810956983
+    },
+    {
+      "seed": 205,
+      "horizon": 3,
+      "nominal_mse": 0.0024361994088785426,
+      "learned_mse": 0.0005224364068731064
+    },
+    {
+      "seed": 205,
+      "horizon": 5,
+      "nominal_mse": 0.004185528771751898,
+      "learned_mse": 0.0009896068308686147
+    },
+    {
+      "seed": 206,
+      "horizon": 1,
+      "nominal_mse": 0.0008613784090201455,
+      "learned_mse": 0.00017805997849444085
+    },
+    {
+      "seed": 206,
+      "horizon": 3,
+      "nominal_mse": 0.002150580837230104,
+      "learned_mse": 0.00046750086607431755
+    },
+    {
+      "seed": 206,
+      "horizon": 5,
+      "nominal_mse": 0.004317989766426431,
+      "learned_mse": 0.0009946637967142645
+    },
+    {
+      "seed": 207,
+      "horizon": 1,
+      "nominal_mse": 0.0007416725041898388,
+      "learned_mse": 0.00013135617330252138
+    },
+    {
+      "seed": 207,
+      "horizon": 3,
+      "nominal_mse": 0.002751142673379213,
+      "learned_mse": 0.0005192099531059978
+    },
+    {
+      "seed": 207,
+      "horizon": 5,
+      "nominal_mse": 0.004163229565650781,
+      "learned_mse": 0.0008729715318080279
+    },
+    {
+      "seed": 208,
+      "horizon": 1,
+      "nominal_mse": 0.0005664317114628587,
+      "learned_mse": 7.629902238558387e-05
+    },
+    {
+      "seed": 208,
+      "horizon": 3,
+      "nominal_mse": 0.002749502504581244,
+      "learned_mse": 0.0005223277583869514
+    },
+    {
+      "seed": 208,
+      "horizon": 5,
+      "nominal_mse": 0.004071411298930891,
+      "learned_mse": 0.0008101406903705491
+    },
+    {
+      "seed": 209,
+      "horizon": 1,
+      "nominal_mse": 0.0008939004390061538,
+      "learned_mse": 0.00021972621460876932
+    },
+    {
+      "seed": 209,
+      "horizon": 3,
+      "nominal_mse": 0.002414569115641112,
+      "learned_mse": 0.0004728430726189682
+    },
+    {
+      "seed": 209,
+      "horizon": 5,
+      "nominal_mse": 0.003916052251337091,
+      "learned_mse": 0.0008840972809030403
+    }
+  ]
+}

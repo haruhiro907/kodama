@@ -1,0 +1,775 @@
+{
+  "rows": [
+    {
+      "seed": 100,
+      "scenario": "abundant",
+      "differences": {
+        "mean_drive": 1.3877787807814457e-17,
+        "safe_rate": 0.0,
+        "switch_rate": 0.0,
+        "nominal_mse": 6.776263578034403e-21,
+        "learned_mse": 1.6940658945086007e-20
+      }
+    },
+    {
+      "seed": 100,
+      "scenario": "scarce",
+      "differences": {
+        "mean_drive": 0.0,
+        "safe_rate": 0.0,
+        "switch_rate": 0.0,
+        "nominal_mse": 0.0,
+        "learned_mse": 1.0164395367051604e-20
+      }
+    },
+    {
+      "seed": 100,
+      "scenario": "moving_food",
+      "differences": {
+        "mean_drive": 0.0,
+        "safe_rate": 0.0,
+        "switch_rate": 0.0,
+        "nominal_mse": 0.0,
+        "learned_mse": 4.0657581468206416e-20
+      }
+    },
+    {
+      "seed": 100,
+      "scenario": "caring",
+      "differences": {
+        "mean_drive": 0.0,
+        "safe_rate": 0.0,
+        "switch_rate": 0.0,
+        "nominal_mse": 1.3552527156068805e-20,
+        "learned_mse": 3.3881317890172014e-21
+      }
+    },
+    {
+      "seed": 100,
+      "scenario": "quiet",
+      "differences": {
+        "mean_drive": 0.0,
+        "safe_rate": 0.0,
+        "switch_rate": 0.0,
+        "nominal_mse": 5.421010862427522e-20,
+        "learned_mse": 4.743384504624082e-20
+      }
+    },
+    {
+      "seed": 100,
+      "scenario": "novel_text",
+      "differences": {
+        "mean_drive": 1.3877787807814457e-17,
+        "safe_rate": 0.0,
+        "switch_rate": 0.0,
+        "nominal_mse": 6.776263578034403e-21,
+        "learned_mse": 1.6940658945086007e-20
+      }
+    },
+    {
+      "seed": 100,
+      "scenario": "anomaly",
+      "differences": {
+        "mean_drive": 0.0,
+        "safe_rate": 0.0,
+        "switch_rate": 0.0,
+        "nominal_mse": 6.776263578034403e-21,
+        "learned_mse": 0.0
+      }
+    },
+    {
+      "seed": 101,
+      "scenario": "abundant",
+      "differences": {
+        "mean_drive": 0.0,
+        "safe_rate": 0.0,
+        "switch_rate": 0.0,
+        "nominal_mse": 4.0657581468206416e-20,
+        "learned_mse": 2.710505431213761e-20
+      }
+    },
+    {
+      "seed": 101,
+      "scenario": "scarce",
+      "differences": {
+        "mean_drive": 2.7755575615628914e-17,
+        "safe_rate": 0.0,
+        "switch_rate": 0.0,
+        "nominal_mse": 1.3552527156068805e-20,
+        "learned_mse": 6.776263578034403e-21
+      }
+    },
+    {
+      "seed": 101,
+      "scenario": "moving_food",
+      "differences": {
+        "mean_drive": 0.0,
+        "safe_rate": 0.0,
+        "switch_rate": 0.0,
+        "nominal_mse": 5.421010862427522e-20,
+        "learned_mse": 6.776263578034403e-20
+      }
+    },
+    {
+      "seed": 101,
+      "scenario": "caring",
+      "differences": {
+        "mean_drive": 0.0,
+        "safe_rate": 0.0,
+        "switch_rate": 0.0,
+        "nominal_mse": 2.0328790734103208e-20,
+        "learned_mse": 3.3881317890172014e-21
+      }
+    },
+    {
+      "seed": 101,
+      "scenario": "quiet",
+      "differences": {
+        "mean_drive": 2.7755575615628914e-17,
+        "safe_rate": 0.0,
+        "switch_rate": 0.0,
+        "nominal_mse": 6.776263578034403e-21,
+        "learned_mse": 7.115076756936123e-20
+      }
+    },
+    {
+      "seed": 101,
+      "scenario": "novel_text",
+      "differences": {
+        "mean_drive": 0.0,
+        "safe_rate": 0.0,
+        "switch_rate": 0.0,
+        "nominal_mse": 4.0657581468206416e-20,
+        "learned_mse": 2.710505431213761e-20
+      }
+    },
+    {
+      "seed": 101,
+      "scenario": "anomaly",
+      "differences": {
+        "mean_drive": 0.0,
+        "safe_rate": 0.0,
+        "switch_rate": 0.0,
+        "nominal_mse": 3.3881317890172014e-20,
+        "learned_mse": 5.421010862427522e-20
+      }
+    },
+    {
+      "seed": 102,
+      "scenario": "abundant",
+      "differences": {
+        "mean_drive": 2.7755575615628914e-17,
+        "safe_rate": 0.0,
+        "switch_rate": 0.0,
+        "nominal_mse": 0.0,
+        "learned_mse": 3.3881317890172014e-21
+      }
+    },
+    {
+      "seed": 102,
+      "scenario": "scarce",
+      "differences": {
+        "mean_drive": 1.3877787807814457e-17,
+        "safe_rate": 0.0,
+        "switch_rate": 0.0,
+        "nominal_mse": 4.0657581468206416e-20,
+        "learned_mse": 2.710505431213761e-20
+      }
+    },
+    {
+      "seed": 102,
+      "scenario": "moving_food",
+      "differences": {
+        "mean_drive": 1.3877787807814457e-17,
+        "safe_rate": 0.0,
+        "switch_rate": 0.0,
+        "nominal_mse": 2.710505431213761e-20,
+        "learned_mse": 2.710505431213761e-20
+      }
+    },
+    {
+      "seed": 102,
+      "scenario": "caring",
+      "differences": {
+        "mean_drive": 0.0,
+        "safe_rate": 0.0,
+        "switch_rate": 0.0,
+        "nominal_mse": 0.0,
+        "learned_mse": 3.3881317890172014e-21
+      }
+    },
+    {
+      "seed": 102,
+      "scenario": "quiet",
+      "differences": {
+        "mean_drive": 1.3877787807814457e-17,
+        "safe_rate": 0.0,
+        "switch_rate": 0.0,
+        "nominal_mse": 6.776263578034403e-21,
+        "learned_mse": 1.3552527156068805e-20
+      }
+    },
+    {
+      "seed": 102,
+      "scenario": "novel_text",
+      "differences": {
+        "mean_drive": 2.7755575615628914e-17,
+        "safe_rate": 0.0,
+        "switch_rate": 0.0,
+        "nominal_mse": 0.0,
+        "learned_mse": 3.3881317890172014e-21
+      }
+    },
+    {
+      "seed": 102,
+      "scenario": "anomaly",
+      "differences": {
+        "mean_drive": 0.0,
+        "safe_rate": 0.0,
+        "switch_rate": 0.0,
+        "nominal_mse": 1.3552527156068805e-20,
+        "learned_mse": 1.6940658945086007e-20
+      }
+    },
+    {
+      "seed": 103,
+      "scenario": "abundant",
+      "differences": {
+        "mean_drive": 2.7755575615628914e-17,
+        "safe_rate": 0.0,
+        "switch_rate": 0.0,
+        "nominal_mse": 6.776263578034403e-21,
+        "learned_mse": 0.0
+      }
+    },
+    {
+      "seed": 103,
+      "scenario": "scarce",
+      "differences": {
+        "mean_drive": 2.7755575615628914e-17,
+        "safe_rate": 0.0,
+        "switch_rate": 0.0,
+        "nominal_mse": 1.3552527156068805e-20,
+        "learned_mse": 1.3552527156068805e-20
+      }
+    },
+    {
+      "seed": 103,
+      "scenario": "moving_food",
+      "differences": {
+        "mean_drive": 0.0,
+        "safe_rate": 0.0,
+        "switch_rate": 0.0,
+        "nominal_mse": 0.0,
+        "learned_mse": 2.710505431213761e-20
+      }
+    },
+    {
+      "seed": 103,
+      "scenario": "caring",
+      "differences": {
+        "mean_drive": 0.0,
+        "safe_rate": 0.0,
+        "switch_rate": 0.0,
+        "nominal_mse": 6.776263578034403e-21,
+        "learned_mse": 0.0
+      }
+    },
+    {
+      "seed": 103,
+      "scenario": "quiet",
+      "differences": {
+        "mean_drive": 2.7755575615628914e-17,
+        "safe_rate": 0.0,
+        "switch_rate": 0.0,
+        "nominal_mse": 2.710505431213761e-20,
+        "learned_mse": 2.710505431213761e-20
+      }
+    },
+    {
+      "seed": 103,
+      "scenario": "novel_text",
+      "differences": {
+        "mean_drive": 2.7755575615628914e-17,
+        "safe_rate": 0.0,
+        "switch_rate": 0.0,
+        "nominal_mse": 6.776263578034403e-21,
+        "learned_mse": 0.0
+      }
+    },
+    {
+      "seed": 103,
+      "scenario": "anomaly",
+      "differences": {
+        "mean_drive": 0.0,
+        "safe_rate": 0.0,
+        "switch_rate": 0.0,
+        "nominal_mse": 6.776263578034403e-21,
+        "learned_mse": 1.3552527156068805e-20
+      }
+    },
+    {
+      "seed": 104,
+      "scenario": "abundant",
+      "differences": {
+        "mean_drive": 1.3877787807814457e-17,
+        "safe_rate": 0.0,
+        "switch_rate": 0.0,
+        "nominal_mse": 6.098637220230962e-20,
+        "learned_mse": 1.0164395367051604e-20
+      }
+    },
+    {
+      "seed": 104,
+      "scenario": "scarce",
+      "differences": {
+        "mean_drive": 2.7755575615628914e-17,
+        "safe_rate": 0.0,
+        "switch_rate": 0.0,
+        "nominal_mse": 2.710505431213761e-20,
+        "learned_mse": 3.049318610115481e-20
+      }
+    },
+    {
+      "seed": 104,
+      "scenario": "moving_food",
+      "differences": {
+        "mean_drive": 0.0,
+        "safe_rate": 0.0,
+        "switch_rate": 0.0,
+        "nominal_mse": 1.3552527156068805e-19,
+        "learned_mse": 1.4907779871675686e-19
+      }
+    },
+    {
+      "seed": 104,
+      "scenario": "caring",
+      "differences": {
+        "mean_drive": 0.0,
+        "safe_rate": 0.0,
+        "switch_rate": 0.0,
+        "nominal_mse": 1.3552527156068805e-20,
+        "learned_mse": 2.710505431213761e-20
+      }
+    },
+    {
+      "seed": 104,
+      "scenario": "quiet",
+      "differences": {
+        "mean_drive": 0.0,
+        "safe_rate": 0.0,
+        "switch_rate": 0.0,
+        "nominal_mse": 2.710505431213761e-20,
+        "learned_mse": 6.776263578034403e-21
+      }
+    },
+    {
+      "seed": 104,
+      "scenario": "novel_text",
+      "differences": {
+        "mean_drive": 1.3877787807814457e-17,
+        "safe_rate": 0.0,
+        "switch_rate": 0.0,
+        "nominal_mse": 6.098637220230962e-20,
+        "learned_mse": 1.0164395367051604e-20
+      }
+    },
+    {
+      "seed": 104,
+      "scenario": "anomaly",
+      "differences": {
+        "mean_drive": 0.0,
+        "safe_rate": 0.0,
+        "switch_rate": 0.0,
+        "nominal_mse": 0.0,
+        "learned_mse": 1.3552527156068805e-20
+      }
+    },
+    {
+      "seed": 105,
+      "scenario": "abundant",
+      "differences": {
+        "mean_drive": 0.0,
+        "safe_rate": 0.0,
+        "switch_rate": 0.0,
+        "nominal_mse": 2.710505431213761e-20,
+        "learned_mse": 0.0
+      }
+    },
+    {
+      "seed": 105,
+      "scenario": "scarce",
+      "differences": {
+        "mean_drive": 0.0,
+        "safe_rate": 0.0,
+        "switch_rate": 0.0,
+        "nominal_mse": 6.098637220230962e-20,
+        "learned_mse": 0.0
+      }
+    },
+    {
+      "seed": 105,
+      "scenario": "moving_food",
+      "differences": {
+        "mean_drive": 0.0,
+        "safe_rate": 0.0,
+        "switch_rate": 0.0,
+        "nominal_mse": 0.0,
+        "learned_mse": 6.776263578034403e-20
+      }
+    },
+    {
+      "seed": 105,
+      "scenario": "caring",
+      "differences": {
+        "mean_drive": 0.0,
+        "safe_rate": 0.0,
+        "switch_rate": 0.0,
+        "nominal_mse": 1.6940658945086007e-20,
+        "learned_mse": 6.776263578034403e-21
+      }
+    },
+    {
+      "seed": 105,
+      "scenario": "quiet",
+      "differences": {
+        "mean_drive": 5.551115123125783e-17,
+        "safe_rate": 0.0,
+        "switch_rate": 0.0,
+        "nominal_mse": 2.0328790734103208e-20,
+        "learned_mse": 3.3881317890172014e-21
+      }
+    },
+    {
+      "seed": 105,
+      "scenario": "novel_text",
+      "differences": {
+        "mean_drive": 0.0,
+        "safe_rate": 0.0,
+        "switch_rate": 0.0,
+        "nominal_mse": 2.710505431213761e-20,
+        "learned_mse": 0.0
+      }
+    },
+    {
+      "seed": 105,
+      "scenario": "anomaly",
+      "differences": {
+        "mean_drive": 0.0,
+        "safe_rate": 0.0,
+        "switch_rate": 0.0,
+        "nominal_mse": 6.776263578034403e-21,
+        "learned_mse": 3.3881317890172014e-21
+      }
+    },
+    {
+      "seed": 106,
+      "scenario": "abundant",
+      "differences": {
+        "mean_drive": 0.0,
+        "safe_rate": 0.0,
+        "switch_rate": 0.0,
+        "nominal_mse": 1.3552527156068805e-20,
+        "learned_mse": 1.3552527156068805e-20
+      }
+    },
+    {
+      "seed": 106,
+      "scenario": "scarce",
+      "differences": {
+        "mean_drive": 0.0,
+        "safe_rate": 0.0,
+        "switch_rate": 0.0,
+        "nominal_mse": 0.0,
+        "learned_mse": 1.0164395367051604e-20
+      }
+    },
+    {
+      "seed": 106,
+      "scenario": "moving_food",
+      "differences": {
+        "mean_drive": 0.0,
+        "safe_rate": 0.0,
+        "switch_rate": 0.0,
+        "nominal_mse": 1.0842021724855044e-19,
+        "learned_mse": 4.0657581468206416e-20
+      }
+    },
+    {
+      "seed": 106,
+      "scenario": "caring",
+      "differences": {
+        "mean_drive": 0.0,
+        "safe_rate": 0.0,
+        "switch_rate": 0.0,
+        "nominal_mse": 3.3881317890172014e-21,
+        "learned_mse": 1.0164395367051604e-20
+      }
+    },
+    {
+      "seed": 106,
+      "scenario": "quiet",
+      "differences": {
+        "mean_drive": 1.3877787807814457e-17,
+        "safe_rate": 0.0,
+        "switch_rate": 0.0,
+        "nominal_mse": 1.3552527156068805e-20,
+        "learned_mse": 3.3881317890172014e-21
+      }
+    },
+    {
+      "seed": 106,
+      "scenario": "novel_text",
+      "differences": {
+        "mean_drive": 0.0,
+        "safe_rate": 0.0,
+        "switch_rate": 0.0,
+        "nominal_mse": 1.3552527156068805e-20,
+        "learned_mse": 1.3552527156068805e-20
+      }
+    },
+    {
+      "seed": 106,
+      "scenario": "anomaly",
+      "differences": {
+        "mean_drive": 0.0,
+        "safe_rate": 0.0,
+        "switch_rate": 0.0,
+        "nominal_mse": 1.0164395367051604e-20,
+        "learned_mse": 1.6940658945086007e-21
+      }
+    },
+    {
+      "seed": 107,
+      "scenario": "abundant",
+      "differences": {
+        "mean_drive": 0.0,
+        "safe_rate": 0.0,
+        "switch_rate": 0.0,
+        "nominal_mse": 1.3552527156068805e-20,
+        "learned_mse": 1.0164395367051604e-20
+      }
+    },
+    {
+      "seed": 107,
+      "scenario": "scarce",
+      "differences": {
+        "mean_drive": 1.3877787807814457e-17,
+        "safe_rate": 0.0,
+        "switch_rate": 0.0,
+        "nominal_mse": 2.710505431213761e-20,
+        "learned_mse": 3.3881317890172014e-21
+      }
+    },
+    {
+      "seed": 107,
+      "scenario": "moving_food",
+      "differences": {
+        "mean_drive": 1.3877787807814457e-17,
+        "safe_rate": 0.0,
+        "switch_rate": 0.0,
+        "nominal_mse": 2.710505431213761e-20,
+        "learned_mse": 6.776263578034403e-20
+      }
+    },
+    {
+      "seed": 107,
+      "scenario": "caring",
+      "differences": {
+        "mean_drive": 0.0,
+        "safe_rate": 0.0,
+        "switch_rate": 0.0,
+        "nominal_mse": 1.3552527156068805e-20,
+        "learned_mse": 1.0164395367051604e-20
+      }
+    },
+    {
+      "seed": 107,
+      "scenario": "quiet",
+      "differences": {
+        "mean_drive": 5.551115123125783e-17,
+        "safe_rate": 0.0,
+        "switch_rate": 0.0,
+        "nominal_mse": 3.3881317890172014e-20,
+        "learned_mse": 1.0164395367051604e-20
+      }
+    },
+    {
+      "seed": 107,
+      "scenario": "novel_text",
+      "differences": {
+        "mean_drive": 0.0,
+        "safe_rate": 0.0,
+        "switch_rate": 0.0,
+        "nominal_mse": 1.3552527156068805e-20,
+        "learned_mse": 1.0164395367051604e-20
+      }
+    },
+    {
+      "seed": 107,
+      "scenario": "anomaly",
+      "differences": {
+        "mean_drive": 0.0,
+        "safe_rate": 0.0,
+        "switch_rate": 0.0,
+        "nominal_mse": 0.0,
+        "learned_mse": 1.3552527156068805e-20
+      }
+    },
+    {
+      "seed": 108,
+      "scenario": "abundant",
+      "differences": {
+        "mean_drive": 0.0,
+        "safe_rate": 0.0,
+        "switch_rate": 0.0,
+        "nominal_mse": 2.710505431213761e-20,
+        "learned_mse": 5.082197683525802e-21
+      }
+    },
+    {
+      "seed": 108,
+      "scenario": "scarce",
+      "differences": {
+        "mean_drive": 1.3877787807814457e-17,
+        "safe_rate": 0.0,
+        "switch_rate": 0.0,
+        "nominal_mse": 1.3552527156068805e-20,
+        "learned_mse": 3.7269449679189215e-20
+      }
+    },
+    {
+      "seed": 108,
+      "scenario": "moving_food",
+      "differences": {
+        "mean_drive": 0.0,
+        "safe_rate": 0.0,
+        "switch_rate": 0.0,
+        "nominal_mse": 0.0,
+        "learned_mse": 2.710505431213761e-20
+      }
+    },
+    {
+      "seed": 108,
+      "scenario": "caring",
+      "differences": {
+        "mean_drive": 0.0,
+        "safe_rate": 0.0,
+        "switch_rate": 0.0,
+        "nominal_mse": 0.0,
+        "learned_mse": 3.3881317890172014e-21
+      }
+    },
+    {
+      "seed": 108,
+      "scenario": "quiet",
+      "differences": {
+        "mean_drive": 0.0,
+        "safe_rate": 0.0,
+        "switch_rate": 0.0,
+        "nominal_mse": 4.0657581468206416e-20,
+        "learned_mse": 1.3552527156068805e-20
+      }
+    },
+    {
+      "seed": 108,
+      "scenario": "novel_text",
+      "differences": {
+        "mean_drive": 0.0,
+        "safe_rate": 0.0,
+        "switch_rate": 0.0,
+        "nominal_mse": 2.710505431213761e-20,
+        "learned_mse": 5.082197683525802e-21
+      }
+    },
+    {
+      "seed": 108,
+      "scenario": "anomaly",
+      "differences": {
+        "mean_drive": 1.3877787807814457e-17,
+        "safe_rate": 0.0,
+        "switch_rate": 0.0,
+        "nominal_mse": 0.0,
+        "learned_mse": 2.371692252312041e-20
+      }
+    },
+    {
+      "seed": 109,
+      "scenario": "abundant",
+      "differences": {
+        "mean_drive": 2.7755575615628914e-17,
+        "safe_rate": 0.0,
+        "switch_rate": 0.0,
+        "nominal_mse": 6.776263578034403e-21,
+        "learned_mse": 1.3552527156068805e-20
+      }
+    },
+    {
+      "seed": 109,
+      "scenario": "scarce",
+      "differences": {
+        "mean_drive": 0.0,
+        "safe_rate": 0.0,
+        "switch_rate": 0.0,
+        "nominal_mse": 4.743384504624082e-20,
+        "learned_mse": 1.3552527156068805e-20
+      }
+    },
+    {
+      "seed": 109,
+      "scenario": "moving_food",
+      "differences": {
+        "mean_drive": 0.0,
+        "safe_rate": 0.0,
+        "switch_rate": 0.0,
+        "nominal_mse": 2.710505431213761e-20,
+        "learned_mse": 2.710505431213761e-20
+      }
+    },
+    {
+      "seed": 109,
+      "scenario": "caring",
+      "differences": {
+        "mean_drive": 0.0,
+        "safe_rate": 0.0,
+        "switch_rate": 0.0,
+        "nominal_mse": 3.3881317890172014e-20,
+        "learned_mse": 3.3881317890172014e-21
+      }
+    },
+    {
+      "seed": 109,
+      "scenario": "quiet",
+      "differences": {
+        "mean_drive": 0.0,
+        "safe_rate": 0.0,
+        "switch_rate": 0.0,
+        "nominal_mse": 0.0,
+        "learned_mse": 1.6940658945086007e-20
+      }
+    },
+    {
+      "seed": 109,
+      "scenario": "novel_text",
+      "differences": {
+        "mean_drive": 2.7755575615628914e-17,
+        "safe_rate": 0.0,
+        "switch_rate": 0.0,
+        "nominal_mse": 6.776263578034403e-21,
+        "learned_mse": 1.3552527156068805e-20
+      }
+    },
+    {
+      "seed": 109,
+      "scenario": "anomaly",
+      "differences": {
+        "mean_drive": 1.3877787807814457e-17,
+        "safe_rate": 0.0,
+        "switch_rate": 0.0,
+        "nominal_mse": 4.743384504624082e-20,
+        "learned_mse": 1.3552527156068805e-20
+      }
+    }
+  ],
+  "note": "old observed holdout used exclusively for compatibility regression; not new model selection"
+}

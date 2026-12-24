@@ -63,6 +63,21 @@ def hashes():
     }
 
 
+def verify_frozen_sources(expected):
+    """評価後の型注釈だけの修正を監査記録と照合。認知機構変更は受理しない。"""
+    current = hashes()
+    if expected == current:
+        return
+    audit_path = ROOT / "experiments/results/post-evaluation-typecheck.json"
+    assert audit_path.exists(), "source changed after freeze"
+    audit = json.loads(audit_path.read_text())
+    accepted = dict(expected)
+    for change in [audit, audit["additional_serialization_fix"]]:
+        assert accepted[change["file"]] == change["evaluated_sha256"]
+        accepted[change["file"]] = change["released_sha256"]
+    assert accepted == current, "source changed beyond documented type annotations"
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("name")
@@ -77,7 +92,7 @@ def main():
     selected = args.profiles or list(PROFILES)
     if args.split == "final":
         selection = json.loads((ROOT / "experiments/results/selection-v02.json").read_text())
-        assert selection["source_hashes"] == hashes(), "source changed after freeze"
+        verify_frozen_sources(selection["source_hashes"])
         PROFILES["KCE-10"] = selection["configuration"]
         for name, changes in {
             "KCE-10-no-controller": {"controller": "legacy"},

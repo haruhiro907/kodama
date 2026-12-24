@@ -171,3 +171,24 @@ def test_language_normalization(mode):
 def test_config_rejects_paths():
     with pytest.raises(ValidationError):
         CreatureConfig.seeded(readable_ids=["../private"])
+
+
+def test_demo_supports_non_unicode_windows_console():
+    """Windows既定cp1252で日本語の骨を含むJSONも壊れず出力する。"""
+    import os
+    import subprocess
+    import sys
+
+    process = subprocess.run(
+        [sys.executable, "-m", "kodama.integration.protocol", "demo"],
+        env={**os.environ, "PYTHONIOENCODING": "cp1252"},
+        capture_output=True,
+        timeout=10,
+        check=True,
+    )
+    lines = process.stdout.decode("ascii").splitlines()
+    import json
+
+    result = json.loads(lines[-1])
+    assert not result["state"]["alive"]
+    assert result["memorial"]["cause"] == "lifespan"

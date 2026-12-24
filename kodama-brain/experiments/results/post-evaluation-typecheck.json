@@ -1,0 +1,47 @@
+{
+  "reason": "mypy branch union inference fix; annotations only, no execution logic or model/configuration changes after holdout",
+  "file": "src/kodama/integration/protocol.py",
+  "evaluated_sha256": "4710856369ba47da6bb44e7bffab75aa473c1f1883cbcf65c3af4cd6df9b1f88",
+  "released_sha256": "f18de25c85291876dd2c364c2dae86ed836803b0866f483b890f43be0246694d",
+  "diff": [
+    "--- \n",
+    "+++ \n",
+    "@@ -24,7 +24,8 @@\n",
+    "             if request.get(\"protocol_version\", PROTOCOL_VERSION) not in (\"0.1\", \"0.2\"):\n",
+    "                 raise ValueError(\"\u672a\u5bfe\u5fdc\u306eprotocol_version\")\n",
+    "             method = request[\"method\"]\n",
+    "-            argument = request.get(\"data\")\n",
+    "+            argument: Any = request.get(\"data\")\n",
+    "+            result: Any\n",
+    "             engine = self.engine\n",
+    "             if method == \"initialize\":\n",
+    "                 self.engine = CognitiveEngine(CreatureConfig.model_validate(argument))\n"
+  ],
+  "additional_serialization_fix": {
+    "reason": "Windows cp1252 stdout cannot encode Japanese; JSON ASCII escaping preserves decoded values; demo only, not cognitive logic",
+    "file": "src/kodama/integration/demo.py",
+    "evaluated_sha256": "16d02adb531b7477133e9d07783b0702da028a9ee94e056f6ee76461890b1dbd",
+    "released_sha256": "fba128885f8e4b1fbe604f14ac2e14415d54aca692c092b096dca5e2cdf31207",
+    "diff": [
+      "--- \n",
+      "+++ \n",
+      "@@ -24,7 +24,7 @@\n",
+      "         if engine.get_state().alive:\n",
+      "             engine.observe(Observation(source_id=\"book\", food_available=True, user_present=True))\n",
+      "         for intent in engine.tick(1.0):\n",
+      "-            print(json.dumps(jsonable(intent), ensure_ascii=False))\n",
+      "+            print(json.dumps(jsonable(intent), ensure_ascii=True))\n",
+      "             if intent.action != Action.EXPORT_BONE:\n",
+      "                 engine.feedback(ActionResult(intent_id=intent.id, success=True))\n",
+      "     print(\n",
+      "@@ -34,6 +34,6 @@\n",
+      "                 \"bone\": engine.bone(),\n",
+      "                 \"memorial\": jsonable(engine.runtime.memorial),\n",
+      "             },\n",
+      "-            ensure_ascii=False,\n",
+      "+            ensure_ascii=True,\n",
+      "         )\n",
+      "     )\n"
+    ]
+  }
+}

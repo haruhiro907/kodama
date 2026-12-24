@@ -1,0 +1,28 @@
+{
+  "intent_requests_only": [
+    {
+      "id": "kodama-0000000000000002-0000000000000001",
+      "action": "rest",
+      "target_id": null,
+      "duration": 1.0,
+      "payload": null
+    }
+  ],
+  "state": {
+    "energy": 0.7826934393679894,
+    "hunger": 0.22307541417601412,
+    "fatigue": 0.16730656063201063,
+    "boredom": 0.26730656063201064,
+    "curiosity": 0.5,
+    "loneliness": 0.20769180472533805,
+    "stress": 0.04519262204666373,
+    "health": 1.0,
+    "trust": 0.5,
+    "fear": 0.0,
+    "age": 1.0,
+    "knowledge": 0,
+    "memory_load": 0.0,
+    "alive": true,
+    "tick": 1
+  }
+}

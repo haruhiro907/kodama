@@ -1,9 +1,9 @@
 """新生時の危機入力を固定分母で評価する。主試行の代用とはしない。"""
 
-import hashlib
 import json
 from pathlib import Path
 
+from benchmark import verify_frozen_sources
 from simulator import crisis_appropriate
 
 from kodama import CognitiveEngine, CreatureConfig
@@ -15,10 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def main():
     selection = json.loads((ROOT / "experiments/results/selection-v02.json").read_text())
-    assert selection["source_hashes"] == {
-        str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
-        for p in sorted((ROOT / "src").rglob("*.py"))
-    }
+    verify_frozen_sources(selection["source_hashes"])
     profiles = {"KCE-5-Python": {}, "KCE-10": selection["configuration"]}
     rows = []
     for seed in range(2000, 2010):

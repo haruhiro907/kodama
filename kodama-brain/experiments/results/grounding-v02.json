@@ -1,0 +1,75 @@
+{
+  "task": "trained meaningless cue/action pairs; test on100 independently generated physiological states per seed; module grounding plus real engine utility, not a conversational task",
+  "rows": [
+    {
+      "seed": 200,
+      "queries": 200,
+      "correct_before": 41,
+      "correct_after": 51,
+      "target_utility_shift": 0.06417579047442967
+    },
+    {
+      "seed": 201,
+      "queries": 200,
+      "correct_before": 39,
+      "correct_after": 47,
+      "target_utility_shift": 0.06647598829973891
+    },
+    {
+      "seed": 202,
+      "queries": 200,
+      "correct_before": 52,
+      "correct_after": 57,
+      "target_utility_shift": 0.0514669098270398
+    },
+    {
+      "seed": 203,
+      "queries": 200,
+      "correct_before": 51,
+      "correct_after": 56,
+      "target_utility_shift": 0.03240149124961006
+    },
+    {
+      "seed": 204,
+      "queries": 200,
+      "correct_before": 37,
+      "correct_after": 42,
+      "target_utility_shift": 0.058333012604235304
+    },
+    {
+      "seed": 205,
+      "queries": 200,
+      "correct_before": 37,
+      "correct_after": 49,
+      "target_utility_shift": 0.07127901170176369
+    },
+    {
+      "seed": 206,
+      "queries": 200,
+      "correct_before": 39,
+      "correct_after": 46,
+      "target_utility_shift": 0.07885267899654246
+    },
+    {
+      "seed": 207,
+      "queries": 200,
+      "correct_before": 50,
+      "correct_after": 61,
+      "target_utility_shift": 0.03768023402057797
+    },
+    {
+      "seed": 208,
+      "queries": 200,
+      "correct_before": 39,
+      "correct_after": 49,
+      "target_utility_shift": 0.06253753139169749
+    },
+    {
+      "seed": 209,
+      "queries": 200,
+      "correct_before": 42,
+      "correct_after": 53,
+      "target_utility_shift": 0.07371999229879832
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "tolerance": 1e-10,
+  "rows": [
+    {
+      "seed": 0,
+      "algorithm": "bandit",
+      "ticks": 150,
+      "status": "pass"
+    },
+    {
+      "seed": 1,
+      "algorithm": "bandit",
+      "ticks": 150,
+      "status": "pass"
+    },
+    {
+      "seed": 9,
+      "algorithm": "bandit",
+      "ticks": 150,
+      "status": "pass"
+    },
+    {
+      "seed": 0,
+      "algorithm": "q_learning",
+      "ticks": 150,
+      "status": "pass"
+    },
+    {
+      "seed": 1,
+      "algorithm": "q_learning",
+      "ticks": 150,
+      "status": "pass"
+    },
+    {
+      "seed": 9,
+      "algorithm": "q_learning",
+      "ticks": 150,
+      "status": "pass"
+    },
+    {
+      "seed": 0,
+      "algorithm": "sarsa",
+      "ticks": 150,
+      "status": "pass"
+    },
+    {
+      "seed": 1,
+      "algorithm": "sarsa",
+      "ticks": 150,
+      "status": "pass"
+    },
+    {
+      "seed": 9,
+      "algorithm": "sarsa",
+      "ticks": 150,
+      "status": "pass"
+    }
+  ]
+}
