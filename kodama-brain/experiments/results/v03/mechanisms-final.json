@@ -1,0 +1,6194 @@
+{
+  "belief": [
+    {
+      "seed": 6300,
+      "change_probability": 0.02,
+      "brier_filter": 0.08962597932749909,
+      "brier_reactive": 0.26,
+      "error_filter": 0.112,
+      "error_reactive": 0.26,
+      "changes": 25,
+      "recovery_ticks": [
+        14,
+        10,
+        10,
+        null,
+        null,
+        5,
+        null,
+        3,
+        6,
+        8,
+        null,
+        3,
+        20,
+        null,
+        8,
+        null,
+        12,
+        11,
+        22,
+        10,
+        7,
+        12,
+        6,
+        14,
+        12
+      ],
+      "curve": [
+        {
+          "tick": 25,
+          "brier_filter": 0.03883048997470526,
+          "brier_reactive": 0.16
+        },
+        {
+          "tick": 50,
+          "brier_filter": 0.14640435048693193,
+          "brier_reactive": 0.26
+        },
+        {
+          "tick": 75,
+          "brier_filter": 0.1055830184366518,
+          "brier_reactive": 0.25333333333333335
+        },
+        {
+          "tick": 100,
+          "brier_filter": 0.12774331583988902,
+          "brier_reactive": 0.27
+        },
+        {
+          "tick": 125,
+          "brier_filter": 0.11876166779631299,
+          "brier_reactive": 0.288
+        },
+        {
+          "tick": 150,
+          "brier_filter": 0.11666200752924819,
+          "brier_reactive": 0.2866666666666667
+        },
+        {
+          "tick": 175,
+          "brier_filter": 0.11240790151331662,
+          "brier_reactive": 0.2742857142857143
+        },
+        {
+          "tick": 200,
+          "brier_filter": 0.11817123898053848,
+          "brier_reactive": 0.265
+        },
+        {
+          "tick": 225,
+          "brier_filter": 0.10740733641404344,
+          "brier_reactive": 0.26222222222222225
+        },
+        {
+          "tick": 250,
+          "brier_filter": 0.12325164611227915,
+          "brier_reactive": 0.268
+        },
+        {
+          "tick": 275,
+          "brier_filter": 0.12080454147765604,
+          "brier_reactive": 0.26181818181818184
+        },
+        {
+          "tick": 300,
+          "brier_filter": 0.13405006753710594,
+          "brier_reactive": 0.2733333333333333
+        },
+        {
+          "tick": 325,
+          "brier_filter": 0.12395943498466533,
+          "brier_reactive": 0.25846153846153846
+        },
+        {
+          "tick": 350,
+          "brier_filter": 0.11633561234475669,
+          "brier_reactive": 0.2542857142857143
+        },
+        {
+          "tick": 375,
+          "brier_filter": 0.11074089544728007,
+          "brier_reactive": 0.256
+        },
+        {
+          "tick": 400,
+          "brier_filter": 0.10626201179332817,
+          "brier_reactive": 0.26
+        },
+        {
+          "tick": 425,
+          "brier_filter": 0.10131478326513034,
+          "brier_reactive": 0.25882352941176473
+        },
+        {
+          "tick": 450,
+          "brier_filter": 0.09860941539343375,
+          "brier_reactive": 0.26
+        },
+        {
+          "tick": 475,
+          "brier_filter": 0.09475900792123734,
+          "brier_reactive": 0.25894736842105265
+        },
+        {
+          "tick": 500,
+          "brier_filter": 0.09025458812401646,
+          "brier_reactive": 0.252
+        },
+        {
+          "tick": 525,
+          "brier_filter": 0.08734885793880197,
+          "brier_reactive": 0.25333333333333335
+        },
+        {
+          "tick": 550,
+          "brier_filter": 0.08537783284605549,
+          "brier_reactive": 0.2545454545454545
+        },
+        {
+          "tick": 575,
+          "brier_filter": 0.0840028454991085,
+          "brier_reactive": 0.2539130434782609
+        },
+        {
+          "tick": 600,
+          "brier_filter": 0.0917144693991934,
+          "brier_reactive": 0.25833333333333336
+        },
+        {
+          "tick": 625,
+          "brier_filter": 0.09385963344506673,
+          "brier_reactive": 0.2592
+        },
+        {
+          "tick": 650,
+          "brier_filter": 0.09077944764456863,
+          "brier_reactive": 0.2553846153846154
+        },
+        {
+          "tick": 675,
+          "brier_filter": 0.09133723801543822,
+          "brier_reactive": 0.2562962962962963
+        },
+        {
+          "tick": 700,
+          "brier_filter": 0.08903094688027334,
+          "brier_reactive": 0.2542857142857143
+        },
+        {
+          "tick": 725,
+          "brier_filter": 0.08977505748839704,
+          "brier_reactive": 0.25517241379310346
+        },
+        {
+          "tick": 750,
+          "brier_filter": 0.09060325586026137,
+          "brier_reactive": 0.256
+        },
+        {
+          "tick": 775,
+          "brier_filter": 0.09119848520393772,
+          "brier_reactive": 0.2541935483870968
+        },
+        {
+          "tick": 800,
+          "brier_filter": 0.09170887153186173,
+          "brier_reactive": 0.25375
+        },
+        {
+          "tick": 825,
+          "brier_filter": 0.09211141407755809,
+          "brier_reactive": 0.2545454545454545
+        },
+        {
+          "tick": 850,
+          "brier_filter": 0.09088629054274498,
+          "brier_reactive": 0.25882352941176473
+        },
+        {
+          "tick": 875,
+          "brier_filter": 0.08896971828969953,
+          "brier_reactive": 0.25942857142857145
+        },
+        {
+          "tick": 900,
+          "brier_filter": 0.0872188060344645,
+          "brier_reactive": 0.2588888888888889
+        },
+        {
+          "tick": 925,
+          "brier_filter": 0.0890494075811563,
+          "brier_reactive": 0.26054054054054054
+        },
+        {
+          "tick": 950,
+          "brier_filter": 0.09152558399186948,
+          "brier_reactive": 0.25894736842105265
+        },
+        {
+          "tick": 975,
+          "brier_filter": 0.09131769085596461,
+          "brier_reactive": 0.2594871794871795
+        },
+        {
+          "tick": 1000,
+          "brier_filter": 0.08962597932749909,
+          "brier_reactive": 0.26
+        }
+      ]
+    },
+    {
+      "seed": 6300,
+      "change_probability": 0.15,
+      "brier_filter": 0.17244007476190334,
+      "brier_reactive": 0.26,
+      "error_filter": 0.256,
+      "error_reactive": 0.26,
+      "changes": 163,
+      "recovery_ticks": [
+        7,
+        null,
+        null,
+        null,
+        3,
+        null,
+        null,
+        null,
+        null,
+        10,
+        null,
+        null,
+        null,
+        null,
+        null,
+        6,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        4,
+        null,
+        3,
+        null,
+        null,
+        5,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        3,
+        null,
+        null,
+        10,
+        null,
+        null,
+        null,
+        null,
+        null,
+        6,
+        null,
+        5,
+        6,
+        null,
+        7,
+        8,
+        null,
+        null,
+        4,
+        null,
+        null,
+        3,
+        6,
+        5,
+        null,
+        null,
+        null,
+        6,
+        6,
+        3,
+        null,
+        null,
+        3,
+        null,
+        null,
+        8,
+        11,
+        null,
+        4,
+        null,
+        7,
+        null,
+        10,
+        null,
+        null,
+        5,
+        null,
+        null,
+        null,
+        6,
+        null,
+        4,
+        7,
+        null,
+        7,
+        null,
+        null,
+        null,
+        null,
+        null,
+        4,
+        null,
+        null,
+        null,
+        null,
+        null,
+        3,
+        7,
+        null,
+        null,
+        null,
+        null,
+        8,
+        null,
+        null,
+        4,
+        null,
+        null,
+        8,
+        null,
+        11,
+        6,
+        null,
+        null,
+        3,
+        null,
+        null,
+        8,
+        5,
+        null,
+        null,
+        4,
+        7,
+        null,
+        null,
+        null,
+        15,
+        null,
+        3,
+        null,
+        3,
+        null,
+        null,
+        null,
+        7,
+        7,
+        null,
+        null,
+        6,
+        null,
+        null,
+        null,
+        7,
+        null,
+        null,
+        3,
+        null,
+        3,
+        null,
+        null,
+        9,
+        null,
+        null,
+        12,
+        13,
+        null
+      ],
+      "curve": [
+        {
+          "tick": 25,
+          "brier_filter": 0.1990137399226554,
+          "brier_reactive": 0.16
+        },
+        {
+          "tick": 50,
+          "brier_filter": 0.1935354743468929,
+          "brier_reactive": 0.26
+        },
+        {
+          "tick": 75,
+          "brier_filter": 0.19142805204724012,
+          "brier_reactive": 0.25333333333333335
+        },
+        {
+          "tick": 100,
+          "brier_filter": 0.18169222209668592,
+          "brier_reactive": 0.27
+        },
+        {
+          "tick": 125,
+          "brier_filter": 0.21837757304668212,
+          "brier_reactive": 0.288
+        },
+        {
+          "tick": 150,
+          "brier_filter": 0.21056034118802774,
+          "brier_reactive": 0.2866666666666667
+        },
+        {
+          "tick": 175,
+          "brier_filter": 0.21932418020565486,
+          "brier_reactive": 0.2742857142857143
+        },
+        {
+          "tick": 200,
+          "brier_filter": 0.21420737125015507,
+          "brier_reactive": 0.265
+        },
+        {
+          "tick": 225,
+          "brier_filter": 0.2252948806602743,
+          "brier_reactive": 0.26222222222222225
+        },
+        {
+          "tick": 250,
+          "brier_filter": 0.22533108465563373,
+          "brier_reactive": 0.268
+        },
+        {
+          "tick": 275,
+          "brier_filter": 0.2278493914397535,
+          "brier_reactive": 0.26181818181818184
+        },
+        {
+          "tick": 300,
+          "brier_filter": 0.23069851411392828,
+          "brier_reactive": 0.2733333333333333
+        },
+        {
+          "tick": 325,
+          "brier_filter": 0.2231203190344741,
+          "brier_reactive": 0.25846153846153846
+        },
+        {
+          "tick": 350,
+          "brier_filter": 0.2180778522182209,
+          "brier_reactive": 0.2542857142857143
+        },
+        {
+          "tick": 375,
+          "brier_filter": 0.22501808332720466,
+          "brier_reactive": 0.256
+        },
+        {
+          "tick": 400,
+          "brier_filter": 0.21564123286127262,
+          "brier_reactive": 0.26
+        },
+        {
+          "tick": 425,
+          "brier_filter": 0.21387183111826694,
+          "brier_reactive": 0.25882352941176473
+        },
+        {
+          "tick": 450,
+          "brier_filter": 0.2177589331300473,
+          "brier_reactive": 0.26
+        },
+        {
+          "tick": 475,
+          "brier_filter": 0.21338205620720319,
+          "brier_reactive": 0.25894736842105265
+        },
+        {
+          "tick": 500,
+          "brier_filter": 0.20745820489281594,
+          "brier_reactive": 0.252
+        },
+        {
+          "tick": 525,
+          "brier_filter": 0.20084142403574373,
+          "brier_reactive": 0.25333333333333335
+        },
+        {
+          "tick": 550,
+          "brier_filter": 0.19434217680174595,
+          "brier_reactive": 0.2545454545454545
+        },
+        {
+          "tick": 575,
+          "brier_filter": 0.19402047654013788,
+          "brier_reactive": 0.2539130434782609
+        },
+        {
+          "tick": 600,
+          "brier_filter": 0.19519037161066558,
+          "brier_reactive": 0.25833333333333336
+        },
+        {
+          "tick": 625,
+          "brier_filter": 0.1944392416440583,
+          "brier_reactive": 0.2592
+        },
+        {
+          "tick": 650,
+          "brier_filter": 0.19101217321270253,
+          "brier_reactive": 0.2553846153846154
+        },
+        {
+          "tick": 675,
+          "brier_filter": 0.1868462387586936,
+          "brier_reactive": 0.2562962962962963
+        },
+        {
+          "tick": 700,
+          "brier_filter": 0.18401954060611284,
+          "brier_reactive": 0.2542857142857143
+        },
+        {
+          "tick": 725,
+          "brier_filter": 0.17957110374819288,
+          "brier_reactive": 0.25517241379310346
+        },
+        {
+          "tick": 750,
+          "brier_filter": 0.1805032207694667,
+          "brier_reactive": 0.256
+        },
+        {
+          "tick": 775,
+          "brier_filter": 0.17919366964271058,
+          "brier_reactive": 0.2541935483870968
+        },
+        {
+          "tick": 800,
+          "brier_filter": 0.18143253603719,
+          "brier_reactive": 0.25375
+        },
+        {
+          "tick": 825,
+          "brier_filter": 0.179815710373296,
+          "brier_reactive": 0.2545454545454545
+        },
+        {
+          "tick": 850,
+          "brier_filter": 0.17611436814225837,
+          "brier_reactive": 0.25882352941176473
+        },
+        {
+          "tick": 875,
+          "brier_filter": 0.1750299622726602,
+          "brier_reactive": 0.25942857142857145
+        },
+        {
+          "tick": 900,
+          "brier_filter": 0.1719897084163056,
+          "brier_reactive": 0.2588888888888889
+        },
+        {
+          "tick": 925,
+          "brier_filter": 0.17386212690009928,
+          "brier_reactive": 0.26054054054054054
+        },
+        {
+          "tick": 950,
+          "brier_filter": 0.17465648359281902,
+          "brier_reactive": 0.25894736842105265
+        },
+        {
+          "tick": 975,
+          "brier_filter": 0.1740681476572085,
+          "brier_reactive": 0.2594871794871795
+        },
+        {
+          "tick": 1000,
+          "brier_filter": 0.17244007476190334,
+          "brier_reactive": 0.26
+        }
+      ]
+    },
+    {
+      "seed": 6301,
+      "change_probability": 0.02,
+      "brier_filter": 0.07981164023466117,
+      "brier_reactive": 0.236,
+      "error_filter": 0.103,
+      "error_reactive": 0.236,
+      "changes": 20,
+      "recovery_ticks": [
+        5,
+        11,
+        8,
+        9,
+        8,
+        10,
+        12,
+        8,
+        6,
+        8,
+        10,
+        5,
+        4,
+        10,
+        11,
+        6,
+        6,
+        11,
+        6,
+        3
+      ],
+      "curve": [
+        {
+          "tick": 25,
+          "brier_filter": 0.051032313961461864,
+          "brier_reactive": 0.16
+        },
+        {
+          "tick": 50,
+          "brier_filter": 0.04859842490830807,
+          "brier_reactive": 0.18
+        },
+        {
+          "tick": 75,
+          "brier_filter": 0.09144731964312956,
+          "brier_reactive": 0.17333333333333334
+        },
+        {
+          "tick": 100,
+          "brier_filter": 0.09772026474837184,
+          "brier_reactive": 0.2
+        },
+        {
+          "tick": 125,
+          "brier_filter": 0.10061019317880811,
+          "brier_reactive": 0.232
+        },
+        {
+          "tick": 150,
+          "brier_filter": 0.12234128478939356,
+          "brier_reactive": 0.26
+        },
+        {
+          "tick": 175,
+          "brier_filter": 0.11414737391572838,
+          "brier_reactive": 0.25142857142857145
+        },
+        {
+          "tick": 200,
+          "brier_filter": 0.12422388986231052,
+          "brier_reactive": 0.25
+        },
+        {
+          "tick": 225,
+          "brier_filter": 0.1130801247548433,
+          "brier_reactive": 0.24444444444444444
+        },
+        {
+          "tick": 250,
+          "brier_filter": 0.10311945912187905,
+          "brier_reactive": 0.244
+        },
+        {
+          "tick": 275,
+          "brier_filter": 0.0983758814295023,
+          "brier_reactive": 0.24727272727272728
+        },
+        {
+          "tick": 300,
+          "brier_filter": 0.09670868568494008,
+          "brier_reactive": 0.23666666666666666
+        },
+        {
+          "tick": 325,
+          "brier_filter": 0.10616446972753754,
+          "brier_reactive": 0.24
+        },
+        {
+          "tick": 350,
+          "brier_filter": 0.10838464988304822,
+          "brier_reactive": 0.23714285714285716
+        },
+        {
+          "tick": 375,
+          "brier_filter": 0.10207876089538037,
+          "brier_reactive": 0.23733333333333334
+        },
+        {
+          "tick": 400,
+          "brier_filter": 0.10359635263982721,
+          "brier_reactive": 0.24
+        },
+        {
+          "tick": 425,
+          "brier_filter": 0.09934031154366683,
+          "brier_reactive": 0.24
+        },
+        {
+          "tick": 450,
+          "brier_filter": 0.09461690020861724,
+          "brier_reactive": 0.23777777777777778
+        },
+        {
+          "tick": 475,
+          "brier_filter": 0.09217931182608229,
+          "brier_reactive": 0.24
+        },
+        {
+          "tick": 500,
+          "brier_filter": 0.0892880054499743,
+          "brier_reactive": 0.238
+        },
+        {
+          "tick": 525,
+          "brier_filter": 0.08802119410645429,
+          "brier_reactive": 0.2361904761904762
+        },
+        {
+          "tick": 550,
+          "brier_filter": 0.08498816914376821,
+          "brier_reactive": 0.23454545454545456
+        },
+        {
+          "tick": 575,
+          "brier_filter": 0.09030791275769066,
+          "brier_reactive": 0.23652173913043478
+        },
+        {
+          "tick": 600,
+          "brier_filter": 0.08845338239044537,
+          "brier_reactive": 0.23666666666666666
+        },
+        {
+          "tick": 625,
+          "brier_filter": 0.08514524144685572,
+          "brier_reactive": 0.2336
+        },
+        {
+          "tick": 650,
+          "brier_filter": 0.08422974235717216,
+          "brier_reactive": 0.23692307692307693
+        },
+        {
+          "tick": 675,
+          "brier_filter": 0.08168674026156571,
+          "brier_reactive": 0.23407407407407407
+        },
+        {
+          "tick": 700,
+          "brier_filter": 0.08102572830581196,
+          "brier_reactive": 0.2357142857142857
+        },
+        {
+          "tick": 725,
+          "brier_filter": 0.07984199641013458,
+          "brier_reactive": 0.2386206896551724
+        },
+        {
+          "tick": 750,
+          "brier_filter": 0.0808127406298911,
+          "brier_reactive": 0.23733333333333334
+        },
+        {
+          "tick": 775,
+          "brier_filter": 0.07830042097915642,
+          "brier_reactive": 0.23225806451612904
+        },
+        {
+          "tick": 800,
+          "brier_filter": 0.0780742150040446,
+          "brier_reactive": 0.23
+        },
+        {
+          "tick": 825,
+          "brier_filter": 0.07753967782188978,
+          "brier_reactive": 0.22787878787878788
+        },
+        {
+          "tick": 850,
+          "brier_filter": 0.08127989741850516,
+          "brier_reactive": 0.22705882352941176
+        },
+        {
+          "tick": 875,
+          "brier_filter": 0.08207703667035515,
+          "brier_reactive": 0.232
+        },
+        {
+          "tick": 900,
+          "brier_filter": 0.07993438390619254,
+          "brier_reactive": 0.22777777777777777
+        },
+        {
+          "tick": 925,
+          "brier_filter": 0.07961699553694866,
+          "brier_reactive": 0.2281081081081081
+        },
+        {
+          "tick": 950,
+          "brier_filter": 0.08078983744883556,
+          "brier_reactive": 0.2305263157894737
+        },
+        {
+          "tick": 975,
+          "brier_filter": 0.0809316446382844,
+          "brier_reactive": 0.23487179487179488
+        },
+        {
+          "tick": 1000,
+          "brier_filter": 0.07981164023466117,
+          "brier_reactive": 0.236
+        }
+      ]
+    },
+    {
+      "seed": 6301,
+      "change_probability": 0.15,
+      "brier_filter": 0.1727219869977377,
+      "brier_reactive": 0.236,
+      "error_filter": 0.249,
+      "error_reactive": 0.236,
+      "changes": 145,
+      "recovery_ticks": [
+        null,
+        4,
+        null,
+        5,
+        null,
+        null,
+        null,
+        null,
+        3,
+        null,
+        3,
+        null,
+        null,
+        null,
+        4,
+        null,
+        5,
+        8,
+        null,
+        5,
+        null,
+        null,
+        3,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        5,
+        13,
+        9,
+        null,
+        3,
+        null,
+        null,
+        null,
+        5,
+        null,
+        null,
+        3,
+        null,
+        3,
+        5,
+        null,
+        null,
+        4,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        3,
+        12,
+        null,
+        3,
+        9,
+        null,
+        null,
+        null,
+        null,
+        6,
+        6,
+        null,
+        4,
+        9,
+        null,
+        6,
+        6,
+        null,
+        null,
+        3,
+        null,
+        null,
+        null,
+        null,
+        null,
+        3,
+        null,
+        null,
+        null,
+        null,
+        null,
+        7,
+        null,
+        3,
+        null,
+        null,
+        null,
+        null,
+        null,
+        3,
+        null,
+        5,
+        null,
+        3,
+        9,
+        7,
+        null,
+        null,
+        null,
+        4,
+        null,
+        6,
+        null,
+        null,
+        4,
+        6,
+        null,
+        7,
+        null,
+        7,
+        9,
+        null,
+        null,
+        null,
+        6,
+        null,
+        null,
+        4,
+        6,
+        null,
+        3,
+        null,
+        3,
+        null,
+        3,
+        6,
+        6,
+        null,
+        4,
+        null,
+        9,
+        6,
+        6,
+        null,
+        3,
+        null,
+        null,
+        16,
+        null,
+        null,
+        3,
+        null
+      ],
+      "curve": [
+        {
+          "tick": 25,
+          "brier_filter": 0.24484069746447917,
+          "brier_reactive": 0.16
+        },
+        {
+          "tick": 50,
+          "brier_filter": 0.1804015594448996,
+          "brier_reactive": 0.18
+        },
+        {
+          "tick": 75,
+          "brier_filter": 0.21486045462291112,
+          "brier_reactive": 0.17333333333333334
+        },
+        {
+          "tick": 100,
+          "brier_filter": 0.21185796379503846,
+          "brier_reactive": 0.2
+        },
+        {
+          "tick": 125,
+          "brier_filter": 0.1992603868302136,
+          "brier_reactive": 0.232
+        },
+        {
+          "tick": 150,
+          "brier_filter": 0.23186469103225335,
+          "brier_reactive": 0.26
+        },
+        {
+          "tick": 175,
+          "brier_filter": 0.24755876982974884,
+          "brier_reactive": 0.25142857142857145
+        },
+        {
+          "tick": 200,
+          "brier_filter": 0.24239752192388703,
+          "brier_reactive": 0.25
+        },
+        {
+          "tick": 225,
+          "brier_filter": 0.234880774146893,
+          "brier_reactive": 0.24444444444444444
+        },
+        {
+          "tick": 250,
+          "brier_filter": 0.21796522985282837,
+          "brier_reactive": 0.244
+        },
+        {
+          "tick": 275,
+          "brier_filter": 0.2269009104937339,
+          "brier_reactive": 0.24727272727272728
+        },
+        {
+          "tick": 300,
+          "brier_filter": 0.21736113834822143,
+          "brier_reactive": 0.23666666666666666
+        },
+        {
+          "tick": 325,
+          "brier_filter": 0.22626196483841468,
+          "brier_reactive": 0.24
+        },
+        {
+          "tick": 350,
+          "brier_filter": 0.2200174189071657,
+          "brier_reactive": 0.23714285714285716
+        },
+        {
+          "tick": 375,
+          "brier_filter": 0.21403781443849232,
+          "brier_reactive": 0.23733333333333334
+        },
+        {
+          "tick": 400,
+          "brier_filter": 0.21338433915751254,
+          "brier_reactive": 0.24
+        },
+        {
+          "tick": 425,
+          "brier_filter": 0.20916392605670894,
+          "brier_reactive": 0.24
+        },
+        {
+          "tick": 450,
+          "brier_filter": 0.2048330845798515,
+          "brier_reactive": 0.23777777777777778
+        },
+        {
+          "tick": 475,
+          "brier_filter": 0.20526928857341886,
+          "brier_reactive": 0.24
+        },
+        {
+          "tick": 500,
+          "brier_filter": 0.2012633234282279,
+          "brier_reactive": 0.238
+        },
+        {
+          "tick": 525,
+          "brier_filter": 0.19662766945208524,
+          "brier_reactive": 0.2361904761904762
+        },
+        {
+          "tick": 550,
+          "brier_filter": 0.19660760221928794,
+          "brier_reactive": 0.23454545454545456
+        },
+        {
+          "tick": 575,
+          "brier_filter": 0.19540458572739275,
+          "brier_reactive": 0.23652173913043478
+        },
+        {
+          "tick": 600,
+          "brier_filter": 0.19636251369689206,
+          "brier_reactive": 0.23666666666666666
+        },
+        {
+          "tick": 625,
+          "brier_filter": 0.19162378869685678,
+          "brier_reactive": 0.2336
+        },
+        {
+          "tick": 650,
+          "brier_filter": 0.19383681347772522,
+          "brier_reactive": 0.23692307692307693
+        },
+        {
+          "tick": 675,
+          "brier_filter": 0.18960415939861378,
+          "brier_reactive": 0.23407407407407407
+        },
+        {
+          "tick": 700,
+          "brier_filter": 0.19011706653260232,
+          "brier_reactive": 0.2357142857142857
+        },
+        {
+          "tick": 725,
+          "brier_filter": 0.18985723314892766,
+          "brier_reactive": 0.2386206896551724
+        },
+        {
+          "tick": 750,
+          "brier_filter": 0.1876983622429726,
+          "brier_reactive": 0.23733333333333334
+        },
+        {
+          "tick": 775,
+          "brier_filter": 0.1854287065085968,
+          "brier_reactive": 0.23225806451612904
+        },
+        {
+          "tick": 800,
+          "brier_filter": 0.18386469036776165,
+          "brier_reactive": 0.23
+        },
+        {
+          "tick": 825,
+          "brier_filter": 0.1801290630506847,
+          "brier_reactive": 0.22787878787878788
+        },
+        {
+          "tick": 850,
+          "brier_filter": 0.1790202148675304,
+          "brier_reactive": 0.22705882352941176
+        },
+        {
+          "tick": 875,
+          "brier_filter": 0.1783297554126656,
+          "brier_reactive": 0.232
+        },
+        {
+          "tick": 900,
+          "brier_filter": 0.17432616936405299,
+          "brier_reactive": 0.22777777777777777
+        },
+        {
+          "tick": 925,
+          "brier_filter": 0.1714576516583632,
+          "brier_reactive": 0.2281081081081081
+        },
+        {
+          "tick": 950,
+          "brier_filter": 0.1761899849531499,
+          "brier_reactive": 0.2305263157894737
+        },
+        {
+          "tick": 975,
+          "brier_filter": 0.1748511315349507,
+          "brier_reactive": 0.23487179487179488
+        },
+        {
+          "tick": 1000,
+          "brier_filter": 0.1727219869977377,
+          "brier_reactive": 0.236
+        }
+      ]
+    },
+    {
+      "seed": 6302,
+      "change_probability": 0.02,
+      "brier_filter": 0.10719714665961438,
+      "brier_reactive": 0.281,
+      "error_filter": 0.138,
+      "error_reactive": 0.281,
+      "changes": 19,
+      "recovery_ticks": [
+        6,
+        7,
+        11,
+        21,
+        13,
+        6,
+        7,
+        16,
+        7,
+        7,
+        12,
+        null,
+        20,
+        6,
+        null,
+        18,
+        5,
+        8,
+        null
+      ],
+      "curve": [
+        {
+          "tick": 25,
+          "brier_filter": 0.10813044772050112,
+          "brier_reactive": 0.32
+        },
+        {
+          "tick": 50,
+          "brier_filter": 0.06127263257644848,
+          "brier_reactive": 0.26
+        },
+        {
+          "tick": 75,
+          "brier_filter": 0.06627745282791173,
+          "brier_reactive": 0.22666666666666666
+        },
+        {
+          "tick": 100,
+          "brier_filter": 0.0714766352357223,
+          "brier_reactive": 0.24
+        },
+        {
+          "tick": 125,
+          "brier_filter": 0.06220449335179517,
+          "brier_reactive": 0.224
+        },
+        {
+          "tick": 150,
+          "brier_filter": 0.05369790233320071,
+          "brier_reactive": 0.22666666666666666
+        },
+        {
+          "tick": 175,
+          "brier_filter": 0.05293537525403464,
+          "brier_reactive": 0.2342857142857143
+        },
+        {
+          "tick": 200,
+          "brier_filter": 0.05063738217287838,
+          "brier_reactive": 0.25
+        },
+        {
+          "tick": 225,
+          "brier_filter": 0.06596983666043031,
+          "brier_reactive": 0.26666666666666666
+        },
+        {
+          "tick": 250,
+          "brier_filter": 0.060514244972423484,
+          "brier_reactive": 0.256
+        },
+        {
+          "tick": 275,
+          "brier_filter": 0.07054929659377858,
+          "brier_reactive": 0.26545454545454544
+        },
+        {
+          "tick": 300,
+          "brier_filter": 0.07954320161712304,
+          "brier_reactive": 0.26666666666666666
+        },
+        {
+          "tick": 325,
+          "brier_filter": 0.07845529703196279,
+          "brier_reactive": 0.26153846153846155
+        },
+        {
+          "tick": 350,
+          "brier_filter": 0.0884137626625108,
+          "brier_reactive": 0.26285714285714284
+        },
+        {
+          "tick": 375,
+          "brier_filter": 0.08487776948947429,
+          "brier_reactive": 0.256
+        },
+        {
+          "tick": 400,
+          "brier_filter": 0.08422880271179661,
+          "brier_reactive": 0.2625
+        },
+        {
+          "tick": 425,
+          "brier_filter": 0.08508566672754471,
+          "brier_reactive": 0.2611764705882353
+        },
+        {
+          "tick": 450,
+          "brier_filter": 0.08986914507250233,
+          "brier_reactive": 0.26222222222222225
+        },
+        {
+          "tick": 475,
+          "brier_filter": 0.08633964030207063,
+          "brier_reactive": 0.25894736842105265
+        },
+        {
+          "tick": 500,
+          "brier_filter": 0.08238895592207804,
+          "brier_reactive": 0.256
+        },
+        {
+          "tick": 525,
+          "brier_filter": 0.07923812847283984,
+          "brier_reactive": 0.25333333333333335
+        },
+        {
+          "tick": 550,
+          "brier_filter": 0.07703709902188038,
+          "brier_reactive": 0.25636363636363635
+        },
+        {
+          "tick": 575,
+          "brier_filter": 0.07482309870180344,
+          "brier_reactive": 0.25565217391304346
+        },
+        {
+          "tick": 600,
+          "brier_filter": 0.0788139832483257,
+          "brier_reactive": 0.25666666666666665
+        },
+        {
+          "tick": 625,
+          "brier_filter": 0.08046780325975143,
+          "brier_reactive": 0.2528
+        },
+        {
+          "tick": 650,
+          "brier_filter": 0.08359973976276047,
+          "brier_reactive": 0.2569230769230769
+        },
+        {
+          "tick": 675,
+          "brier_filter": 0.10172876675559551,
+          "brier_reactive": 0.26666666666666666
+        },
+        {
+          "tick": 700,
+          "brier_filter": 0.09995085588966568,
+          "brier_reactive": 0.26142857142857145
+        },
+        {
+          "tick": 725,
+          "brier_filter": 0.0988689398515069,
+          "brier_reactive": 0.26482758620689656
+        },
+        {
+          "tick": 750,
+          "brier_filter": 0.10355981056312823,
+          "brier_reactive": 0.26666666666666666
+        },
+        {
+          "tick": 775,
+          "brier_filter": 0.10201674530119817,
+          "brier_reactive": 0.2709677419354839
+        },
+        {
+          "tick": 800,
+          "brier_filter": 0.10012043099173099,
+          "brier_reactive": 0.2675
+        },
+        {
+          "tick": 825,
+          "brier_filter": 0.09966513732840039,
+          "brier_reactive": 0.2678787878787879
+        },
+        {
+          "tick": 850,
+          "brier_filter": 0.09736920024429965,
+          "brier_reactive": 0.26588235294117646
+        },
+        {
+          "tick": 875,
+          "brier_filter": 0.09822939039714063,
+          "brier_reactive": 0.2674285714285714
+        },
+        {
+          "tick": 900,
+          "brier_filter": 0.09705852634382867,
+          "brier_reactive": 0.2677777777777778
+        },
+        {
+          "tick": 925,
+          "brier_filter": 0.09697478382923051,
+          "brier_reactive": 0.2691891891891892
+        },
+        {
+          "tick": 950,
+          "brier_filter": 0.09895344902743738,
+          "brier_reactive": 0.2736842105263158
+        },
+        {
+          "tick": 975,
+          "brier_filter": 0.10264278781463083,
+          "brier_reactive": 0.27692307692307694
+        },
+        {
+          "tick": 1000,
+          "brier_filter": 0.10719714665961438,
+          "brier_reactive": 0.281
+        }
+      ]
+    },
+    {
+      "seed": 6302,
+      "change_probability": 0.15,
+      "brier_filter": 0.20133748689601777,
+      "brier_reactive": 0.281,
+      "error_filter": 0.297,
+      "error_reactive": 0.281,
+      "changes": 148,
+      "recovery_ticks": [
+        null,
+        null,
+        3,
+        8,
+        6,
+        null,
+        null,
+        4,
+        5,
+        4,
+        null,
+        null,
+        null,
+        4,
+        null,
+        8,
+        4,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        4,
+        null,
+        null,
+        null,
+        3,
+        null,
+        null,
+        4,
+        null,
+        null,
+        null,
+        null,
+        3,
+        6,
+        null,
+        null,
+        null,
+        null,
+        null,
+        5,
+        4,
+        null,
+        3,
+        null,
+        null,
+        5,
+        null,
+        5,
+        null,
+        7,
+        null,
+        3,
+        7,
+        null,
+        null,
+        15,
+        null,
+        null,
+        null,
+        null,
+        3,
+        8,
+        null,
+        null,
+        6,
+        null,
+        3,
+        null,
+        null,
+        null,
+        5,
+        null,
+        null,
+        3,
+        null,
+        null,
+        3,
+        null,
+        7,
+        null,
+        5,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        9,
+        null,
+        null,
+        4,
+        5,
+        null,
+        20,
+        6,
+        null,
+        4,
+        null,
+        3,
+        null,
+        null,
+        null,
+        null,
+        null,
+        3,
+        null,
+        3,
+        13,
+        null,
+        null,
+        null,
+        5,
+        4,
+        null,
+        null,
+        null,
+        null,
+        3,
+        10,
+        6,
+        7,
+        null,
+        3,
+        null,
+        null,
+        null,
+        8,
+        5,
+        10,
+        7,
+        null,
+        6,
+        null,
+        3,
+        null,
+        3,
+        null,
+        null,
+        5,
+        null,
+        null,
+        null
+      ],
+      "curve": [
+        {
+          "tick": 25,
+          "brier_filter": 0.16246366039881063,
+          "brier_reactive": 0.32
+        },
+        {
+          "tick": 50,
+          "brier_filter": 0.15399391382851246,
+          "brier_reactive": 0.26
+        },
+        {
+          "tick": 75,
+          "brier_filter": 0.132505393837748,
+          "brier_reactive": 0.22666666666666666
+        },
+        {
+          "tick": 100,
+          "brier_filter": 0.12234685280951009,
+          "brier_reactive": 0.24
+        },
+        {
+          "tick": 125,
+          "brier_filter": 0.13991390105153642,
+          "brier_reactive": 0.224
+        },
+        {
+          "tick": 150,
+          "brier_filter": 0.13958554698860962,
+          "brier_reactive": 0.22666666666666666
+        },
+        {
+          "tick": 175,
+          "brier_filter": 0.165436140120111,
+          "brier_reactive": 0.2342857142857143
+        },
+        {
+          "tick": 200,
+          "brier_filter": 0.16052157685073432,
+          "brier_reactive": 0.25
+        },
+        {
+          "tick": 225,
+          "brier_filter": 0.18784588554045545,
+          "brier_reactive": 0.26666666666666666
+        },
+        {
+          "tick": 250,
+          "brier_filter": 0.1884828663117406,
+          "brier_reactive": 0.256
+        },
+        {
+          "tick": 275,
+          "brier_filter": 0.1879441075284473,
+          "brier_reactive": 0.26545454545454544
+        },
+        {
+          "tick": 300,
+          "brier_filter": 0.18269102759334582,
+          "brier_reactive": 0.26666666666666666
+        },
+        {
+          "tick": 325,
+          "brier_filter": 0.18051765351718121,
+          "brier_reactive": 0.26153846153846155
+        },
+        {
+          "tick": 350,
+          "brier_filter": 0.17776473025690012,
+          "brier_reactive": 0.26285714285714284
+        },
+        {
+          "tick": 375,
+          "brier_filter": 0.17504135271693022,
+          "brier_reactive": 0.256
+        },
+        {
+          "tick": 400,
+          "brier_filter": 0.1775223976774716,
+          "brier_reactive": 0.2625
+        },
+        {
+          "tick": 425,
+          "brier_filter": 0.1741173015850016,
+          "brier_reactive": 0.2611764705882353
+        },
+        {
+          "tick": 450,
+          "brier_filter": 0.17906726047723318,
+          "brier_reactive": 0.26222222222222225
+        },
+        {
+          "tick": 475,
+          "brier_filter": 0.1844881671660711,
+          "brier_reactive": 0.25894736842105265
+        },
+        {
+          "tick": 500,
+          "brier_filter": 0.17843073514213284,
+          "brier_reactive": 0.256
+        },
+        {
+          "tick": 525,
+          "brier_filter": 0.17722196283840097,
+          "brier_reactive": 0.25333333333333335
+        },
+        {
+          "tick": 550,
+          "brier_filter": 0.1825720005064165,
+          "brier_reactive": 0.25636363636363635
+        },
+        {
+          "tick": 575,
+          "brier_filter": 0.17834128962983875,
+          "brier_reactive": 0.25565217391304346
+        },
+        {
+          "tick": 600,
+          "brier_filter": 0.18562683970832605,
+          "brier_reactive": 0.25666666666666665
+        },
+        {
+          "tick": 625,
+          "brier_filter": 0.1872645545507627,
+          "brier_reactive": 0.2528
+        },
+        {
+          "tick": 650,
+          "brier_filter": 0.18853640225026777,
+          "brier_reactive": 0.2569230769230769
+        },
+        {
+          "tick": 675,
+          "brier_filter": 0.20277391765053418,
+          "brier_reactive": 0.26666666666666666
+        },
+        {
+          "tick": 700,
+          "brier_filter": 0.20145826395527056,
+          "brier_reactive": 0.26142857142857145
+        },
+        {
+          "tick": 725,
+          "brier_filter": 0.19715967882487614,
+          "brier_reactive": 0.26482758620689656
+        },
+        {
+          "tick": 750,
+          "brier_filter": 0.19856649846834792,
+          "brier_reactive": 0.26666666666666666
+        },
+        {
+          "tick": 775,
+          "brier_filter": 0.19948834836746807,
+          "brier_reactive": 0.2709677419354839
+        },
+        {
+          "tick": 800,
+          "brier_filter": 0.20105611500546877,
+          "brier_reactive": 0.2675
+        },
+        {
+          "tick": 825,
+          "brier_filter": 0.2014938823770112,
+          "brier_reactive": 0.2678787878787879
+        },
+        {
+          "tick": 850,
+          "brier_filter": 0.20325826536447877,
+          "brier_reactive": 0.26588235294117646
+        },
+        {
+          "tick": 875,
+          "brier_filter": 0.20094927387484995,
+          "brier_reactive": 0.2674285714285714
+        },
+        {
+          "tick": 900,
+          "brier_filter": 0.20136950199455872,
+          "brier_reactive": 0.2677777777777778
+        },
+        {
+          "tick": 925,
+          "brier_filter": 0.19981499197088784,
+          "brier_reactive": 0.2691891891891892
+        },
+        {
+          "tick": 950,
+          "brier_filter": 0.1986311200473222,
+          "brier_reactive": 0.2736842105263158
+        },
+        {
+          "tick": 975,
+          "brier_filter": 0.20144762940982014,
+          "brier_reactive": 0.27692307692307694
+        },
+        {
+          "tick": 1000,
+          "brier_filter": 0.20133748689601777,
+          "brier_reactive": 0.281
+        }
+      ]
+    },
+    {
+      "seed": 6303,
+      "change_probability": 0.02,
+      "brier_filter": 0.07257374484023874,
+      "brier_reactive": 0.245,
+      "error_filter": 0.098,
+      "error_reactive": 0.245,
+      "changes": 17,
+      "recovery_ticks": [
+        4,
+        9,
+        8,
+        13,
+        12,
+        12,
+        7,
+        4,
+        9,
+        null,
+        3,
+        4,
+        21,
+        5,
+        null,
+        18,
+        7
+      ],
+      "curve": [
+        {
+          "tick": 25,
+          "brier_filter": 0.10906780359958321,
+          "brier_reactive": 0.28
+        },
+        {
+          "tick": 50,
+          "brier_filter": 0.07846551145831672,
+          "brier_reactive": 0.26
+        },
+        {
+          "tick": 75,
+          "brier_filter": 0.06357483093610879,
+          "brier_reactive": 0.25333333333333335
+        },
+        {
+          "tick": 100,
+          "brier_filter": 0.05479154866287298,
+          "brier_reactive": 0.26
+        },
+        {
+          "tick": 125,
+          "brier_filter": 0.046020265888719894,
+          "brier_reactive": 0.232
+        },
+        {
+          "tick": 150,
+          "brier_filter": 0.039802526776683306,
+          "brier_reactive": 0.23333333333333334
+        },
+        {
+          "tick": 175,
+          "brier_filter": 0.04117168040494023,
+          "brier_reactive": 0.24
+        },
+        {
+          "tick": 200,
+          "brier_filter": 0.051907359327323904,
+          "brier_reactive": 0.235
+        },
+        {
+          "tick": 225,
+          "brier_filter": 0.060424618003796476,
+          "brier_reactive": 0.24888888888888888
+        },
+        {
+          "tick": 250,
+          "brier_filter": 0.07659251578028431,
+          "brier_reactive": 0.26
+        },
+        {
+          "tick": 275,
+          "brier_filter": 0.07764731346347865,
+          "brier_reactive": 0.26181818181818184
+        },
+        {
+          "tick": 300,
+          "brier_filter": 0.07697230516165848,
+          "brier_reactive": 0.25666666666666665
+        },
+        {
+          "tick": 325,
+          "brier_filter": 0.07364255778067488,
+          "brier_reactive": 0.2553846153846154
+        },
+        {
+          "tick": 350,
+          "brier_filter": 0.06949175591492393,
+          "brier_reactive": 0.25142857142857145
+        },
+        {
+          "tick": 375,
+          "brier_filter": 0.0658355558038983,
+          "brier_reactive": 0.248
+        },
+        {
+          "tick": 400,
+          "brier_filter": 0.07479280434354205,
+          "brier_reactive": 0.2525
+        },
+        {
+          "tick": 425,
+          "brier_filter": 0.07654343736438368,
+          "brier_reactive": 0.24941176470588236
+        },
+        {
+          "tick": 450,
+          "brier_filter": 0.0742800981137567,
+          "brier_reactive": 0.2511111111111111
+        },
+        {
+          "tick": 475,
+          "brier_filter": 0.07613181161121212,
+          "brier_reactive": 0.2505263157894737
+        },
+        {
+          "tick": 500,
+          "brier_filter": 0.0753028731399793,
+          "brier_reactive": 0.248
+        },
+        {
+          "tick": 525,
+          "brier_filter": 0.07407725076961764,
+          "brier_reactive": 0.24
+        },
+        {
+          "tick": 550,
+          "brier_filter": 0.07251180541276975,
+          "brier_reactive": 0.24
+        },
+        {
+          "tick": 575,
+          "brier_filter": 0.07451070457635003,
+          "brier_reactive": 0.2417391304347826
+        },
+        {
+          "tick": 600,
+          "brier_filter": 0.07517647115785724,
+          "brier_reactive": 0.24333333333333335
+        },
+        {
+          "tick": 625,
+          "brier_filter": 0.0728741598023502,
+          "brier_reactive": 0.24
+        },
+        {
+          "tick": 650,
+          "brier_filter": 0.07071721362643756,
+          "brier_reactive": 0.24
+        },
+        {
+          "tick": 675,
+          "brier_filter": 0.07062635867400802,
+          "brier_reactive": 0.24296296296296296
+        },
+        {
+          "tick": 700,
+          "brier_filter": 0.07115787005092404,
+          "brier_reactive": 0.24
+        },
+        {
+          "tick": 725,
+          "brier_filter": 0.07600655743848138,
+          "brier_reactive": 0.24275862068965517
+        },
+        {
+          "tick": 750,
+          "brier_filter": 0.07409685178092307,
+          "brier_reactive": 0.24
+        },
+        {
+          "tick": 775,
+          "brier_filter": 0.07179845197027444,
+          "brier_reactive": 0.23483870967741935
+        },
+        {
+          "tick": 800,
+          "brier_filter": 0.07099574034152178,
+          "brier_reactive": 0.235
+        },
+        {
+          "tick": 825,
+          "brier_filter": 0.07361417156655141,
+          "brier_reactive": 0.23757575757575758
+        },
+        {
+          "tick": 850,
+          "brier_filter": 0.07585241697743082,
+          "brier_reactive": 0.2411764705882353
+        },
+        {
+          "tick": 875,
+          "brier_filter": 0.07614420860691677,
+          "brier_reactive": 0.24114285714285713
+        },
+        {
+          "tick": 900,
+          "brier_filter": 0.07475552523929106,
+          "brier_reactive": 0.24
+        },
+        {
+          "tick": 925,
+          "brier_filter": 0.07488215687651863,
+          "brier_reactive": 0.24324324324324326
+        },
+        {
+          "tick": 950,
+          "brier_filter": 0.07565244372251494,
+          "brier_reactive": 0.2463157894736842
+        },
+        {
+          "tick": 975,
+          "brier_filter": 0.07396090071780034,
+          "brier_reactive": 0.24512820512820513
+        },
+        {
+          "tick": 1000,
+          "brier_filter": 0.07257374484023874,
+          "brier_reactive": 0.245
+        }
+      ]
+    },
+    {
+      "seed": 6303,
+      "change_probability": 0.15,
+      "brier_filter": 0.17740025473181678,
+      "brier_reactive": 0.245,
+      "error_filter": 0.259,
+      "error_reactive": 0.245,
+      "changes": 134,
+      "recovery_ticks": [
+        null,
+        null,
+        null,
+        3,
+        7,
+        null,
+        null,
+        3,
+        null,
+        4,
+        null,
+        null,
+        5,
+        null,
+        5,
+        5,
+        null,
+        3,
+        null,
+        7,
+        null,
+        null,
+        null,
+        null,
+        null,
+        8,
+        4,
+        8,
+        13,
+        3,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        10,
+        null,
+        3,
+        null,
+        3,
+        null,
+        null,
+        8,
+        null,
+        6,
+        null,
+        null,
+        7,
+        null,
+        null,
+        null,
+        6,
+        null,
+        8,
+        null,
+        7,
+        4,
+        6,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        3,
+        null,
+        3,
+        6,
+        null,
+        3,
+        6,
+        null,
+        3,
+        6,
+        null,
+        null,
+        null,
+        3,
+        6,
+        null,
+        null,
+        4,
+        null,
+        3,
+        null,
+        4,
+        null,
+        null,
+        3,
+        7,
+        null,
+        5,
+        null,
+        4,
+        null,
+        3,
+        null,
+        6,
+        6,
+        null,
+        4,
+        8,
+        null,
+        null,
+        null,
+        null,
+        7,
+        null,
+        null,
+        null,
+        null,
+        3,
+        null,
+        4,
+        7,
+        null,
+        3,
+        null,
+        null,
+        3,
+        null,
+        null,
+        null,
+        8,
+        null,
+        null,
+        15,
+        7,
+        10,
+        8,
+        null,
+        null,
+        null
+      ],
+      "curve": [
+        {
+          "tick": 25,
+          "brier_filter": 0.32129044280300934,
+          "brier_reactive": 0.28
+        },
+        {
+          "tick": 50,
+          "brier_filter": 0.2727875953775771,
+          "brier_reactive": 0.26
+        },
+        {
+          "tick": 75,
+          "brier_filter": 0.19635526092411296,
+          "brier_reactive": 0.25333333333333335
+        },
+        {
+          "tick": 100,
+          "brier_filter": 0.17511116211712197,
+          "brier_reactive": 0.26
+        },
+        {
+          "tick": 125,
+          "brier_filter": 0.1706340628060224,
+          "brier_reactive": 0.232
+        },
+        {
+          "tick": 150,
+          "brier_filter": 0.1547918269107758,
+          "brier_reactive": 0.23333333333333334
+        },
+        {
+          "tick": 175,
+          "brier_filter": 0.16589730547789444,
+          "brier_reactive": 0.24
+        },
+        {
+          "tick": 200,
+          "brier_filter": 0.15717059874647488,
+          "brier_reactive": 0.235
+        },
+        {
+          "tick": 225,
+          "brier_filter": 0.15537308038355932,
+          "brier_reactive": 0.24888888888888888
+        },
+        {
+          "tick": 250,
+          "brier_filter": 0.1615084882384543,
+          "brier_reactive": 0.26
+        },
+        {
+          "tick": 275,
+          "brier_filter": 0.16279123439022294,
+          "brier_reactive": 0.26181818181818184
+        },
+        {
+          "tick": 300,
+          "brier_filter": 0.17262439939636529,
+          "brier_reactive": 0.25666666666666665
+        },
+        {
+          "tick": 325,
+          "brier_filter": 0.17862429834271729,
+          "brier_reactive": 0.2553846153846154
+        },
+        {
+          "tick": 350,
+          "brier_filter": 0.16933921451660586,
+          "brier_reactive": 0.25142857142857145
+        },
+        {
+          "tick": 375,
+          "brier_filter": 0.16319663917848592,
+          "brier_reactive": 0.248
+        },
+        {
+          "tick": 400,
+          "brier_filter": 0.1672615637607604,
+          "brier_reactive": 0.2525
+        },
+        {
+          "tick": 425,
+          "brier_filter": 0.16851119103398232,
+          "brier_reactive": 0.24941176470588236
+        },
+        {
+          "tick": 450,
+          "brier_filter": 0.1703059211007709,
+          "brier_reactive": 0.2511111111111111
+        },
+        {
+          "tick": 475,
+          "brier_filter": 0.1762069899560871,
+          "brier_reactive": 0.2505263157894737
+        },
+        {
+          "tick": 500,
+          "brier_filter": 0.17842457589791236,
+          "brier_reactive": 0.248
+        },
+        {
+          "tick": 525,
+          "brier_filter": 0.17455384527371062,
+          "brier_reactive": 0.24
+        },
+        {
+          "tick": 550,
+          "brier_filter": 0.1695579780588171,
+          "brier_reactive": 0.24
+        },
+        {
+          "tick": 575,
+          "brier_filter": 0.17297413860885236,
+          "brier_reactive": 0.2417391304347826
+        },
+        {
+          "tick": 600,
+          "brier_filter": 0.17436999785174664,
+          "brier_reactive": 0.24333333333333335
+        },
+        {
+          "tick": 625,
+          "brier_filter": 0.1734631902863802,
+          "brier_reactive": 0.24
+        },
+        {
+          "tick": 650,
+          "brier_filter": 0.16890395624512275,
+          "brier_reactive": 0.24
+        },
+        {
+          "tick": 675,
+          "brier_filter": 0.17324680302995646,
+          "brier_reactive": 0.24296296296296296
+        },
+        {
+          "tick": 700,
+          "brier_filter": 0.17314627148865336,
+          "brier_reactive": 0.24
+        },
+        {
+          "tick": 725,
+          "brier_filter": 0.17541645877037854,
+          "brier_reactive": 0.24275862068965517
+        },
+        {
+          "tick": 750,
+          "brier_filter": 0.17390269970508238,
+          "brier_reactive": 0.24
+        },
+        {
+          "tick": 775,
+          "brier_filter": 0.17408594940962563,
+          "brier_reactive": 0.23483870967741935
+        },
+        {
+          "tick": 800,
+          "brier_filter": 0.1770622844744924,
+          "brier_reactive": 0.235
+        },
+        {
+          "tick": 825,
+          "brier_filter": 0.1768310700907679,
+          "brier_reactive": 0.23757575757575758
+        },
+        {
+          "tick": 850,
+          "brier_filter": 0.17835090172571025,
+          "brier_reactive": 0.2411764705882353
+        },
+        {
+          "tick": 875,
+          "brier_filter": 0.17711485212151257,
+          "brier_reactive": 0.24114285714285713
+        },
+        {
+          "tick": 900,
+          "brier_filter": 0.1749169709664328,
+          "brier_reactive": 0.24
+        },
+        {
+          "tick": 925,
+          "brier_filter": 0.17551187104973423,
+          "brier_reactive": 0.24324324324324326
+        },
+        {
+          "tick": 950,
+          "brier_filter": 0.17690305983531865,
+          "brier_reactive": 0.2463157894736842
+        },
+        {
+          "tick": 975,
+          "brier_filter": 0.17612535080402067,
+          "brier_reactive": 0.24512820512820513
+        },
+        {
+          "tick": 1000,
+          "brier_filter": 0.17740025473181678,
+          "brier_reactive": 0.245
+        }
+      ]
+    },
+    {
+      "seed": 6304,
+      "change_probability": 0.02,
+      "brier_filter": 0.109239673311019,
+      "brier_reactive": 0.255,
+      "error_filter": 0.148,
+      "error_reactive": 0.255,
+      "changes": 27,
+      "recovery_ticks": [
+        11,
+        9,
+        4,
+        4,
+        7,
+        7,
+        13,
+        6,
+        12,
+        9,
+        10,
+        13,
+        7,
+        null,
+        13,
+        5,
+        9,
+        8,
+        5,
+        null,
+        15,
+        30,
+        13,
+        14,
+        9,
+        8,
+        11
+      ],
+      "curve": [
+        {
+          "tick": 25,
+          "brier_filter": 0.06611730647204159,
+          "brier_reactive": 0.2
+        },
+        {
+          "tick": 50,
+          "brier_filter": 0.1298545771025404,
+          "brier_reactive": 0.3
+        },
+        {
+          "tick": 75,
+          "brier_filter": 0.11222890404650092,
+          "brier_reactive": 0.30666666666666664
+        },
+        {
+          "tick": 100,
+          "brier_filter": 0.11151116456358957,
+          "brier_reactive": 0.31
+        },
+        {
+          "tick": 125,
+          "brier_filter": 0.09234545448027867,
+          "brier_reactive": 0.264
+        },
+        {
+          "tick": 150,
+          "brier_filter": 0.09411892819338032,
+          "brier_reactive": 0.26
+        },
+        {
+          "tick": 175,
+          "brier_filter": 0.09896892315663781,
+          "brier_reactive": 0.26285714285714284
+        },
+        {
+          "tick": 200,
+          "brier_filter": 0.11495800721239917,
+          "brier_reactive": 0.26
+        },
+        {
+          "tick": 225,
+          "brier_filter": 0.1178492658468072,
+          "brier_reactive": 0.26666666666666666
+        },
+        {
+          "tick": 250,
+          "brier_filter": 0.1109582610139557,
+          "brier_reactive": 0.252
+        },
+        {
+          "tick": 275,
+          "brier_filter": 0.11390324065382926,
+          "brier_reactive": 0.2509090909090909
+        },
+        {
+          "tick": 300,
+          "brier_filter": 0.11495942861737743,
+          "brier_reactive": 0.26666666666666666
+        },
+        {
+          "tick": 325,
+          "brier_filter": 0.12076468224504848,
+          "brier_reactive": 0.27692307692307694
+        },
+        {
+          "tick": 350,
+          "brier_filter": 0.11364535260453486,
+          "brier_reactive": 0.2742857142857143
+        },
+        {
+          "tick": 375,
+          "brier_filter": 0.11263504635112194,
+          "brier_reactive": 0.26666666666666666
+        },
+        {
+          "tick": 400,
+          "brier_filter": 0.11457927031186871,
+          "brier_reactive": 0.265
+        },
+        {
+          "tick": 425,
+          "brier_filter": 0.12316987849417249,
+          "brier_reactive": 0.26588235294117646
+        },
+        {
+          "tick": 450,
+          "brier_filter": 0.11745446033399486,
+          "brier_reactive": 0.2644444444444444
+        },
+        {
+          "tick": 475,
+          "brier_filter": 0.11889992458145843,
+          "brier_reactive": 0.25684210526315787
+        },
+        {
+          "tick": 500,
+          "brier_filter": 0.1204309021222033,
+          "brier_reactive": 0.264
+        },
+        {
+          "tick": 525,
+          "brier_filter": 0.11595422432017398,
+          "brier_reactive": 0.26285714285714284
+        },
+        {
+          "tick": 550,
+          "brier_filter": 0.11502920135057959,
+          "brier_reactive": 0.2581818181818182
+        },
+        {
+          "tick": 575,
+          "brier_filter": 0.11177433785082927,
+          "brier_reactive": 0.25043478260869567
+        },
+        {
+          "tick": 600,
+          "brier_filter": 0.11518330079079155,
+          "brier_reactive": 0.25666666666666665
+        },
+        {
+          "tick": 625,
+          "brier_filter": 0.11742460533392805,
+          "brier_reactive": 0.2576
+        },
+        {
+          "tick": 650,
+          "brier_filter": 0.1144650121751094,
+          "brier_reactive": 0.2553846153846154
+        },
+        {
+          "tick": 675,
+          "brier_filter": 0.11078149250524293,
+          "brier_reactive": 0.2548148148148148
+        },
+        {
+          "tick": 700,
+          "brier_filter": 0.11429525683671177,
+          "brier_reactive": 0.2542857142857143
+        },
+        {
+          "tick": 725,
+          "brier_filter": 0.1178226568198245,
+          "brier_reactive": 0.2579310344827586
+        },
+        {
+          "tick": 750,
+          "brier_filter": 0.11847009252783719,
+          "brier_reactive": 0.25733333333333336
+        },
+        {
+          "tick": 775,
+          "brier_filter": 0.11488959923241236,
+          "brier_reactive": 0.25290322580645164
+        },
+        {
+          "tick": 800,
+          "brier_filter": 0.12143284833104633,
+          "brier_reactive": 0.25625
+        },
+        {
+          "tick": 825,
+          "brier_filter": 0.11931569308682916,
+          "brier_reactive": 0.2545454545454545
+        },
+        {
+          "tick": 850,
+          "brier_filter": 0.1161967286739345,
+          "brier_reactive": 0.25176470588235295
+        },
+        {
+          "tick": 875,
+          "brier_filter": 0.11377070891030375,
+          "brier_reactive": 0.2537142857142857
+        },
+        {
+          "tick": 900,
+          "brier_filter": 0.11168960970469181,
+          "brier_reactive": 0.25222222222222224
+        },
+        {
+          "tick": 925,
+          "brier_filter": 0.11183482607335715,
+          "brier_reactive": 0.252972972972973
+        },
+        {
+          "tick": 950,
+          "brier_filter": 0.11344678311976461,
+          "brier_reactive": 0.2557894736842105
+        },
+        {
+          "tick": 975,
+          "brier_filter": 0.11140259457430249,
+          "brier_reactive": 0.2553846153846154
+        },
+        {
+          "tick": 1000,
+          "brier_filter": 0.109239673311019,
+          "brier_reactive": 0.255
+        }
+      ]
+    },
+    {
+      "seed": 6304,
+      "change_probability": 0.15,
+      "brier_filter": 0.19874993563491283,
+      "brier_reactive": 0.255,
+      "error_filter": 0.299,
+      "error_reactive": 0.255,
+      "changes": 160,
+      "recovery_ticks": [
+        3,
+        null,
+        3,
+        null,
+        null,
+        null,
+        null,
+        3,
+        null,
+        null,
+        20,
+        null,
+        3,
+        4,
+        null,
+        3,
+        null,
+        3,
+        null,
+        null,
+        null,
+        null,
+        4,
+        null,
+        null,
+        null,
+        6,
+        null,
+        null,
+        null,
+        null,
+        3,
+        null,
+        3,
+        6,
+        12,
+        null,
+        null,
+        4,
+        null,
+        null,
+        4,
+        null,
+        3,
+        null,
+        null,
+        5,
+        null,
+        null,
+        3,
+        null,
+        6,
+        null,
+        null,
+        3,
+        null,
+        null,
+        8,
+        null,
+        null,
+        4,
+        null,
+        3,
+        null,
+        7,
+        null,
+        null,
+        null,
+        null,
+        10,
+        null,
+        3,
+        6,
+        null,
+        3,
+        null,
+        null,
+        null,
+        3,
+        null,
+        6,
+        null,
+        null,
+        5,
+        null,
+        7,
+        null,
+        null,
+        4,
+        null,
+        null,
+        null,
+        null,
+        7,
+        6,
+        8,
+        4,
+        null,
+        5,
+        10,
+        null,
+        null,
+        null,
+        13,
+        6,
+        6,
+        5,
+        4,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        12,
+        null,
+        13,
+        null,
+        4,
+        null,
+        null,
+        null,
+        4,
+        null,
+        null,
+        null,
+        7,
+        null,
+        null,
+        null,
+        3,
+        null,
+        null,
+        3,
+        8,
+        null,
+        null,
+        4,
+        null,
+        3,
+        null,
+        null,
+        null,
+        7,
+        null,
+        null,
+        null,
+        3,
+        null,
+        null,
+        3,
+        12,
+        null,
+        11,
+        14,
+        null,
+        null,
+        null,
+        3
+      ],
+      "curve": [
+        {
+          "tick": 25,
+          "brier_filter": 0.20880367287757065,
+          "brier_reactive": 0.2
+        },
+        {
+          "tick": 50,
+          "brier_filter": 0.22905514919473927,
+          "brier_reactive": 0.3
+        },
+        {
+          "tick": 75,
+          "brier_filter": 0.20338577414801673,
+          "brier_reactive": 0.30666666666666664
+        },
+        {
+          "tick": 100,
+          "brier_filter": 0.20896039308283926,
+          "brier_reactive": 0.31
+        },
+        {
+          "tick": 125,
+          "brier_filter": 0.190595030787459,
+          "brier_reactive": 0.264
+        },
+        {
+          "tick": 150,
+          "brier_filter": 0.18128632525447771,
+          "brier_reactive": 0.26
+        },
+        {
+          "tick": 175,
+          "brier_filter": 0.19883943889665115,
+          "brier_reactive": 0.26285714285714284
+        },
+        {
+          "tick": 200,
+          "brier_filter": 0.20145348395044316,
+          "brier_reactive": 0.26
+        },
+        {
+          "tick": 225,
+          "brier_filter": 0.19982214254858582,
+          "brier_reactive": 0.26666666666666666
+        },
+        {
+          "tick": 250,
+          "brier_filter": 0.20001133050487885,
+          "brier_reactive": 0.252
+        },
+        {
+          "tick": 275,
+          "brier_filter": 0.20361950025086942,
+          "brier_reactive": 0.2509090909090909
+        },
+        {
+          "tick": 300,
+          "brier_filter": 0.20615427833538852,
+          "brier_reactive": 0.26666666666666666
+        },
+        {
+          "tick": 325,
+          "brier_filter": 0.20745642169069242,
+          "brier_reactive": 0.27692307692307694
+        },
+        {
+          "tick": 350,
+          "brier_filter": 0.20231448291572995,
+          "brier_reactive": 0.2742857142857143
+        },
+        {
+          "tick": 375,
+          "brier_filter": 0.19433113730960053,
+          "brier_reactive": 0.26666666666666666
+        },
+        {
+          "tick": 400,
+          "brier_filter": 0.1958554917472578,
+          "brier_reactive": 0.265
+        },
+        {
+          "tick": 425,
+          "brier_filter": 0.19505052702433043,
+          "brier_reactive": 0.26588235294117646
+        },
+        {
+          "tick": 450,
+          "brier_filter": 0.19454993673797963,
+          "brier_reactive": 0.2644444444444444
+        },
+        {
+          "tick": 475,
+          "brier_filter": 0.1945504506407507,
+          "brier_reactive": 0.25684210526315787
+        },
+        {
+          "tick": 500,
+          "brier_filter": 0.1949857187073325,
+          "brier_reactive": 0.264
+        },
+        {
+          "tick": 525,
+          "brier_filter": 0.19845121351073425,
+          "brier_reactive": 0.26285714285714284
+        },
+        {
+          "tick": 550,
+          "brier_filter": 0.19402053142263825,
+          "brier_reactive": 0.2581818181818182
+        },
+        {
+          "tick": 575,
+          "brier_filter": 0.1915968436743414,
+          "brier_reactive": 0.25043478260869567
+        },
+        {
+          "tick": 600,
+          "brier_filter": 0.19576552899792843,
+          "brier_reactive": 0.25666666666666665
+        },
+        {
+          "tick": 625,
+          "brier_filter": 0.19873922682466558,
+          "brier_reactive": 0.2576
+        },
+        {
+          "tick": 650,
+          "brier_filter": 0.1946296266504065,
+          "brier_reactive": 0.2553846153846154
+        },
+        {
+          "tick": 675,
+          "brier_filter": 0.1892758306744975,
+          "brier_reactive": 0.2548148148148148
+        },
+        {
+          "tick": 700,
+          "brier_filter": 0.1932343074490969,
+          "brier_reactive": 0.2542857142857143
+        },
+        {
+          "tick": 725,
+          "brier_filter": 0.19497943672878731,
+          "brier_reactive": 0.2579310344827586
+        },
+        {
+          "tick": 750,
+          "brier_filter": 0.19471495667001568,
+          "brier_reactive": 0.25733333333333336
+        },
+        {
+          "tick": 775,
+          "brier_filter": 0.19259943426771223,
+          "brier_reactive": 0.25290322580645164
+        },
+        {
+          "tick": 800,
+          "brier_filter": 0.19441850692155602,
+          "brier_reactive": 0.25625
+        },
+        {
+          "tick": 825,
+          "brier_filter": 0.19376630823791766,
+          "brier_reactive": 0.2545454545454545
+        },
+        {
+          "tick": 850,
+          "brier_filter": 0.19234181157967642,
+          "brier_reactive": 0.25176470588235295
+        },
+        {
+          "tick": 875,
+          "brier_filter": 0.19146070664662282,
+          "brier_reactive": 0.2537142857142857
+        },
+        {
+          "tick": 900,
+          "brier_filter": 0.19188153700036353,
+          "brier_reactive": 0.25222222222222224
+        },
+        {
+          "tick": 925,
+          "brier_filter": 0.1916600155508338,
+          "brier_reactive": 0.252972972972973
+        },
+        {
+          "tick": 950,
+          "brier_filter": 0.19632335382900187,
+          "brier_reactive": 0.2557894736842105
+        },
+        {
+          "tick": 975,
+          "brier_filter": 0.1987088944482234,
+          "brier_reactive": 0.2553846153846154
+        },
+        {
+          "tick": 1000,
+          "brier_filter": 0.19874993563491283,
+          "brier_reactive": 0.255
+        }
+      ]
+    },
+    {
+      "seed": 6305,
+      "change_probability": 0.02,
+      "brier_filter": 0.08634230815745177,
+      "brier_reactive": 0.223,
+      "error_filter": 0.113,
+      "error_reactive": 0.223,
+      "changes": 28,
+      "recovery_ticks": [
+        5,
+        null,
+        null,
+        3,
+        6,
+        null,
+        3,
+        7,
+        7,
+        null,
+        6,
+        15,
+        6,
+        4,
+        6,
+        4,
+        16,
+        7,
+        null,
+        3,
+        6,
+        9,
+        11,
+        6,
+        10,
+        7,
+        6,
+        6
+      ],
+      "curve": [
+        {
+          "tick": 25,
+          "brier_filter": 0.21753498750036976,
+          "brier_reactive": 0.2
+        },
+        {
+          "tick": 50,
+          "brier_filter": 0.13619193523124376,
+          "brier_reactive": 0.18
+        },
+        {
+          "tick": 75,
+          "brier_filter": 0.10224671695248613,
+          "brier_reactive": 0.17333333333333334
+        },
+        {
+          "tick": 100,
+          "brier_filter": 0.10815461695770613,
+          "brier_reactive": 0.17
+        },
+        {
+          "tick": 125,
+          "brier_filter": 0.10648895516785542,
+          "brier_reactive": 0.152
+        },
+        {
+          "tick": 150,
+          "brier_filter": 0.09101871735234261,
+          "brier_reactive": 0.16
+        },
+        {
+          "tick": 175,
+          "brier_filter": 0.08937964765941313,
+          "brier_reactive": 0.14857142857142858
+        },
+        {
+          "tick": 200,
+          "brier_filter": 0.08526337078809391,
+          "brier_reactive": 0.15
+        },
+        {
+          "tick": 225,
+          "brier_filter": 0.09545513163459983,
+          "brier_reactive": 0.16444444444444445
+        },
+        {
+          "tick": 250,
+          "brier_filter": 0.09068202261089883,
+          "brier_reactive": 0.16
+        },
+        {
+          "tick": 275,
+          "brier_filter": 0.08275296499712112,
+          "brier_reactive": 0.15272727272727274
+        },
+        {
+          "tick": 300,
+          "brier_filter": 0.07634496021779681,
+          "brier_reactive": 0.15333333333333332
+        },
+        {
+          "tick": 325,
+          "brier_filter": 0.07835430803686397,
+          "brier_reactive": 0.16307692307692306
+        },
+        {
+          "tick": 350,
+          "brier_filter": 0.07824773236430445,
+          "brier_reactive": 0.1742857142857143
+        },
+        {
+          "tick": 375,
+          "brier_filter": 0.07791745973447418,
+          "brier_reactive": 0.18933333333333333
+        },
+        {
+          "tick": 400,
+          "brier_filter": 0.08739259283388773,
+          "brier_reactive": 0.1975
+        },
+        {
+          "tick": 425,
+          "brier_filter": 0.08935282407928892,
+          "brier_reactive": 0.1976470588235294
+        },
+        {
+          "tick": 450,
+          "brier_filter": 0.08665282186102821,
+          "brier_reactive": 0.19333333333333333
+        },
+        {
+          "tick": 475,
+          "brier_filter": 0.0831212377328964,
+          "brier_reactive": 0.1957894736842105
+        },
+        {
+          "tick": 500,
+          "brier_filter": 0.09019742918562258,
+          "brier_reactive": 0.208
+        },
+        {
+          "tick": 525,
+          "brier_filter": 0.0914924725666675,
+          "brier_reactive": 0.21523809523809523
+        },
+        {
+          "tick": 550,
+          "brier_filter": 0.08910763243879839,
+          "brier_reactive": 0.21272727272727274
+        },
+        {
+          "tick": 575,
+          "brier_filter": 0.08768868743610785,
+          "brier_reactive": 0.21565217391304348
+        },
+        {
+          "tick": 600,
+          "brier_filter": 0.08410601898839484,
+          "brier_reactive": 0.20833333333333334
+        },
+        {
+          "tick": 625,
+          "brier_filter": 0.0830615761958537,
+          "brier_reactive": 0.2112
+        },
+        {
+          "tick": 650,
+          "brier_filter": 0.08113540459893949,
+          "brier_reactive": 0.2153846153846154
+        },
+        {
+          "tick": 675,
+          "brier_filter": 0.0871888883261983,
+          "brier_reactive": 0.2237037037037037
+        },
+        {
+          "tick": 700,
+          "brier_filter": 0.0894428586422965,
+          "brier_reactive": 0.22857142857142856
+        },
+        {
+          "tick": 725,
+          "brier_filter": 0.08888380774395079,
+          "brier_reactive": 0.22758620689655173
+        },
+        {
+          "tick": 750,
+          "brier_filter": 0.08894109577696355,
+          "brier_reactive": 0.23066666666666666
+        },
+        {
+          "tick": 775,
+          "brier_filter": 0.08643311923204296,
+          "brier_reactive": 0.2270967741935484
+        },
+        {
+          "tick": 800,
+          "brier_filter": 0.08813153669882155,
+          "brier_reactive": 0.22625
+        },
+        {
+          "tick": 825,
+          "brier_filter": 0.0860986948063677,
+          "brier_reactive": 0.22424242424242424
+        },
+        {
+          "tick": 850,
+          "brier_filter": 0.0857062095926509,
+          "brier_reactive": 0.22470588235294117
+        },
+        {
+          "tick": 875,
+          "brier_filter": 0.08946745025416525,
+          "brier_reactive": 0.22628571428571428
+        },
+        {
+          "tick": 900,
+          "brier_filter": 0.09343805392741733,
+          "brier_reactive": 0.2311111111111111
+        },
+        {
+          "tick": 925,
+          "brier_filter": 0.09110093775926323,
+          "brier_reactive": 0.22918918918918918
+        },
+        {
+          "tick": 950,
+          "brier_filter": 0.0901476418132031,
+          "brier_reactive": 0.22631578947368422
+        },
+        {
+          "tick": 975,
+          "brier_filter": 0.08840041819315594,
+          "brier_reactive": 0.2246153846153846
+        },
+        {
+          "tick": 1000,
+          "brier_filter": 0.08634230815745177,
+          "brier_reactive": 0.223
+        }
+      ]
+    },
+    {
+      "seed": 6305,
+      "change_probability": 0.15,
+      "brier_filter": 0.1779582321162074,
+      "brier_reactive": 0.223,
+      "error_filter": 0.266,
+      "error_reactive": 0.223,
+      "changes": 154,
+      "recovery_ticks": [
+        null,
+        4,
+        null,
+        null,
+        3,
+        null,
+        3,
+        null,
+        5,
+        null,
+        null,
+        null,
+        3,
+        5,
+        null,
+        3,
+        7,
+        null,
+        3,
+        7,
+        7,
+        null,
+        6,
+        6,
+        null,
+        null,
+        null,
+        null,
+        7,
+        null,
+        null,
+        null,
+        null,
+        null,
+        8,
+        10,
+        null,
+        null,
+        null,
+        5,
+        6,
+        8,
+        null,
+        5,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        3,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        11,
+        null,
+        null,
+        12,
+        6,
+        7,
+        null,
+        null,
+        4,
+        null,
+        null,
+        6,
+        3,
+        null,
+        null,
+        10,
+        5,
+        null,
+        null,
+        null,
+        null,
+        3,
+        6,
+        6,
+        null,
+        5,
+        null,
+        4,
+        null,
+        5,
+        null,
+        null,
+        null,
+        null,
+        null,
+        8,
+        null,
+        8,
+        null,
+        3,
+        null,
+        13,
+        null,
+        null,
+        null,
+        null,
+        3,
+        null,
+        null,
+        5,
+        null,
+        5,
+        null,
+        7,
+        null,
+        3,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        7,
+        null,
+        5,
+        null,
+        3,
+        null,
+        null,
+        null,
+        7,
+        7,
+        5,
+        null,
+        5,
+        null,
+        null,
+        3,
+        null,
+        3,
+        null,
+        3,
+        null,
+        7
+      ],
+      "curve": [
+        {
+          "tick": 25,
+          "brier_filter": 0.22137426270340113,
+          "brier_reactive": 0.2
+        },
+        {
+          "tick": 50,
+          "brier_filter": 0.13628479888435915,
+          "brier_reactive": 0.18
+        },
+        {
+          "tick": 75,
+          "brier_filter": 0.16541018667597782,
+          "brier_reactive": 0.17333333333333334
+        },
+        {
+          "tick": 100,
+          "brier_filter": 0.1585075677694747,
+          "brier_reactive": 0.17
+        },
+        {
+          "tick": 125,
+          "brier_filter": 0.15515488380771325,
+          "brier_reactive": 0.152
+        },
+        {
+          "tick": 150,
+          "brier_filter": 0.1670038713666276,
+          "brier_reactive": 0.16
+        },
+        {
+          "tick": 175,
+          "brier_filter": 0.162716125879909,
+          "brier_reactive": 0.14857142857142858
+        },
+        {
+          "tick": 200,
+          "brier_filter": 0.17130471507992354,
+          "brier_reactive": 0.15
+        },
+        {
+          "tick": 225,
+          "brier_filter": 0.1712184872479132,
+          "brier_reactive": 0.16444444444444445
+        },
+        {
+          "tick": 250,
+          "brier_filter": 0.1683937096685885,
+          "brier_reactive": 0.16
+        },
+        {
+          "tick": 275,
+          "brier_filter": 0.15780634470984295,
+          "brier_reactive": 0.15272727272727274
+        },
+        {
+          "tick": 300,
+          "brier_filter": 0.15744610609433948,
+          "brier_reactive": 0.15333333333333332
+        },
+        {
+          "tick": 325,
+          "brier_filter": 0.16375349640656278,
+          "brier_reactive": 0.16307692307692306
+        },
+        {
+          "tick": 350,
+          "brier_filter": 0.17455927127952098,
+          "brier_reactive": 0.1742857142857143
+        },
+        {
+          "tick": 375,
+          "brier_filter": 0.1833605684621787,
+          "brier_reactive": 0.18933333333333333
+        },
+        {
+          "tick": 400,
+          "brier_filter": 0.18696303302220954,
+          "brier_reactive": 0.1975
+        },
+        {
+          "tick": 425,
+          "brier_filter": 0.18229414756038004,
+          "brier_reactive": 0.1976470588235294
+        },
+        {
+          "tick": 450,
+          "brier_filter": 0.18072085422855647,
+          "brier_reactive": 0.19333333333333333
+        },
+        {
+          "tick": 475,
+          "brier_filter": 0.17425324125762034,
+          "brier_reactive": 0.1957894736842105
+        },
+        {
+          "tick": 500,
+          "brier_filter": 0.17711695129214594,
+          "brier_reactive": 0.208
+        },
+        {
+          "tick": 525,
+          "brier_filter": 0.18033574162823907,
+          "brier_reactive": 0.21523809523809523
+        },
+        {
+          "tick": 550,
+          "brier_filter": 0.17927083964885968,
+          "brier_reactive": 0.21272727272727274
+        },
+        {
+          "tick": 575,
+          "brier_filter": 0.18428443880223472,
+          "brier_reactive": 0.21565217391304348
+        },
+        {
+          "tick": 600,
+          "brier_filter": 0.18010870793780964,
+          "brier_reactive": 0.20833333333333334
+        },
+        {
+          "tick": 625,
+          "brier_filter": 0.17847545995441105,
+          "brier_reactive": 0.2112
+        },
+        {
+          "tick": 650,
+          "brier_filter": 0.17567385885474246,
+          "brier_reactive": 0.2153846153846154
+        },
+        {
+          "tick": 675,
+          "brier_filter": 0.18115503010291317,
+          "brier_reactive": 0.2237037037037037
+        },
+        {
+          "tick": 700,
+          "brier_filter": 0.18238253038838967,
+          "brier_reactive": 0.22857142857142856
+        },
+        {
+          "tick": 725,
+          "brier_filter": 0.18227268259837862,
+          "brier_reactive": 0.22758620689655173
+        },
+        {
+          "tick": 750,
+          "brier_filter": 0.1809370552035102,
+          "brier_reactive": 0.23066666666666666
+        },
+        {
+          "tick": 775,
+          "brier_filter": 0.1754611126590606,
+          "brier_reactive": 0.2270967741935484
+        },
+        {
+          "tick": 800,
+          "brier_filter": 0.17471945052661322,
+          "brier_reactive": 0.22625
+        },
+        {
+          "tick": 825,
+          "brier_filter": 0.17784429970227253,
+          "brier_reactive": 0.22424242424242424
+        },
+        {
+          "tick": 850,
+          "brier_filter": 0.180340281254424,
+          "brier_reactive": 0.22470588235294117
+        },
+        {
+          "tick": 875,
+          "brier_filter": 0.18236561296984044,
+          "brier_reactive": 0.22628571428571428
+        },
+        {
+          "tick": 900,
+          "brier_filter": 0.18503679359771896,
+          "brier_reactive": 0.2311111111111111
+        },
+        {
+          "tick": 925,
+          "brier_filter": 0.18118374904106224,
+          "brier_reactive": 0.22918918918918918
+        },
+        {
+          "tick": 950,
+          "brier_filter": 0.18203334225930773,
+          "brier_reactive": 0.22631578947368422
+        },
+        {
+          "tick": 975,
+          "brier_filter": 0.17864624704407175,
+          "brier_reactive": 0.2246153846153846
+        },
+        {
+          "tick": 1000,
+          "brier_filter": 0.1779582321162074,
+          "brier_reactive": 0.223
+        }
+      ]
+    },
+    {
+      "seed": 6306,
+      "change_probability": 0.02,
+      "brier_filter": 0.0687605508963513,
+      "brier_reactive": 0.227,
+      "error_filter": 0.094,
+      "error_reactive": 0.227,
+      "changes": 14,
+      "recovery_ticks": [
+        6,
+        9,
+        8,
+        18,
+        5,
+        5,
+        8,
+        null,
+        13,
+        10,
+        8,
+        16,
+        8,
+        null
+      ],
+      "curve": [
+        {
+          "tick": 25,
+          "brier_filter": 0.10472624101159568,
+          "brier_reactive": 0.32
+        },
+        {
+          "tick": 50,
+          "brier_filter": 0.07929738995704955,
+          "brier_reactive": 0.24
+        },
+        {
+          "tick": 75,
+          "brier_filter": 0.059269391877005,
+          "brier_reactive": 0.21333333333333335
+        },
+        {
+          "tick": 100,
+          "brier_filter": 0.0680694918948502,
+          "brier_reactive": 0.23
+        },
+        {
+          "tick": 125,
+          "brier_filter": 0.06885659069150221,
+          "brier_reactive": 0.208
+        },
+        {
+          "tick": 150,
+          "brier_filter": 0.05992792711795247,
+          "brier_reactive": 0.2
+        },
+        {
+          "tick": 175,
+          "brier_filter": 0.0600259555444724,
+          "brier_reactive": 0.2
+        },
+        {
+          "tick": 200,
+          "brier_filter": 0.05797149998332207,
+          "brier_reactive": 0.21
+        },
+        {
+          "tick": 225,
+          "brier_filter": 0.0559569060731879,
+          "brier_reactive": 0.2222222222222222
+        },
+        {
+          "tick": 250,
+          "brier_filter": 0.07747009811318724,
+          "brier_reactive": 0.24
+        },
+        {
+          "tick": 275,
+          "brier_filter": 0.07274526745659247,
+          "brier_reactive": 0.24363636363636362
+        },
+        {
+          "tick": 300,
+          "brier_filter": 0.06788608213686768,
+          "brier_reactive": 0.24
+        },
+        {
+          "tick": 325,
+          "brier_filter": 0.0648744745818609,
+          "brier_reactive": 0.23692307692307693
+        },
+        {
+          "tick": 350,
+          "brier_filter": 0.061778397851968335,
+          "brier_reactive": 0.23714285714285716
+        },
+        {
+          "tick": 375,
+          "brier_filter": 0.059167557322450354,
+          "brier_reactive": 0.232
+        },
+        {
+          "tick": 400,
+          "brier_filter": 0.057429405119893924,
+          "brier_reactive": 0.2325
+        },
+        {
+          "tick": 425,
+          "brier_filter": 0.0545518149489387,
+          "brier_reactive": 0.23294117647058823
+        },
+        {
+          "tick": 450,
+          "brier_filter": 0.05173295867463272,
+          "brier_reactive": 0.22444444444444445
+        },
+        {
+          "tick": 475,
+          "brier_filter": 0.050969724311981365,
+          "brier_reactive": 0.21894736842105264
+        },
+        {
+          "tick": 500,
+          "brier_filter": 0.05171978939121652,
+          "brier_reactive": 0.214
+        },
+        {
+          "tick": 525,
+          "brier_filter": 0.04970009296884281,
+          "brier_reactive": 0.21333333333333335
+        },
+        {
+          "tick": 550,
+          "brier_filter": 0.04893305720557598,
+          "brier_reactive": 0.21272727272727274
+        },
+        {
+          "tick": 575,
+          "brier_filter": 0.04982686106012955,
+          "brier_reactive": 0.21565217391304348
+        },
+        {
+          "tick": 600,
+          "brier_filter": 0.05444636379091277,
+          "brier_reactive": 0.22
+        },
+        {
+          "tick": 625,
+          "brier_filter": 0.055479348063659006,
+          "brier_reactive": 0.2176
+        },
+        {
+          "tick": 650,
+          "brier_filter": 0.05741031031397308,
+          "brier_reactive": 0.22153846153846155
+        },
+        {
+          "tick": 675,
+          "brier_filter": 0.05663362922620175,
+          "brier_reactive": 0.2222222222222222
+        },
+        {
+          "tick": 700,
+          "brier_filter": 0.05507457493371665,
+          "brier_reactive": 0.22
+        },
+        {
+          "tick": 725,
+          "brier_filter": 0.05807439419010304,
+          "brier_reactive": 0.22620689655172413
+        },
+        {
+          "tick": 750,
+          "brier_filter": 0.05665763728820005,
+          "brier_reactive": 0.22533333333333333
+        },
+        {
+          "tick": 775,
+          "brier_filter": 0.05836651960485381,
+          "brier_reactive": 0.22451612903225807
+        },
+        {
+          "tick": 800,
+          "brier_filter": 0.06340018052492297,
+          "brier_reactive": 0.22375
+        },
+        {
+          "tick": 825,
+          "brier_filter": 0.06683732789843856,
+          "brier_reactive": 0.22545454545454546
+        },
+        {
+          "tick": 850,
+          "brier_filter": 0.06523585066074568,
+          "brier_reactive": 0.2235294117647059
+        },
+        {
+          "tick": 875,
+          "brier_filter": 0.06647081866235226,
+          "brier_reactive": 0.22857142857142856
+        },
+        {
+          "tick": 900,
+          "brier_filter": 0.06534000891104201,
+          "brier_reactive": 0.22777777777777777
+        },
+        {
+          "tick": 925,
+          "brier_filter": 0.06551460437140565,
+          "brier_reactive": 0.22486486486486487
+        },
+        {
+          "tick": 950,
+          "brier_filter": 0.06453766630551966,
+          "brier_reactive": 0.22421052631578947
+        },
+        {
+          "tick": 975,
+          "brier_filter": 0.06849782915631593,
+          "brier_reactive": 0.2287179487179487
+        },
+        {
+          "tick": 1000,
+          "brier_filter": 0.0687605508963513,
+          "brier_reactive": 0.227
+        }
+      ]
+    },
+    {
+      "seed": 6306,
+      "change_probability": 0.15,
+      "brier_filter": 0.17779170340098205,
+      "brier_reactive": 0.227,
+      "error_filter": 0.263,
+      "error_reactive": 0.227,
+      "changes": 136,
+      "recovery_ticks": [
+        3,
+        null,
+        16,
+        6,
+        10,
+        5,
+        5,
+        null,
+        6,
+        9,
+        null,
+        null,
+        6,
+        null,
+        7,
+        6,
+        null,
+        4,
+        10,
+        null,
+        12,
+        null,
+        4,
+        4,
+        null,
+        3,
+        null,
+        4,
+        7,
+        null,
+        7,
+        null,
+        6,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        3,
+        null,
+        3,
+        6,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        5,
+        null,
+        7,
+        6,
+        null,
+        6,
+        null,
+        null,
+        9,
+        null,
+        3,
+        null,
+        3,
+        null,
+        3,
+        6,
+        null,
+        3,
+        13,
+        null,
+        5,
+        null,
+        null,
+        null,
+        3,
+        null,
+        null,
+        null,
+        4,
+        null,
+        12,
+        8,
+        null,
+        3,
+        null,
+        4,
+        10,
+        null,
+        null,
+        5,
+        null,
+        null,
+        7,
+        null,
+        3,
+        null,
+        3,
+        9,
+        null,
+        3,
+        null,
+        5,
+        10,
+        8,
+        null,
+        null,
+        null,
+        4,
+        5,
+        null,
+        3,
+        null,
+        null,
+        null,
+        null,
+        4,
+        null,
+        5,
+        null,
+        null,
+        7,
+        8,
+        null,
+        null,
+        null,
+        null,
+        6,
+        11,
+        null,
+        null,
+        5,
+        null,
+        6
+      ],
+      "curve": [
+        {
+          "tick": 25,
+          "brier_filter": 0.19747916736323795,
+          "brier_reactive": 0.32
+        },
+        {
+          "tick": 50,
+          "brier_filter": 0.15687220744227007,
+          "brier_reactive": 0.24
+        },
+        {
+          "tick": 75,
+          "brier_filter": 0.1364494209860478,
+          "brier_reactive": 0.21333333333333335
+        },
+        {
+          "tick": 100,
+          "brier_filter": 0.12439595546181842,
+          "brier_reactive": 0.23
+        },
+        {
+          "tick": 125,
+          "brier_filter": 0.1320660077799932,
+          "brier_reactive": 0.208
+        },
+        {
+          "tick": 150,
+          "brier_filter": 0.13341644641320916,
+          "brier_reactive": 0.2
+        },
+        {
+          "tick": 175,
+          "brier_filter": 0.14012187916023106,
+          "brier_reactive": 0.2
+        },
+        {
+          "tick": 200,
+          "brier_filter": 0.14901640686078121,
+          "brier_reactive": 0.21
+        },
+        {
+          "tick": 225,
+          "brier_filter": 0.1566641562772052,
+          "brier_reactive": 0.2222222222222222
+        },
+        {
+          "tick": 250,
+          "brier_filter": 0.16859320758199778,
+          "brier_reactive": 0.24
+        },
+        {
+          "tick": 275,
+          "brier_filter": 0.16742970120486306,
+          "brier_reactive": 0.24363636363636362
+        },
+        {
+          "tick": 300,
+          "brier_filter": 0.17089024487563947,
+          "brier_reactive": 0.24
+        },
+        {
+          "tick": 325,
+          "brier_filter": 0.17273438520727322,
+          "brier_reactive": 0.23692307692307693
+        },
+        {
+          "tick": 350,
+          "brier_filter": 0.17710073502974238,
+          "brier_reactive": 0.23714285714285716
+        },
+        {
+          "tick": 375,
+          "brier_filter": 0.17866832061366247,
+          "brier_reactive": 0.232
+        },
+        {
+          "tick": 400,
+          "brier_filter": 0.17439702595043982,
+          "brier_reactive": 0.2325
+        },
+        {
+          "tick": 425,
+          "brier_filter": 0.17736067455888618,
+          "brier_reactive": 0.23294117647058823
+        },
+        {
+          "tick": 450,
+          "brier_filter": 0.17365949608055564,
+          "brier_reactive": 0.22444444444444445
+        },
+        {
+          "tick": 475,
+          "brier_filter": 0.17477189513207067,
+          "brier_reactive": 0.21894736842105264
+        },
+        {
+          "tick": 500,
+          "brier_filter": 0.1684480191000765,
+          "brier_reactive": 0.214
+        },
+        {
+          "tick": 525,
+          "brier_filter": 0.16243383776089468,
+          "brier_reactive": 0.21333333333333335
+        },
+        {
+          "tick": 550,
+          "brier_filter": 0.16411917600734524,
+          "brier_reactive": 0.21272727272727274
+        },
+        {
+          "tick": 575,
+          "brier_filter": 0.17128032208545949,
+          "brier_reactive": 0.21565217391304348
+        },
+        {
+          "tick": 600,
+          "brier_filter": 0.17207420270012866,
+          "brier_reactive": 0.22
+        },
+        {
+          "tick": 625,
+          "brier_filter": 0.17188268939967058,
+          "brier_reactive": 0.2176
+        },
+        {
+          "tick": 650,
+          "brier_filter": 0.1774494943499991,
+          "brier_reactive": 0.22153846153846155
+        },
+        {
+          "tick": 675,
+          "brier_filter": 0.18152393876390388,
+          "brier_reactive": 0.2222222222222222
+        },
+        {
+          "tick": 700,
+          "brier_filter": 0.18120222197041158,
+          "brier_reactive": 0.22
+        },
+        {
+          "tick": 725,
+          "brier_filter": 0.18036883594760808,
+          "brier_reactive": 0.22620689655172413
+        },
+        {
+          "tick": 750,
+          "brier_filter": 0.18246929759304206,
+          "brier_reactive": 0.22533333333333333
+        },
+        {
+          "tick": 775,
+          "brier_filter": 0.1810719753846352,
+          "brier_reactive": 0.22451612903225807
+        },
+        {
+          "tick": 800,
+          "brier_filter": 0.18227000175928687,
+          "brier_reactive": 0.22375
+        },
+        {
+          "tick": 825,
+          "brier_filter": 0.1807819146849457,
+          "brier_reactive": 0.22545454545454546
+        },
+        {
+          "tick": 850,
+          "brier_filter": 0.17863427914605512,
+          "brier_reactive": 0.2235294117647059
+        },
+        {
+          "tick": 875,
+          "brier_filter": 0.1767458728742184,
+          "brier_reactive": 0.22857142857142856
+        },
+        {
+          "tick": 900,
+          "brier_filter": 0.17748799361666687,
+          "brier_reactive": 0.22777777777777777
+        },
+        {
+          "tick": 925,
+          "brier_filter": 0.17964696855803622,
+          "brier_reactive": 0.22486486486486487
+        },
+        {
+          "tick": 950,
+          "brier_filter": 0.17697228745395696,
+          "brier_reactive": 0.22421052631578947
+        },
+        {
+          "tick": 975,
+          "brier_filter": 0.17907933206686288,
+          "brier_reactive": 0.2287179487179487
+        },
+        {
+          "tick": 1000,
+          "brier_filter": 0.17779170340098205,
+          "brier_reactive": 0.227
+        }
+      ]
+    },
+    {
+      "seed": 6307,
+      "change_probability": 0.02,
+      "brier_filter": 0.09091224170810414,
+      "brier_reactive": 0.254,
+      "error_filter": 0.125,
+      "error_reactive": 0.254,
+      "changes": 21,
+      "recovery_ticks": [
+        5,
+        6,
+        null,
+        10,
+        11,
+        null,
+        7,
+        5,
+        null,
+        6,
+        10,
+        3,
+        5,
+        8,
+        8,
+        15,
+        9,
+        17,
+        14,
+        7,
+        9
+      ],
+      "curve": [
+        {
+          "tick": 25,
+          "brier_filter": 0.21642973754621195,
+          "brier_reactive": 0.44
+        },
+        {
+          "tick": 50,
+          "brier_filter": 0.1424887006894506,
+          "brier_reactive": 0.26
+        },
+        {
+          "tick": 75,
+          "brier_filter": 0.11196234594558102,
+          "brier_reactive": 0.25333333333333335
+        },
+        {
+          "tick": 100,
+          "brier_filter": 0.1189875191934831,
+          "brier_reactive": 0.28
+        },
+        {
+          "tick": 125,
+          "brier_filter": 0.09795258460641476,
+          "brier_reactive": 0.256
+        },
+        {
+          "tick": 150,
+          "brier_filter": 0.08330737707877804,
+          "brier_reactive": 0.24666666666666667
+        },
+        {
+          "tick": 175,
+          "brier_filter": 0.1239733944127312,
+          "brier_reactive": 0.28
+        },
+        {
+          "tick": 200,
+          "brier_filter": 0.11713076835293727,
+          "brier_reactive": 0.275
+        },
+        {
+          "tick": 225,
+          "brier_filter": 0.11721781398273363,
+          "brier_reactive": 0.26666666666666666
+        },
+        {
+          "tick": 250,
+          "brier_filter": 0.11356057849525296,
+          "brier_reactive": 0.252
+        },
+        {
+          "tick": 275,
+          "brier_filter": 0.10741443063585715,
+          "brier_reactive": 0.24363636363636362
+        },
+        {
+          "tick": 300,
+          "brier_filter": 0.0987973548662275,
+          "brier_reactive": 0.23333333333333334
+        },
+        {
+          "tick": 325,
+          "brier_filter": 0.09217373382237892,
+          "brier_reactive": 0.23384615384615384
+        },
+        {
+          "tick": 350,
+          "brier_filter": 0.08691038000099009,
+          "brier_reactive": 0.2342857142857143
+        },
+        {
+          "tick": 375,
+          "brier_filter": 0.08350856324168729,
+          "brier_reactive": 0.224
+        },
+        {
+          "tick": 400,
+          "brier_filter": 0.08242949713681416,
+          "brier_reactive": 0.23
+        },
+        {
+          "tick": 425,
+          "brier_filter": 0.08418663510244906,
+          "brier_reactive": 0.23058823529411765
+        },
+        {
+          "tick": 450,
+          "brier_filter": 0.0816801076488459,
+          "brier_reactive": 0.23333333333333334
+        },
+        {
+          "tick": 475,
+          "brier_filter": 0.08256652435385811,
+          "brier_reactive": 0.23789473684210527
+        },
+        {
+          "tick": 500,
+          "brier_filter": 0.07970103815706929,
+          "brier_reactive": 0.242
+        },
+        {
+          "tick": 525,
+          "brier_filter": 0.07860580176418092,
+          "brier_reactive": 0.2419047619047619
+        },
+        {
+          "tick": 550,
+          "brier_filter": 0.07876610011422933,
+          "brier_reactive": 0.24363636363636362
+        },
+        {
+          "tick": 575,
+          "brier_filter": 0.07604590474373374,
+          "brier_reactive": 0.24
+        },
+        {
+          "tick": 600,
+          "brier_filter": 0.07510216681306027,
+          "brier_reactive": 0.24
+        },
+        {
+          "tick": 625,
+          "brier_filter": 0.07273390035427997,
+          "brier_reactive": 0.24
+        },
+        {
+          "tick": 650,
+          "brier_filter": 0.07757220825839932,
+          "brier_reactive": 0.24461538461538462
+        },
+        {
+          "tick": 675,
+          "brier_filter": 0.08000236830509436,
+          "brier_reactive": 0.2474074074074074
+        },
+        {
+          "tick": 700,
+          "brier_filter": 0.08126568134005245,
+          "brier_reactive": 0.24571428571428572
+        },
+        {
+          "tick": 725,
+          "brier_filter": 0.08584777796949257,
+          "brier_reactive": 0.2482758620689655
+        },
+        {
+          "tick": 750,
+          "brier_filter": 0.08688655328347673,
+          "brier_reactive": 0.248
+        },
+        {
+          "tick": 775,
+          "brier_filter": 0.08538392765634523,
+          "brier_reactive": 0.24645161290322581
+        },
+        {
+          "tick": 800,
+          "brier_filter": 0.08308505680848582,
+          "brier_reactive": 0.245
+        },
+        {
+          "tick": 825,
+          "brier_filter": 0.08582373477096064,
+          "brier_reactive": 0.24606060606060606
+        },
+        {
+          "tick": 850,
+          "brier_filter": 0.09046474133028772,
+          "brier_reactive": 0.25058823529411767
+        },
+        {
+          "tick": 875,
+          "brier_filter": 0.08836071377070542,
+          "brier_reactive": 0.24914285714285714
+        },
+        {
+          "tick": 900,
+          "brier_filter": 0.0926786069215111,
+          "brier_reactive": 0.25
+        },
+        {
+          "tick": 925,
+          "brier_filter": 0.09253776306757582,
+          "brier_reactive": 0.2518918918918919
+        },
+        {
+          "tick": 950,
+          "brier_filter": 0.09192986227088219,
+          "brier_reactive": 0.25157894736842107
+        },
+        {
+          "tick": 975,
+          "brier_filter": 0.09082013340967271,
+          "brier_reactive": 0.2523076923076923
+        },
+        {
+          "tick": 1000,
+          "brier_filter": 0.09091224170810414,
+          "brier_reactive": 0.254
+        }
+      ]
+    },
+    {
+      "seed": 6307,
+      "change_probability": 0.15,
+      "brier_filter": 0.1634796063900796,
+      "brier_reactive": 0.254,
+      "error_filter": 0.24,
+      "error_reactive": 0.254,
+      "changes": 138,
+      "recovery_ticks": [
+        null,
+        5,
+        null,
+        4,
+        6,
+        null,
+        3,
+        null,
+        null,
+        5,
+        null,
+        null,
+        3,
+        10,
+        6,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        7,
+        null,
+        3,
+        null,
+        5,
+        null,
+        3,
+        null,
+        3,
+        6,
+        null,
+        3,
+        null,
+        null,
+        null,
+        8,
+        12,
+        null,
+        3,
+        12,
+        null,
+        null,
+        null,
+        null,
+        null,
+        6,
+        6,
+        null,
+        null,
+        null,
+        6,
+        null,
+        null,
+        10,
+        null,
+        null,
+        3,
+        null,
+        3,
+        null,
+        4,
+        null,
+        3,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        6,
+        5,
+        null,
+        null,
+        null,
+        null,
+        null,
+        3,
+        null,
+        6,
+        null,
+        null,
+        null,
+        null,
+        null,
+        7,
+        null,
+        null,
+        null,
+        null,
+        3,
+        null,
+        7,
+        8,
+        8,
+        null,
+        4,
+        null,
+        3,
+        null,
+        null,
+        3,
+        null,
+        3,
+        null,
+        null,
+        5,
+        6,
+        4,
+        null,
+        null,
+        null,
+        null,
+        6,
+        17,
+        null,
+        3,
+        null,
+        3,
+        5,
+        null,
+        null,
+        3,
+        null,
+        null,
+        null,
+        3,
+        8,
+        null,
+        null,
+        4,
+        null,
+        3,
+        null,
+        3
+      ],
+      "curve": [
+        {
+          "tick": 25,
+          "brier_filter": 0.22972815258492965,
+          "brier_reactive": 0.44
+        },
+        {
+          "tick": 50,
+          "brier_filter": 0.1831121786014754,
+          "brier_reactive": 0.26
+        },
+        {
+          "tick": 75,
+          "brier_filter": 0.20009100571196875,
+          "brier_reactive": 0.25333333333333335
+        },
+        {
+          "tick": 100,
+          "brier_filter": 0.21172037501476965,
+          "brier_reactive": 0.28
+        },
+        {
+          "tick": 125,
+          "brier_filter": 0.19353047046815774,
+          "brier_reactive": 0.256
+        },
+        {
+          "tick": 150,
+          "brier_filter": 0.16791075448810358,
+          "brier_reactive": 0.24666666666666667
+        },
+        {
+          "tick": 175,
+          "brier_filter": 0.21186477731806455,
+          "brier_reactive": 0.28
+        },
+        {
+          "tick": 200,
+          "brier_filter": 0.19391861230039345,
+          "brier_reactive": 0.275
+        },
+        {
+          "tick": 225,
+          "brier_filter": 0.18462598605636418,
+          "brier_reactive": 0.26666666666666666
+        },
+        {
+          "tick": 250,
+          "brier_filter": 0.17242229191533348,
+          "brier_reactive": 0.252
+        },
+        {
+          "tick": 275,
+          "brier_filter": 0.168539183825283,
+          "brier_reactive": 0.24363636363636362
+        },
+        {
+          "tick": 300,
+          "brier_filter": 0.16814797394066047,
+          "brier_reactive": 0.23333333333333334
+        },
+        {
+          "tick": 325,
+          "brier_filter": 0.1680046471210267,
+          "brier_reactive": 0.23384615384615384
+        },
+        {
+          "tick": 350,
+          "brier_filter": 0.16397608792615223,
+          "brier_reactive": 0.2342857142857143
+        },
+        {
+          "tick": 375,
+          "brier_filter": 0.16407177270669285,
+          "brier_reactive": 0.224
+        },
+        {
+          "tick": 400,
+          "brier_filter": 0.1625122728328899,
+          "brier_reactive": 0.23
+        },
+        {
+          "tick": 425,
+          "brier_filter": 0.163268078582281,
+          "brier_reactive": 0.23058823529411765
+        },
+        {
+          "tick": 450,
+          "brier_filter": 0.16059596186584785,
+          "brier_reactive": 0.23333333333333334
+        },
+        {
+          "tick": 475,
+          "brier_filter": 0.16323662336088723,
+          "brier_reactive": 0.23789473684210527
+        },
+        {
+          "tick": 500,
+          "brier_filter": 0.16638643102241268,
+          "brier_reactive": 0.242
+        },
+        {
+          "tick": 525,
+          "brier_filter": 0.1670111549631702,
+          "brier_reactive": 0.2419047619047619
+        },
+        {
+          "tick": 550,
+          "brier_filter": 0.1635524952232929,
+          "brier_reactive": 0.24363636363636362
+        },
+        {
+          "tick": 575,
+          "brier_filter": 0.15784318372700692,
+          "brier_reactive": 0.24
+        },
+        {
+          "tick": 600,
+          "brier_filter": 0.15522090167569658,
+          "brier_reactive": 0.24
+        },
+        {
+          "tick": 625,
+          "brier_filter": 0.15712064671797638,
+          "brier_reactive": 0.24
+        },
+        {
+          "tick": 650,
+          "brier_filter": 0.16076031464556595,
+          "brier_reactive": 0.24461538461538462
+        },
+        {
+          "tick": 675,
+          "brier_filter": 0.16127025194880662,
+          "brier_reactive": 0.2474074074074074
+        },
+        {
+          "tick": 700,
+          "brier_filter": 0.16102325801070264,
+          "brier_reactive": 0.24571428571428572
+        },
+        {
+          "tick": 725,
+          "brier_filter": 0.16354430559425934,
+          "brier_reactive": 0.2482758620689655
+        },
+        {
+          "tick": 750,
+          "brier_filter": 0.1632613244153869,
+          "brier_reactive": 0.248
+        },
+        {
+          "tick": 775,
+          "brier_filter": 0.1628577219457796,
+          "brier_reactive": 0.24645161290322581
+        },
+        {
+          "tick": 800,
+          "brier_filter": 0.1604636069919013,
+          "brier_reactive": 0.245
+        },
+        {
+          "tick": 825,
+          "brier_filter": 0.16422617188364866,
+          "brier_reactive": 0.24606060606060606
+        },
+        {
+          "tick": 850,
+          "brier_filter": 0.1665573981722862,
+          "brier_reactive": 0.25058823529411767
+        },
+        {
+          "tick": 875,
+          "brier_filter": 0.16381938886528952,
+          "brier_reactive": 0.24914285714285714
+        },
+        {
+          "tick": 900,
+          "brier_filter": 0.16677387135948205,
+          "brier_reactive": 0.25
+        },
+        {
+          "tick": 925,
+          "brier_filter": 0.16539550554233093,
+          "brier_reactive": 0.2518918918918919
+        },
+        {
+          "tick": 950,
+          "brier_filter": 0.16341067180731622,
+          "brier_reactive": 0.25157894736842107
+        },
+        {
+          "tick": 975,
+          "brier_filter": 0.16357403088165165,
+          "brier_reactive": 0.2523076923076923
+        },
+        {
+          "tick": 1000,
+          "brier_filter": 0.1634796063900796,
+          "brier_reactive": 0.254
+        }
+      ]
+    },
+    {
+      "seed": 6308,
+      "change_probability": 0.02,
+      "brier_filter": 0.0727867026410475,
+      "brier_reactive": 0.277,
+      "error_filter": 0.092,
+      "error_reactive": 0.277,
+      "changes": 17,
+      "recovery_ticks": [
+        4,
+        9,
+        4,
+        12,
+        14,
+        9,
+        10,
+        13,
+        8,
+        7,
+        7,
+        8,
+        4,
+        7,
+        20,
+        null,
+        3
+      ],
+      "curve": [
+        {
+          "tick": 25,
+          "brier_filter": 0.06579346830182539,
+          "brier_reactive": 0.36
+        },
+        {
+          "tick": 50,
+          "brier_filter": 0.10725610347368163,
+          "brier_reactive": 0.3
+        },
+        {
+          "tick": 75,
+          "brier_filter": 0.0852412004451114,
+          "brier_reactive": 0.32
+        },
+        {
+          "tick": 100,
+          "brier_filter": 0.08417367448137018,
+          "brier_reactive": 0.31
+        },
+        {
+          "tick": 125,
+          "brier_filter": 0.07056465441904675,
+          "brier_reactive": 0.296
+        },
+        {
+          "tick": 150,
+          "brier_filter": 0.08903259723892415,
+          "brier_reactive": 0.3
+        },
+        {
+          "tick": 175,
+          "brier_filter": 0.07866613827428302,
+          "brier_reactive": 0.2857142857142857
+        },
+        {
+          "tick": 200,
+          "brier_filter": 0.08396832177501072,
+          "brier_reactive": 0.28
+        },
+        {
+          "tick": 225,
+          "brier_filter": 0.07893250104429173,
+          "brier_reactive": 0.28
+        },
+        {
+          "tick": 250,
+          "brier_filter": 0.07834171238734498,
+          "brier_reactive": 0.288
+        },
+        {
+          "tick": 275,
+          "brier_filter": 0.08395475049650872,
+          "brier_reactive": 0.2909090909090909
+        },
+        {
+          "tick": 300,
+          "brier_filter": 0.09126446893085352,
+          "brier_reactive": 0.29
+        },
+        {
+          "tick": 325,
+          "brier_filter": 0.08844724334517265,
+          "brier_reactive": 0.28
+        },
+        {
+          "tick": 350,
+          "brier_filter": 0.09786650951523311,
+          "brier_reactive": 0.2914285714285714
+        },
+        {
+          "tick": 375,
+          "brier_filter": 0.09378139603176425,
+          "brier_reactive": 0.2826666666666667
+        },
+        {
+          "tick": 400,
+          "brier_filter": 0.08872551148355123,
+          "brier_reactive": 0.28
+        },
+        {
+          "tick": 425,
+          "brier_filter": 0.08630031374179753,
+          "brier_reactive": 0.2823529411764706
+        },
+        {
+          "tick": 450,
+          "brier_filter": 0.08333979143090939,
+          "brier_reactive": 0.28
+        },
+        {
+          "tick": 475,
+          "brier_filter": 0.08150011615056066,
+          "brier_reactive": 0.28
+        },
+        {
+          "tick": 500,
+          "brier_filter": 0.07805472070883542,
+          "brier_reactive": 0.278
+        },
+        {
+          "tick": 525,
+          "brier_filter": 0.07580947461721546,
+          "brier_reactive": 0.2780952380952381
+        },
+        {
+          "tick": 550,
+          "brier_filter": 0.07282982897921293,
+          "brier_reactive": 0.27454545454545454
+        },
+        {
+          "tick": 575,
+          "brier_filter": 0.07613475740539363,
+          "brier_reactive": 0.2747826086956522
+        },
+        {
+          "tick": 600,
+          "brier_filter": 0.07837482755248742,
+          "brier_reactive": 0.2733333333333333
+        },
+        {
+          "tick": 625,
+          "brier_filter": 0.07651939252577988,
+          "brier_reactive": 0.272
+        },
+        {
+          "tick": 650,
+          "brier_filter": 0.07380493775214897,
+          "brier_reactive": 0.2676923076923077
+        },
+        {
+          "tick": 675,
+          "brier_filter": 0.07197411153873211,
+          "brier_reactive": 0.2696296296296296
+        },
+        {
+          "tick": 700,
+          "brier_filter": 0.07030119382906794,
+          "brier_reactive": 0.26857142857142857
+        },
+        {
+          "tick": 725,
+          "brier_filter": 0.06845390126356508,
+          "brier_reactive": 0.2675862068965517
+        },
+        {
+          "tick": 750,
+          "brier_filter": 0.07653447743516915,
+          "brier_reactive": 0.2733333333333333
+        },
+        {
+          "tick": 775,
+          "brier_filter": 0.07640334120447136,
+          "brier_reactive": 0.2761290322580645
+        },
+        {
+          "tick": 800,
+          "brier_filter": 0.078033391152645,
+          "brier_reactive": 0.27875
+        },
+        {
+          "tick": 825,
+          "brier_filter": 0.0769576004131803,
+          "brier_reactive": 0.2812121212121212
+        },
+        {
+          "tick": 850,
+          "brier_filter": 0.07690717942456057,
+          "brier_reactive": 0.2823529411764706
+        },
+        {
+          "tick": 875,
+          "brier_filter": 0.07753741645604378,
+          "brier_reactive": 0.2845714285714286
+        },
+        {
+          "tick": 900,
+          "brier_filter": 0.07841210076102637,
+          "brier_reactive": 0.28444444444444444
+        },
+        {
+          "tick": 925,
+          "brier_filter": 0.07643937612330523,
+          "brier_reactive": 0.2810810810810811
+        },
+        {
+          "tick": 950,
+          "brier_filter": 0.07495876222506836,
+          "brier_reactive": 0.2810526315789474
+        },
+        {
+          "tick": 975,
+          "brier_filter": 0.07333682813772353,
+          "brier_reactive": 0.27794871794871795
+        },
+        {
+          "tick": 1000,
+          "brier_filter": 0.0727867026410475,
+          "brier_reactive": 0.277
+        }
+      ]
+    },
+    {
+      "seed": 6308,
+      "change_probability": 0.15,
+      "brier_filter": 0.1990118357938349,
+      "brier_reactive": 0.277,
+      "error_filter": 0.287,
+      "error_reactive": 0.277,
+      "changes": 139,
+      "recovery_ticks": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        9,
+        null,
+        3,
+        6,
+        null,
+        null,
+        6,
+        null,
+        null,
+        3,
+        null,
+        8,
+        null,
+        null,
+        3,
+        7,
+        6,
+        null,
+        null,
+        null,
+        12,
+        null,
+        null,
+        null,
+        3,
+        4,
+        null,
+        3,
+        null,
+        null,
+        null,
+        null,
+        5,
+        null,
+        null,
+        5,
+        10,
+        13,
+        null,
+        3,
+        null,
+        9,
+        null,
+        10,
+        8,
+        7,
+        null,
+        null,
+        5,
+        null,
+        null,
+        null,
+        4,
+        8,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        3,
+        6,
+        null,
+        5,
+        16,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        8,
+        null,
+        null,
+        null,
+        3,
+        6,
+        null,
+        null,
+        null,
+        3,
+        null,
+        6,
+        11,
+        null,
+        null,
+        null,
+        null,
+        8,
+        8,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        19,
+        null,
+        3,
+        null,
+        null,
+        6,
+        null,
+        null,
+        null,
+        null,
+        7,
+        null,
+        null,
+        5,
+        null,
+        3,
+        null,
+        3,
+        null,
+        4,
+        null,
+        3,
+        7,
+        null,
+        null,
+        null,
+        4,
+        9,
+        13,
+        null,
+        null,
+        null,
+        null,
+        3
+      ],
+      "curve": [
+        {
+          "tick": 25,
+          "brier_filter": 0.166557017799066,
+          "brier_reactive": 0.36
+        },
+        {
+          "tick": 50,
+          "brier_filter": 0.18128551810770868,
+          "brier_reactive": 0.3
+        },
+        {
+          "tick": 75,
+          "brier_filter": 0.1792131082148303,
+          "brier_reactive": 0.32
+        },
+        {
+          "tick": 100,
+          "brier_filter": 0.20791776070868204,
+          "brier_reactive": 0.31
+        },
+        {
+          "tick": 125,
+          "brier_filter": 0.18525686299547972,
+          "brier_reactive": 0.296
+        },
+        {
+          "tick": 150,
+          "brier_filter": 0.18357540500392958,
+          "brier_reactive": 0.3
+        },
+        {
+          "tick": 175,
+          "brier_filter": 0.17972016108873118,
+          "brier_reactive": 0.2857142857142857
+        },
+        {
+          "tick": 200,
+          "brier_filter": 0.18730028218813338,
+          "brier_reactive": 0.28
+        },
+        {
+          "tick": 225,
+          "brier_filter": 0.18467055396852455,
+          "brier_reactive": 0.28
+        },
+        {
+          "tick": 250,
+          "brier_filter": 0.19867742990193216,
+          "brier_reactive": 0.288
+        },
+        {
+          "tick": 275,
+          "brier_filter": 0.20761628129171134,
+          "brier_reactive": 0.2909090909090909
+        },
+        {
+          "tick": 300,
+          "brier_filter": 0.21854408547805515,
+          "brier_reactive": 0.29
+        },
+        {
+          "tick": 325,
+          "brier_filter": 0.21981927015492286,
+          "brier_reactive": 0.28
+        },
+        {
+          "tick": 350,
+          "brier_filter": 0.2220075474513742,
+          "brier_reactive": 0.2914285714285714
+        },
+        {
+          "tick": 375,
+          "brier_filter": 0.20966893886415544,
+          "brier_reactive": 0.2826666666666667
+        },
+        {
+          "tick": 400,
+          "brier_filter": 0.21628777844000716,
+          "brier_reactive": 0.28
+        },
+        {
+          "tick": 425,
+          "brier_filter": 0.21152127567719972,
+          "brier_reactive": 0.2823529411764706
+        },
+        {
+          "tick": 450,
+          "brier_filter": 0.21083427605181354,
+          "brier_reactive": 0.28
+        },
+        {
+          "tick": 475,
+          "brier_filter": 0.20248597745182179,
+          "brier_reactive": 0.28
+        },
+        {
+          "tick": 500,
+          "brier_filter": 0.19299128878403138,
+          "brier_reactive": 0.278
+        },
+        {
+          "tick": 525,
+          "brier_filter": 0.19370019305695696,
+          "brier_reactive": 0.2780952380952381
+        },
+        {
+          "tick": 550,
+          "brier_filter": 0.1936535747562675,
+          "brier_reactive": 0.27454545454545454
+        },
+        {
+          "tick": 575,
+          "brier_filter": 0.19792587170660303,
+          "brier_reactive": 0.2747826086956522
+        },
+        {
+          "tick": 600,
+          "brier_filter": 0.19699825811871421,
+          "brier_reactive": 0.2733333333333333
+        },
+        {
+          "tick": 625,
+          "brier_filter": 0.19470325557003132,
+          "brier_reactive": 0.272
+        },
+        {
+          "tick": 650,
+          "brier_filter": 0.18744335567149795,
+          "brier_reactive": 0.2676923076923077
+        },
+        {
+          "tick": 675,
+          "brier_filter": 0.18792263930074435,
+          "brier_reactive": 0.2696296296296296
+        },
+        {
+          "tick": 700,
+          "brier_filter": 0.18730761224517636,
+          "brier_reactive": 0.26857142857142857
+        },
+        {
+          "tick": 725,
+          "brier_filter": 0.18647394131055028,
+          "brier_reactive": 0.2675862068965517
+        },
+        {
+          "tick": 750,
+          "brier_filter": 0.19525816283687683,
+          "brier_reactive": 0.2733333333333333
+        },
+        {
+          "tick": 775,
+          "brier_filter": 0.19204205581852335,
+          "brier_reactive": 0.2761290322580645
+        },
+        {
+          "tick": 800,
+          "brier_filter": 0.199853859440959,
+          "brier_reactive": 0.27875
+        },
+        {
+          "tick": 825,
+          "brier_filter": 0.1997885283991407,
+          "brier_reactive": 0.2812121212121212
+        },
+        {
+          "tick": 850,
+          "brier_filter": 0.20504168456663915,
+          "brier_reactive": 0.2823529411764706
+        },
+        {
+          "tick": 875,
+          "brier_filter": 0.20285085168078903,
+          "brier_reactive": 0.2845714285714286
+        },
+        {
+          "tick": 900,
+          "brier_filter": 0.20272173523303536,
+          "brier_reactive": 0.28444444444444444
+        },
+        {
+          "tick": 925,
+          "brier_filter": 0.19968560329487017,
+          "brier_reactive": 0.2810810810810811
+        },
+        {
+          "tick": 950,
+          "brier_filter": 0.20015396281539005,
+          "brier_reactive": 0.2810526315789474
+        },
+        {
+          "tick": 975,
+          "brier_filter": 0.20046935399168708,
+          "brier_reactive": 0.27794871794871795
+        },
+        {
+          "tick": 1000,
+          "brier_filter": 0.1990118357938349,
+          "brier_reactive": 0.277
+        }
+      ]
+    },
+    {
+      "seed": 6309,
+      "change_probability": 0.02,
+      "brier_filter": 0.12057951308206623,
+      "brier_reactive": 0.27,
+      "error_filter": 0.168,
+      "error_reactive": 0.27,
+      "changes": 27,
+      "recovery_ticks": [
+        3,
+        6,
+        6,
+        11,
+        10,
+        18,
+        8,
+        9,
+        12,
+        9,
+        26,
+        null,
+        9,
+        15,
+        4,
+        null,
+        9,
+        11,
+        7,
+        null,
+        9,
+        10,
+        null,
+        3,
+        14,
+        9,
+        8
+      ],
+      "curve": [
+        {
+          "tick": 25,
+          "brier_filter": 0.03347796554332261,
+          "brier_reactive": 0.28
+        },
+        {
+          "tick": 50,
+          "brier_filter": 0.0908395969271453,
+          "brier_reactive": 0.34
+        },
+        {
+          "tick": 75,
+          "brier_filter": 0.10551258586165854,
+          "brier_reactive": 0.32
+        },
+        {
+          "tick": 100,
+          "brier_filter": 0.09390175007521226,
+          "brier_reactive": 0.28
+        },
+        {
+          "tick": 125,
+          "brier_filter": 0.11737088953406569,
+          "brier_reactive": 0.264
+        },
+        {
+          "tick": 150,
+          "brier_filter": 0.11649717186583175,
+          "brier_reactive": 0.26
+        },
+        {
+          "tick": 175,
+          "brier_filter": 0.11456559135488904,
+          "brier_reactive": 0.26857142857142857
+        },
+        {
+          "tick": 200,
+          "brier_filter": 0.12349543442476685,
+          "brier_reactive": 0.285
+        },
+        {
+          "tick": 225,
+          "brier_filter": 0.111931577865123,
+          "brier_reactive": 0.27111111111111114
+        },
+        {
+          "tick": 250,
+          "brier_filter": 0.10220473230185623,
+          "brier_reactive": 0.264
+        },
+        {
+          "tick": 275,
+          "brier_filter": 0.09463266848522371,
+          "brier_reactive": 0.26181818181818184
+        },
+        {
+          "tick": 300,
+          "brier_filter": 0.09301461123189181,
+          "brier_reactive": 0.2633333333333333
+        },
+        {
+          "tick": 325,
+          "brier_filter": 0.11610508592144571,
+          "brier_reactive": 0.28615384615384615
+        },
+        {
+          "tick": 350,
+          "brier_filter": 0.12194854997895965,
+          "brier_reactive": 0.27714285714285714
+        },
+        {
+          "tick": 375,
+          "brier_filter": 0.11998241704519107,
+          "brier_reactive": 0.2693333333333333
+        },
+        {
+          "tick": 400,
+          "brier_filter": 0.11328723473407433,
+          "brier_reactive": 0.2625
+        },
+        {
+          "tick": 425,
+          "brier_filter": 0.10909429505541178,
+          "brier_reactive": 0.26588235294117646
+        },
+        {
+          "tick": 450,
+          "brier_filter": 0.10581252809468442,
+          "brier_reactive": 0.26
+        },
+        {
+          "tick": 475,
+          "brier_filter": 0.12425161547361531,
+          "brier_reactive": 0.27157894736842103
+        },
+        {
+          "tick": 500,
+          "brier_filter": 0.1227013649502354,
+          "brier_reactive": 0.272
+        },
+        {
+          "tick": 525,
+          "brier_filter": 0.13076543338093788,
+          "brier_reactive": 0.2742857142857143
+        },
+        {
+          "tick": 550,
+          "brier_filter": 0.13029962109614018,
+          "brier_reactive": 0.2690909090909091
+        },
+        {
+          "tick": 575,
+          "brier_filter": 0.13243715050231694,
+          "brier_reactive": 0.2747826086956522
+        },
+        {
+          "tick": 600,
+          "brier_filter": 0.12924550007365196,
+          "brier_reactive": 0.27666666666666667
+        },
+        {
+          "tick": 625,
+          "brier_filter": 0.12440780319509538,
+          "brier_reactive": 0.2704
+        },
+        {
+          "tick": 650,
+          "brier_filter": 0.1206430121725295,
+          "brier_reactive": 0.2692307692307692
+        },
+        {
+          "tick": 675,
+          "brier_filter": 0.12675996135672474,
+          "brier_reactive": 0.2696296296296296
+        },
+        {
+          "tick": 700,
+          "brier_filter": 0.1275623229943207,
+          "brier_reactive": 0.27
+        },
+        {
+          "tick": 725,
+          "brier_filter": 0.12616323072975436,
+          "brier_reactive": 0.2675862068965517
+        },
+        {
+          "tick": 750,
+          "brier_filter": 0.12841321415533147,
+          "brier_reactive": 0.268
+        },
+        {
+          "tick": 775,
+          "brier_filter": 0.13026690896077328,
+          "brier_reactive": 0.26838709677419353
+        },
+        {
+          "tick": 800,
+          "brier_filter": 0.1281497704618121,
+          "brier_reactive": 0.2725
+        },
+        {
+          "tick": 825,
+          "brier_filter": 0.1262587180879615,
+          "brier_reactive": 0.2690909090909091
+        },
+        {
+          "tick": 850,
+          "brier_filter": 0.12661211017773585,
+          "brier_reactive": 0.27176470588235296
+        },
+        {
+          "tick": 875,
+          "brier_filter": 0.12672506128431713,
+          "brier_reactive": 0.26971428571428574
+        },
+        {
+          "tick": 900,
+          "brier_filter": 0.12726766199285341,
+          "brier_reactive": 0.27
+        },
+        {
+          "tick": 925,
+          "brier_filter": 0.12500768926414493,
+          "brier_reactive": 0.2681081081081081
+        },
+        {
+          "tick": 950,
+          "brier_filter": 0.12435292548519522,
+          "brier_reactive": 0.27052631578947367
+        },
+        {
+          "tick": 975,
+          "brier_filter": 0.12155668891979612,
+          "brier_reactive": 0.2676923076923077
+        },
+        {
+          "tick": 1000,
+          "brier_filter": 0.12057951308206623,
+          "brier_reactive": 0.27
+        }
+      ]
+    },
+    {
+      "seed": 6309,
+      "change_probability": 0.15,
+      "brier_filter": 0.22425819665888527,
+      "brier_reactive": 0.27,
+      "error_filter": 0.327,
+      "error_reactive": 0.27,
+      "changes": 151,
+      "recovery_ticks": [
+        null,
+        4,
+        null,
+        null,
+        null,
+        3,
+        null,
+        4,
+        6,
+        null,
+        5,
+        null,
+        7,
+        6,
+        null,
+        3,
+        null,
+        10,
+        10,
+        null,
+        6,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        8,
+        6,
+        null,
+        null,
+        4,
+        null,
+        7,
+        9,
+        null,
+        4,
+        null,
+        null,
+        6,
+        null,
+        null,
+        3,
+        null,
+        null,
+        null,
+        null,
+        null,
+        7,
+        6,
+        null,
+        null,
+        4,
+        null,
+        null,
+        null,
+        null,
+        null,
+        5,
+        6,
+        9,
+        null,
+        9,
+        null,
+        null,
+        null,
+        12,
+        15,
+        null,
+        null,
+        null,
+        3,
+        null,
+        5,
+        null,
+        null,
+        null,
+        null,
+        null,
+        3,
+        null,
+        4,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        7,
+        8,
+        null,
+        null,
+        6,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        6,
+        7,
+        11,
+        7,
+        null,
+        3,
+        null,
+        null,
+        null,
+        null,
+        9,
+        null,
+        6,
+        null,
+        null,
+        7,
+        null,
+        null,
+        5,
+        null,
+        null,
+        null,
+        null,
+        3,
+        null,
+        null,
+        null,
+        6,
+        null,
+        null,
+        null,
+        null,
+        null,
+        3,
+        null,
+        null,
+        3,
+        null,
+        3,
+        null,
+        null,
+        4,
+        null,
+        3,
+        null,
+        4,
+        null,
+        null,
+        3,
+        null,
+        3,
+        null
+      ],
+      "curve": [
+        {
+          "tick": 25,
+          "brier_filter": 0.03347796554332261,
+          "brier_reactive": 0.28
+        },
+        {
+          "tick": 50,
+          "brier_filter": 0.1291965569266109,
+          "brier_reactive": 0.34
+        },
+        {
+          "tick": 75,
+          "brier_filter": 0.15690080224702238,
+          "brier_reactive": 0.32
+        },
+        {
+          "tick": 100,
+          "brier_filter": 0.17227392493960264,
+          "brier_reactive": 0.28
+        },
+        {
+          "tick": 125,
+          "brier_filter": 0.18531170657126855,
+          "brier_reactive": 0.264
+        },
+        {
+          "tick": 150,
+          "brier_filter": 0.1800059931905127,
+          "brier_reactive": 0.26
+        },
+        {
+          "tick": 175,
+          "brier_filter": 0.18942422014562535,
+          "brier_reactive": 0.26857142857142857
+        },
+        {
+          "tick": 200,
+          "brier_filter": 0.20931872088147055,
+          "brier_reactive": 0.285
+        },
+        {
+          "tick": 225,
+          "brier_filter": 0.20798196961707918,
+          "brier_reactive": 0.27111111111111114
+        },
+        {
+          "tick": 250,
+          "brier_filter": 0.1924388123611349,
+          "brier_reactive": 0.264
+        },
+        {
+          "tick": 275,
+          "brier_filter": 0.1928340160845435,
+          "brier_reactive": 0.26181818181818184
+        },
+        {
+          "tick": 300,
+          "brier_filter": 0.19286106168788217,
+          "brier_reactive": 0.2633333333333333
+        },
+        {
+          "tick": 325,
+          "brier_filter": 0.20757392664481056,
+          "brier_reactive": 0.28615384615384615
+        },
+        {
+          "tick": 350,
+          "brier_filter": 0.20510953525803427,
+          "brier_reactive": 0.27714285714285714
+        },
+        {
+          "tick": 375,
+          "brier_filter": 0.20058552286889547,
+          "brier_reactive": 0.2693333333333333
+        },
+        {
+          "tick": 400,
+          "brier_filter": 0.19764413159410693,
+          "brier_reactive": 0.2625
+        },
+        {
+          "tick": 425,
+          "brier_filter": 0.19105235757358185,
+          "brier_reactive": 0.26588235294117646
+        },
+        {
+          "tick": 450,
+          "brier_filter": 0.1868483532441701,
+          "brier_reactive": 0.26
+        },
+        {
+          "tick": 475,
+          "brier_filter": 0.203448053387768,
+          "brier_reactive": 0.27157894736842103
+        },
+        {
+          "tick": 500,
+          "brier_filter": 0.2055214053652252,
+          "brier_reactive": 0.272
+        },
+        {
+          "tick": 525,
+          "brier_filter": 0.208370897886191,
+          "brier_reactive": 0.2742857142857143
+        },
+        {
+          "tick": 550,
+          "brier_filter": 0.21275209072975243,
+          "brier_reactive": 0.2690909090909091
+        },
+        {
+          "tick": 575,
+          "brier_filter": 0.2201642496483808,
+          "brier_reactive": 0.2747826086956522
+        },
+        {
+          "tick": 600,
+          "brier_filter": 0.22523925254205612,
+          "brier_reactive": 0.27666666666666667
+        },
+        {
+          "tick": 625,
+          "brier_filter": 0.22276788177866605,
+          "brier_reactive": 0.2704
+        },
+        {
+          "tick": 650,
+          "brier_filter": 0.22033424166129162,
+          "brier_reactive": 0.2692307692307692
+        },
+        {
+          "tick": 675,
+          "brier_filter": 0.22342456420519222,
+          "brier_reactive": 0.2696296296296296
+        },
+        {
+          "tick": 700,
+          "brier_filter": 0.22389917458578512,
+          "brier_reactive": 0.27
+        },
+        {
+          "tick": 725,
+          "brier_filter": 0.22093839287493744,
+          "brier_reactive": 0.2675862068965517
+        },
+        {
+          "tick": 750,
+          "brier_filter": 0.22177984195072672,
+          "brier_reactive": 0.268
+        },
+        {
+          "tick": 775,
+          "brier_filter": 0.22170820778104822,
+          "brier_reactive": 0.26838709677419353
+        },
+        {
+          "tick": 800,
+          "brier_filter": 0.2211270717910069,
+          "brier_reactive": 0.2725
+        },
+        {
+          "tick": 825,
+          "brier_filter": 0.21913590614277167,
+          "brier_reactive": 0.2690909090909091
+        },
+        {
+          "tick": 850,
+          "brier_filter": 0.22116656315923452,
+          "brier_reactive": 0.27176470588235296
+        },
+        {
+          "tick": 875,
+          "brier_filter": 0.21911045198224308,
+          "brier_reactive": 0.26971428571428574
+        },
+        {
+          "tick": 900,
+          "brier_filter": 0.22173086120061433,
+          "brier_reactive": 0.27
+        },
+        {
+          "tick": 925,
+          "brier_filter": 0.22071315287561322,
+          "brier_reactive": 0.2681081081081081
+        },
+        {
+          "tick": 950,
+          "brier_filter": 0.22192093139722577,
+          "brier_reactive": 0.27052631578947367
+        },
+        {
+          "tick": 975,
+          "brier_filter": 0.22142955647766632,
+          "brier_reactive": 0.2676923076923077
+        },
+        {
+          "tick": 1000,
+          "brier_filter": 0.22425819665888527,
+          "brier_reactive": 0.27
+        }
+      ]
+    }
+  ],
+  "concepts": [
+    {
+      "seed": 6300,
+      "training": 200,
+      "heldout": 200,
+      "correct": 200,
+      "clusters": 4,
+      "merges": 0
+    },
+    {
+      "seed": 6301,
+      "training": 200,
+      "heldout": 200,
+      "correct": 200,
+      "clusters": 4,
+      "merges": 0
+    },
+    {
+      "seed": 6302,
+      "training": 200,
+      "heldout": 200,
+      "correct": 200,
+      "clusters": 4,
+      "merges": 0
+    },
+    {
+      "seed": 6303,
+      "training": 200,
+      "heldout": 200,
+      "correct": 200,
+      "clusters": 4,
+      "merges": 0
+    },
+    {
+      "seed": 6304,
+      "training": 200,
+      "heldout": 200,
+      "correct": 200,
+      "clusters": 4,
+      "merges": 0
+    },
+    {
+      "seed": 6305,
+      "training": 200,
+      "heldout": 200,
+      "correct": 200,
+      "clusters": 4,
+      "merges": 0
+    },
+    {
+      "seed": 6306,
+      "training": 200,
+      "heldout": 200,
+      "correct": 200,
+      "clusters": 4,
+      "merges": 0
+    },
+    {
+      "seed": 6307,
+      "training": 200,
+      "heldout": 200,
+      "correct": 200,
+      "clusters": 4,
+      "merges": 0
+    },
+    {
+      "seed": 6308,
+      "training": 200,
+      "heldout": 200,
+      "correct": 200,
+      "clusters": 4,
+      "merges": 0
+    },
+    {
+      "seed": 6309,
+      "training": 200,
+      "heldout": 200,
+      "correct": 200,
+      "clusters": 4,
+      "merges": 0
+    }
+  ],
+  "grounding": [
+    {
+      "seed": 6300,
+      "ambiguous_entropy": 0.6931471805599453,
+      "ambiguous_confidence": 0.3553496216688224,
+      "context_correct": 2,
+      "context_total": 2,
+      "note": "controlled demonstration at module boundary, separate from real engine action evaluation"
+    },
+    {
+      "seed": 6301,
+      "ambiguous_entropy": 0.6931471805599453,
+      "ambiguous_confidence": 0.3553496216688224,
+      "context_correct": 2,
+      "context_total": 2,
+      "note": "controlled demonstration at module boundary, separate from real engine action evaluation"
+    },
+    {
+      "seed": 6302,
+      "ambiguous_entropy": 0.6931471805599453,
+      "ambiguous_confidence": 0.3553496216688224,
+      "context_correct": 2,
+      "context_total": 2,
+      "note": "controlled demonstration at module boundary, separate from real engine action evaluation"
+    },
+    {
+      "seed": 6303,
+      "ambiguous_entropy": 0.6931471805599453,
+      "ambiguous_confidence": 0.3553496216688224,
+      "context_correct": 2,
+      "context_total": 2,
+      "note": "controlled demonstration at module boundary, separate from real engine action evaluation"
+    },
+    {
+      "seed": 6304,
+      "ambiguous_entropy": 0.6931471805599453,
+      "ambiguous_confidence": 0.3553496216688224,
+      "context_correct": 2,
+      "context_total": 2,
+      "note": "controlled demonstration at module boundary, separate from real engine action evaluation"
+    },
+    {
+      "seed": 6305,
+      "ambiguous_entropy": 0.6931471805599453,
+      "ambiguous_confidence": 0.3553496216688224,
+      "context_correct": 2,
+      "context_total": 2,
+      "note": "controlled demonstration at module boundary, separate from real engine action evaluation"
+    },
+    {
+      "seed": 6306,
+      "ambiguous_entropy": 0.6931471805599453,
+      "ambiguous_confidence": 0.3553496216688224,
+      "context_correct": 2,
+      "context_total": 2,
+      "note": "controlled demonstration at module boundary, separate from real engine action evaluation"
+    },
+    {
+      "seed": 6307,
+      "ambiguous_entropy": 0.6931471805599453,
+      "ambiguous_confidence": 0.3553496216688224,
+      "context_correct": 2,
+      "context_total": 2,
+      "note": "controlled demonstration at module boundary, separate from real engine action evaluation"
+    },
+    {
+      "seed": 6308,
+      "ambiguous_entropy": 0.6931471805599453,
+      "ambiguous_confidence": 0.3553496216688224,
+      "context_correct": 2,
+      "context_total": 2,
+      "note": "controlled demonstration at module boundary, separate from real engine action evaluation"
+    },
+    {
+      "seed": 6309,
+      "ambiguous_entropy": 0.6931471805599453,
+      "ambiguous_confidence": 0.3553496216688224,
+      "context_correct": 2,
+      "context_total": 2,
+      "note": "controlled demonstration at module boundary, separate from real engine action evaluation"
+    }
+  ],
+  "vocabulary": [
+    {
+      "seed": 6300,
+      "initial_terms": 48,
+      "retained": 48,
+      "retention": 1.0,
+      "final_terms": 1864,
+      "documents": 101
+    },
+    {
+      "seed": 6301,
+      "initial_terms": 48,
+      "retained": 48,
+      "retention": 1.0,
+      "final_terms": 1864,
+      "documents": 101
+    },
+    {
+      "seed": 6302,
+      "initial_terms": 48,
+      "retained": 48,
+      "retention": 1.0,
+      "final_terms": 1864,
+      "documents": 101
+    },
+    {
+      "seed": 6303,
+      "initial_terms": 48,
+      "retained": 48,
+      "retention": 1.0,
+      "final_terms": 1864,
+      "documents": 101
+    },
+    {
+      "seed": 6304,
+      "initial_terms": 48,
+      "retained": 48,
+      "retention": 1.0,
+      "final_terms": 1864,
+      "documents": 101
+    },
+    {
+      "seed": 6305,
+      "initial_terms": 48,
+      "retained": 48,
+      "retention": 1.0,
+      "final_terms": 1864,
+      "documents": 101
+    },
+    {
+      "seed": 6306,
+      "initial_terms": 48,
+      "retained": 48,
+      "retention": 1.0,
+      "final_terms": 1864,
+      "documents": 101
+    },
+    {
+      "seed": 6307,
+      "initial_terms": 48,
+      "retained": 48,
+      "retention": 1.0,
+      "final_terms": 1864,
+      "documents": 101
+    },
+    {
+      "seed": 6308,
+      "initial_terms": 48,
+      "retained": 48,
+      "retention": 1.0,
+      "final_terms": 1864,
+      "documents": 101
+    },
+    {
+      "seed": 6309,
+      "initial_terms": 48,
+      "retained": 48,
+      "retention": 1.0,
+      "final_terms": 1864,
+      "documents": 101
+    }
+  ],
+  "note": "synthetic auxiliary tasks; latent truth and labels used only by scorers"
+}

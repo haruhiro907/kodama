@@ -5,7 +5,7 @@ from math import ceil
 from pathlib import Path
 from time import perf_counter_ns
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.append(str(Path(__file__).resolve().parents[1]))
 from simulator import CRISIS, NORMAL, action_effectiveness, environment
 
 from kodama import CognitiveEngine, CreatureConfig

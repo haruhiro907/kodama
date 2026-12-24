@@ -92,3 +92,16 @@ python examples/ui_client.py
 `purpose` はproduction/research、`goal_policy`/`belief_policy`/`context_grounding`/`concept_learning`/`sleep_replay`/`adaptive_world`/`adaptive_horizon` は独立スイッチ。既存呼出の挙動を維持するため、CreatureConfigの追加スイッチは既定false。採用候補の未学習設定だけをexperiments/configsへ保存する。
 
 研究の入口はexperiments/v03/benchmark.py。結果名は毎回新規にし、最終seedはselection.jsonとソースhashを固定した後だけ使う。grounding.pyは可行候補内の指示推定と実選択を分け、goals.pyは共通外部目的と計画価値の除去、continual.pyはA→B→A、mechanisms.pyはbelief/概念/語彙保持、check_wheel.pyは配布知識混入を検証する。比較目的で研究個体の状態を制御する操作を、製品の知識初期化へ転用しない。
+
+## v0.3の保存済み評価を読む
+
+`experiments/results/v03/selection.json` が調整だけで固定した設定と52ソースhash。`final.jsonl` は独立1,050試行、`longlife.jsonl` は20試行×1万tick。`analysis.py` は生結果を読みsummary.jsonを再生成し、`plots.py`はPNG/SVGを生成する。`auxiliary_final.py`は接地/生涯/概念/目的の独立評価を一度だけ実行する入口。crisis.pyは新生の誤観測込み危機、individuality.pyは同一遺伝子での後天差、world.pyは1/3/5段の対象別予測と環境反転を評価する。performance.pyは各候補を別のプロセスで測る。
+
+生結果の上書きを拒否するので、通常は `python experiments/v03/analysis.py` だけで集計を確認する。最終データを見て新しいモデルを調整せず、新研究には別の開発seedと未使用の最終seedを登録する。ソース固定後に作成した追加解析スクリプトはモデル選定に使っていない。
+
+```sh
+python experiments/v03/analysis.py
+MPLCONFIGDIR=/tmp/kce-v03-mpl python experiments/v03/plots.py
+python -m pip wheel --no-deps --wheel-dir dist .
+python experiments/v03/check_wheel.py dist
+```

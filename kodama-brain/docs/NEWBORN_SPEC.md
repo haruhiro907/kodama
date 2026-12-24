@@ -20,7 +20,7 @@
 
 ## 状態と由来
 
-`get_cognition()` は生データを公開せず知識量・由来を返す。NEWBORNは観測、正の時間経過、文章、interaction、feedbackのいずれかでLIVINGになる。RESTOREDは本人復元という由来の表示を保持する。研究はRESEARCHのまま学習し、死亡時のみDECEASEDへ移る。死亡後もorigin=researchは保持する。RESEARCHからRESTORED/productionへ自動昇格しない。
+`get_cognition()` は生データを公開せず知識量・由来を返す。NEWBORNは観測、正の時間経過、文章、interaction、feedbackのいずれかでLIVINGになる。RESTOREDは本人復元という由来の表示を保持する。研究はRESEARCHのまま学習し、死亡時のみDECEASEDへ移る。死亡後もorigin=researchは保持する。RESEARCHからRESTORED/productionへ自動昇格しない。`restored_from_snapshot` は研究を含め復元した履歴を別に表す。
 
 | API | 用途 | 条件 |
 |---|---|---|
