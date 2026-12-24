@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "kodama-cognitive-engine"
+version = "0.2.0"
+description = "Local, cold-start cognitive engine for KODAMA"
+requires-python = ">=3.12"
+dependencies = ["pydantic>=2.10,<3"]
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.9", "mypy>=1.14", "matplotlib>=3.9"]
+[project.scripts]
+kodama-brain = "kodama.integration.protocol:main"
+[tool.setuptools.packages.find]
+where = ["src"]
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+exclude = ["legacy"]
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
+[tool.mypy]
+python_version = "3.12"
+files = ["src/kodama"]
+check_untyped_defs = true

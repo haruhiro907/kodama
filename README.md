@@ -43,3 +43,6 @@ PCに宿る人工生命体。
 - mainへの直接pushはしない。各自のブランチで開発し、
   統合して動く状態になったらmainへPRする
 - アジャイル：スプリントごとに動くものを確認する
+## taisei: KCE v0.2
+
+Python 3.12の認知エンジン、JSON接続、比較実験は [`kodama-brain/`](kodama-brain/README.md) にあります。Rust v0.1は比較用に保存しています。別ブランチのWindows UI試作は変更せず、接続契約と移行手順を [`docs/API.md`](kodama-brain/docs/API.md) に記載しています。

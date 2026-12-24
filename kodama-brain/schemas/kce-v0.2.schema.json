@@ -1,0 +1,856 @@
+{
+  "$defs": {
+    "Action": {
+      "enum": [
+        "move",
+        "explore",
+        "eat",
+        "sleep",
+        "play",
+        "approach",
+        "flee",
+        "return_nest",
+        "move_nest_file",
+        "generate",
+        "excrete",
+        "report",
+        "rest",
+        "export_bone"
+      ],
+      "title": "Action",
+      "type": "string"
+    },
+    "ActionIntent": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 180,
+          "title": "Id",
+          "type": "string"
+        },
+        "action": {
+          "$ref": "#/$defs/Action"
+        },
+        "target_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target Id"
+        },
+        "duration": {
+          "default": 1.0,
+          "exclusiveMinimum": 0,
+          "maximum": 10,
+          "title": "Duration",
+          "type": "number"
+        },
+        "payload": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Payload"
+        }
+      },
+      "required": [
+        "id",
+        "action"
+      ],
+      "title": "ActionIntent",
+      "type": "object"
+    },
+    "ActionResult": {
+      "additionalProperties": false,
+      "properties": {
+        "intent_id": {
+          "title": "Intent Id",
+          "type": "string"
+        },
+        "success": {
+          "title": "Success",
+          "type": "boolean"
+        },
+        "effectiveness": {
+          "default": 1.0,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Effectiveness",
+          "type": "number"
+        }
+      },
+      "required": [
+        "intent_id",
+        "success"
+      ],
+      "title": "ActionResult",
+      "type": "object"
+    },
+    "AuthorizedText": {
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "title": "Source Id",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 32768,
+          "title": "Text",
+          "type": "string"
+        },
+        "export_approved_terms": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 256,
+          "title": "Export Approved Terms",
+          "type": "array"
+        }
+      },
+      "required": [
+        "source_id",
+        "text"
+      ],
+      "title": "AuthorizedText",
+      "type": "object"
+    },
+    "CandidateScore": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "$ref": "#/$defs/Action"
+        },
+        "homeostasis": {
+          "title": "Homeostasis",
+          "type": "number"
+        },
+        "learned": {
+          "title": "Learned",
+          "type": "number"
+        },
+        "curiosity": {
+          "title": "Curiosity",
+          "type": "number"
+        },
+        "personality": {
+          "title": "Personality",
+          "type": "number"
+        },
+        "social": {
+          "title": "Social",
+          "type": "number"
+        },
+        "cost": {
+          "title": "Cost",
+          "type": "number"
+        },
+        "risk": {
+          "title": "Risk",
+          "type": "number"
+        },
+        "total": {
+          "title": "Total",
+          "type": "number"
+        },
+        "prediction": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "title": "Prediction",
+          "type": "object"
+        }
+      },
+      "required": [
+        "action",
+        "homeostasis",
+        "learned",
+        "curiosity",
+        "personality",
+        "social",
+        "cost",
+        "risk",
+        "total"
+      ],
+      "title": "CandidateScore",
+      "type": "object"
+    },
+    "CreatureConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "instance_id": {
+          "default": "kodama-0000000000000001",
+          "pattern": "^[A-Za-z0-9_-]{1,128}$",
+          "title": "Instance Id",
+          "type": "string"
+        },
+        "seed": {
+          "default": 1,
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "title": "Seed",
+          "type": "integer"
+        },
+        "model": {
+          "default": "kce5",
+          "enum": [
+            "kce0",
+            "kce1",
+            "kce2",
+            "kce3",
+            "kce4",
+            "kce5",
+            "kce6",
+            "kce7",
+            "kce8",
+            "kce9",
+            "kce10"
+          ],
+          "title": "Model",
+          "type": "string"
+        },
+        "algorithm": {
+          "default": "bandit",
+          "enum": [
+            "fixed",
+            "bandit",
+            "q_learning",
+            "sarsa",
+            "lin_ucb"
+          ],
+          "title": "Algorithm",
+          "type": "string"
+        },
+        "drive": {
+          "default": "quadratic",
+          "enum": [
+            "quadratic",
+            "nonlinear",
+            "urgent"
+          ],
+          "title": "Drive",
+          "type": "string"
+        },
+        "genome": {
+          "$ref": "#/$defs/Genome"
+        },
+        "readable_ids": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 256,
+          "title": "Readable Ids",
+          "type": "array",
+          "uniqueItems": true
+        },
+        "nest_ids": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 256,
+          "title": "Nest Ids",
+          "type": "array",
+          "uniqueItems": true
+        },
+        "exploration": {
+          "default": 0.04,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Exploration",
+          "type": "number"
+        },
+        "hysteresis": {
+          "default": 0.025,
+          "maximum": 0.5,
+          "minimum": 0,
+          "title": "Hysteresis",
+          "type": "number"
+        },
+        "consolidate_during_sleep": {
+          "default": true,
+          "title": "Consolidate During Sleep",
+          "type": "boolean"
+        },
+        "controller": {
+          "default": "legacy",
+          "enum": [
+            "legacy",
+            "adaptive",
+            "minimum_duration",
+            "completion",
+            "options",
+            "switch_cost"
+          ],
+          "title": "Controller",
+          "type": "string"
+        },
+        "minimum_duration": {
+          "default": 2,
+          "maximum": 8,
+          "minimum": 1,
+          "title": "Minimum Duration",
+          "type": "integer"
+        },
+        "planning_horizon": {
+          "default": 1,
+          "enum": [
+            1,
+            3,
+            5
+          ],
+          "title": "Planning Horizon",
+          "type": "integer"
+        },
+        "learning_retention": {
+          "default": 1.0,
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "title": "Learning Retention",
+          "type": "number"
+        },
+        "detector": {
+          "default": "ewma",
+          "enum": [
+            "ewma",
+            "window",
+            "online_z"
+          ],
+          "title": "Detector",
+          "type": "string"
+        },
+        "language_mode": {
+          "default": "legacy",
+          "enum": [
+            "legacy",
+            "ppm"
+          ],
+          "title": "Language Mode",
+          "type": "string"
+        },
+        "grounding_mode": {
+          "default": "legacy",
+          "enum": [
+            "legacy",
+            "reward",
+            "cooccurrence"
+          ],
+          "title": "Grounding Mode",
+          "type": "string"
+        },
+        "vocabulary_replacement": {
+          "default": false,
+          "title": "Vocabulary Replacement",
+          "type": "boolean"
+        },
+        "use_world_model": {
+          "default": true,
+          "title": "Use World Model",
+          "type": "boolean"
+        },
+        "use_curiosity": {
+          "default": true,
+          "title": "Use Curiosity",
+          "type": "boolean"
+        }
+      },
+      "title": "CreatureConfig",
+      "type": "object"
+    },
+    "CreatureState": {
+      "additionalProperties": false,
+      "properties": {
+        "energy": {
+          "default": 0.8,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Energy",
+          "type": "number"
+        },
+        "hunger": {
+          "default": 0.2,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Hunger",
+          "type": "number"
+        },
+        "fatigue": {
+          "default": 0.15,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Fatigue",
+          "type": "number"
+        },
+        "boredom": {
+          "default": 0.25,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Boredom",
+          "type": "number"
+        },
+        "curiosity": {
+          "default": 0.5,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Curiosity",
+          "type": "number"
+        },
+        "loneliness": {
+          "default": 0.2,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Loneliness",
+          "type": "number"
+        },
+        "stress": {
+          "default": 0.05,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Stress",
+          "type": "number"
+        },
+        "health": {
+          "default": 1.0,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Health",
+          "type": "number"
+        },
+        "trust": {
+          "default": 0.5,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Trust",
+          "type": "number"
+        },
+        "fear": {
+          "default": 0.0,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Fear",
+          "type": "number"
+        },
+        "age": {
+          "default": 0.0,
+          "minimum": 0,
+          "title": "Age",
+          "type": "number"
+        },
+        "knowledge": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Knowledge",
+          "type": "integer"
+        },
+        "memory_load": {
+          "default": 0.0,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Memory Load",
+          "type": "number"
+        },
+        "alive": {
+          "default": true,
+          "title": "Alive",
+          "type": "boolean"
+        },
+        "tick": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Tick",
+          "type": "integer"
+        }
+      },
+      "title": "CreatureState",
+      "type": "object"
+    },
+    "DecisionExplanation": {
+      "additionalProperties": false,
+      "properties": {
+        "tick": {
+          "default": 0,
+          "title": "Tick",
+          "type": "integer"
+        },
+        "selected": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Action"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "reason": {
+          "default": "\u65b0\u751f\u500b\u4f53\u3002\u7d4c\u9a13\u306f\u307e\u3060\u306a\u3044\u3002",
+          "title": "Reason",
+          "type": "string"
+        },
+        "scores": {
+          "items": {
+            "$ref": "#/$defs/CandidateScore"
+          },
+          "title": "Scores",
+          "type": "array"
+        },
+        "rejected": {
+          "items": {
+            "$ref": "#/$defs/Action"
+          },
+          "title": "Rejected",
+          "type": "array"
+        },
+        "controller_reason": {
+          "default": "",
+          "title": "Controller Reason",
+          "type": "string"
+        }
+      },
+      "title": "DecisionExplanation",
+      "type": "object"
+    },
+    "EmotionState": {
+      "additionalProperties": false,
+      "properties": {
+        "joy": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Joy",
+          "type": "number"
+        },
+        "fear": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Fear",
+          "type": "number"
+        },
+        "boredom": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Boredom",
+          "type": "number"
+        },
+        "attachment": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Attachment",
+          "type": "number"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "joy",
+        "fear",
+        "boredom",
+        "attachment",
+        "reason"
+      ],
+      "title": "EmotionState",
+      "type": "object"
+    },
+    "EngineEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "tick": {
+          "title": "Tick",
+          "type": "integer"
+        },
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "detail": {
+          "title": "Detail",
+          "type": "string"
+        }
+      },
+      "required": [
+        "tick",
+        "kind",
+        "detail"
+      ],
+      "title": "EngineEvent",
+      "type": "object"
+    },
+    "Genome": {
+      "additionalProperties": false,
+      "properties": {
+        "curiosity": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Curiosity",
+          "type": "number"
+        },
+        "playfulness": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Playfulness",
+          "type": "number"
+        },
+        "sociability": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Sociability",
+          "type": "number"
+        },
+        "obedience": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Obedience",
+          "type": "number"
+        },
+        "bravery": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Bravery",
+          "type": "number"
+        },
+        "caution": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Caution",
+          "type": "number"
+        },
+        "laziness": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Laziness",
+          "type": "number"
+        },
+        "intelligence_potential": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Intelligence Potential",
+          "type": "number"
+        },
+        "learning_rate": {
+          "default": 0.12,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Learning Rate",
+          "type": "number"
+        },
+        "adaptability": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Adaptability",
+          "type": "number"
+        },
+        "memory_capacity": {
+          "default": 128,
+          "maximum": 4096,
+          "minimum": 1,
+          "title": "Memory Capacity",
+          "type": "integer"
+        },
+        "metabolism_rate": {
+          "maximum": 3,
+          "minimum": 0.1,
+          "title": "Metabolism Rate",
+          "type": "number"
+        },
+        "lifespan": {
+          "default": 2000.0,
+          "maximum": 1000000000.0,
+          "minimum": 1,
+          "title": "Lifespan",
+          "type": "number"
+        },
+        "appearance_seed": {
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "title": "Appearance Seed",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "curiosity",
+        "playfulness",
+        "sociability",
+        "obedience",
+        "bravery",
+        "caution",
+        "laziness",
+        "intelligence_potential",
+        "adaptability",
+        "metabolism_rate",
+        "appearance_seed"
+      ],
+      "title": "Genome",
+      "type": "object"
+    },
+    "Memorial": {
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "default": 1,
+          "title": "Version",
+          "type": "integer"
+        },
+        "age": {
+          "title": "Age",
+          "type": "number"
+        },
+        "cause": {
+          "title": "Cause",
+          "type": "string"
+        },
+        "tick": {
+          "title": "Tick",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "age",
+        "cause",
+        "tick"
+      ],
+      "title": "Memorial",
+      "type": "object"
+    },
+    "Observation": {
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Id"
+        },
+        "food_available": {
+          "default": false,
+          "title": "Food Available",
+          "type": "boolean"
+        },
+        "user_present": {
+          "default": false,
+          "title": "User Present",
+          "type": "boolean"
+        },
+        "file_changes": {
+          "default": 0.0,
+          "maximum": 1000000000.0,
+          "minimum": 0,
+          "title": "File Changes",
+          "type": "number"
+        },
+        "resource_load": {
+          "default": 0.0,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Resource Load",
+          "type": "number"
+        },
+        "security_warning": {
+          "default": false,
+          "title": "Security Warning",
+          "type": "boolean"
+        }
+      },
+      "title": "Observation",
+      "type": "object"
+    },
+    "UserInteraction": {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "default": "",
+          "maxLength": 8192,
+          "title": "Text",
+          "type": "string"
+        },
+        "approval": {
+          "default": 0.0,
+          "maximum": 1,
+          "minimum": -1,
+          "title": "Approval",
+          "type": "number"
+        },
+        "care": {
+          "default": 0.0,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Care",
+          "type": "number"
+        }
+      },
+      "title": "UserInteraction",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "CreatureConfig": {
+      "$ref": "#/$defs/CreatureConfig"
+    },
+    "Genome": {
+      "$ref": "#/$defs/Genome"
+    },
+    "CreatureState": {
+      "$ref": "#/$defs/CreatureState"
+    },
+    "Observation": {
+      "$ref": "#/$defs/Observation"
+    },
+    "ActionIntent": {
+      "$ref": "#/$defs/ActionIntent"
+    },
+    "ActionResult": {
+      "$ref": "#/$defs/ActionResult"
+    },
+    "UserInteraction": {
+      "$ref": "#/$defs/UserInteraction"
+    },
+    "EmotionState": {
+      "$ref": "#/$defs/EmotionState"
+    },
+    "DecisionExplanation": {
+      "$ref": "#/$defs/DecisionExplanation"
+    },
+    "AuthorizedText": {
+      "$ref": "#/$defs/AuthorizedText"
+    },
+    "EngineEvent": {
+      "$ref": "#/$defs/EngineEvent"
+    },
+    "Memorial": {
+      "$ref": "#/$defs/Memorial"
+    }
+  },
+  "required": [
+    "CreatureConfig",
+    "Genome",
+    "CreatureState",
+    "Observation",
+    "ActionIntent",
+    "ActionResult",
+    "UserInteraction",
+    "EmotionState",
+    "DecisionExplanation",
+    "AuthorizedText",
+    "EngineEvent",
+    "Memorial"
+  ],
+  "title": "KCEContract",
+  "type": "object",
+  "$id": "https://kodama.local/schemas/kce-v0.2.json"
+}

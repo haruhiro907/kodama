@@ -1,0 +1,628 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Contract",
+  "type": "object",
+  "required": [
+    "authorized_text",
+    "config",
+    "emotion",
+    "event",
+    "explanation",
+    "genome",
+    "intent",
+    "interaction",
+    "memorial",
+    "observation",
+    "result",
+    "state"
+  ],
+  "properties": {
+    "authorized_text": {
+      "$ref": "#/definitions/AuthorizedText"
+    },
+    "config": {
+      "$ref": "#/definitions/CreatureConfig"
+    },
+    "emotion": {
+      "$ref": "#/definitions/EmotionState"
+    },
+    "event": {
+      "$ref": "#/definitions/EngineEvent"
+    },
+    "explanation": {
+      "$ref": "#/definitions/DecisionExplanation"
+    },
+    "genome": {
+      "$ref": "#/definitions/Genome"
+    },
+    "intent": {
+      "$ref": "#/definitions/ActionIntent"
+    },
+    "interaction": {
+      "$ref": "#/definitions/UserInteraction"
+    },
+    "memorial": {
+      "$ref": "#/definitions/Memorial"
+    },
+    "observation": {
+      "$ref": "#/definitions/Observation"
+    },
+    "result": {
+      "$ref": "#/definitions/ActionResult"
+    },
+    "state": {
+      "$ref": "#/definitions/CreatureState"
+    }
+  },
+  "definitions": {
+    "Action": {
+      "type": "string",
+      "enum": [
+        "move",
+        "explore",
+        "eat",
+        "sleep",
+        "play",
+        "approach",
+        "flee",
+        "return_nest",
+        "move_nest_file",
+        "generate",
+        "excrete",
+        "report",
+        "rest",
+        "export_bone"
+      ]
+    },
+    "ActionIntent": {
+      "type": "object",
+      "required": [
+        "action",
+        "duration",
+        "id"
+      ],
+      "properties": {
+        "action": {
+          "$ref": "#/definitions/Action"
+        },
+        "duration": {
+          "type": "number",
+          "format": "double"
+        },
+        "id": {
+          "type": "string"
+        },
+        "payload": true,
+        "target_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "ActionResult": {
+      "type": "object",
+      "required": [
+        "effectiveness",
+        "intent_id",
+        "success"
+      ],
+      "properties": {
+        "effectiveness": {
+          "type": "number",
+          "format": "double"
+        },
+        "intent_id": {
+          "type": "string"
+        },
+        "success": {
+          "type": "boolean"
+        }
+      }
+    },
+    "Algorithm": {
+      "type": "string",
+      "enum": [
+        "fixed",
+        "bandit",
+        "q_learning",
+        "sarsa"
+      ]
+    },
+    "AuthorizedText": {
+      "type": "object",
+      "required": [
+        "export_approved_terms",
+        "source_id",
+        "text"
+      ],
+      "properties": {
+        "export_approved_terms": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "source_id": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        }
+      }
+    },
+    "CandidateScore": {
+      "type": "object",
+      "required": [
+        "action",
+        "cost",
+        "curiosity",
+        "homeostasis",
+        "learned",
+        "personality",
+        "risk",
+        "social",
+        "total"
+      ],
+      "properties": {
+        "action": {
+          "$ref": "#/definitions/Action"
+        },
+        "cost": {
+          "type": "number",
+          "format": "double"
+        },
+        "curiosity": {
+          "type": "number",
+          "format": "double"
+        },
+        "homeostasis": {
+          "type": "number",
+          "format": "double"
+        },
+        "learned": {
+          "type": "number",
+          "format": "double"
+        },
+        "personality": {
+          "type": "number",
+          "format": "double"
+        },
+        "risk": {
+          "type": "number",
+          "format": "double"
+        },
+        "social": {
+          "type": "number",
+          "format": "double"
+        },
+        "total": {
+          "type": "number",
+          "format": "double"
+        }
+      }
+    },
+    "CreatureConfig": {
+      "type": "object",
+      "required": [
+        "algorithm",
+        "consolidate_during_sleep",
+        "drive",
+        "exploration",
+        "genome",
+        "hysteresis",
+        "instance_id",
+        "model",
+        "nest_ids",
+        "readable_ids",
+        "seed"
+      ],
+      "properties": {
+        "algorithm": {
+          "$ref": "#/definitions/Algorithm"
+        },
+        "consolidate_during_sleep": {
+          "type": "boolean"
+        },
+        "drive": {
+          "$ref": "#/definitions/Drive"
+        },
+        "exploration": {
+          "type": "number",
+          "format": "double"
+        },
+        "genome": {
+          "$ref": "#/definitions/Genome"
+        },
+        "hysteresis": {
+          "type": "number",
+          "format": "double"
+        },
+        "instance_id": {
+          "type": "string"
+        },
+        "model": {
+          "$ref": "#/definitions/Model"
+        },
+        "nest_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "readable_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "seed": {
+          "type": "integer",
+          "format": "uint64",
+          "minimum": 0.0
+        }
+      }
+    },
+    "CreatureState": {
+      "type": "object",
+      "required": [
+        "age",
+        "alive",
+        "boredom",
+        "curiosity",
+        "energy",
+        "fatigue",
+        "fear",
+        "health",
+        "hunger",
+        "knowledge",
+        "loneliness",
+        "memory_load",
+        "stress",
+        "tick",
+        "trust"
+      ],
+      "properties": {
+        "age": {
+          "type": "number",
+          "format": "double"
+        },
+        "alive": {
+          "type": "boolean"
+        },
+        "boredom": {
+          "type": "number",
+          "format": "double"
+        },
+        "curiosity": {
+          "type": "number",
+          "format": "double"
+        },
+        "energy": {
+          "type": "number",
+          "format": "double"
+        },
+        "fatigue": {
+          "type": "number",
+          "format": "double"
+        },
+        "fear": {
+          "type": "number",
+          "format": "double"
+        },
+        "health": {
+          "type": "number",
+          "format": "double"
+        },
+        "hunger": {
+          "type": "number",
+          "format": "double"
+        },
+        "knowledge": {
+          "type": "integer",
+          "format": "uint64",
+          "minimum": 0.0
+        },
+        "loneliness": {
+          "type": "number",
+          "format": "double"
+        },
+        "memory_load": {
+          "type": "number",
+          "format": "double"
+        },
+        "stress": {
+          "type": "number",
+          "format": "double"
+        },
+        "tick": {
+          "type": "integer",
+          "format": "uint64",
+          "minimum": 0.0
+        },
+        "trust": {
+          "type": "number",
+          "format": "double"
+        }
+      }
+    },
+    "DecisionExplanation": {
+      "type": "object",
+      "required": [
+        "reason",
+        "rejected",
+        "scores",
+        "tick"
+      ],
+      "properties": {
+        "reason": {
+          "type": "string"
+        },
+        "rejected": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Action"
+          }
+        },
+        "scores": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/CandidateScore"
+          }
+        },
+        "selected": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/Action"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tick": {
+          "type": "integer",
+          "format": "uint64",
+          "minimum": 0.0
+        }
+      }
+    },
+    "Drive": {
+      "type": "string",
+      "enum": [
+        "quadratic",
+        "nonlinear",
+        "urgent"
+      ]
+    },
+    "EmotionState": {
+      "type": "object",
+      "required": [
+        "attachment",
+        "boredom",
+        "fear",
+        "joy",
+        "reason"
+      ],
+      "properties": {
+        "attachment": {
+          "type": "number",
+          "format": "double"
+        },
+        "boredom": {
+          "type": "number",
+          "format": "double"
+        },
+        "fear": {
+          "type": "number",
+          "format": "double"
+        },
+        "joy": {
+          "type": "number",
+          "format": "double"
+        },
+        "reason": {
+          "type": "string"
+        }
+      }
+    },
+    "EngineEvent": {
+      "type": "object",
+      "required": [
+        "detail",
+        "kind",
+        "tick"
+      ],
+      "properties": {
+        "detail": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "tick": {
+          "type": "integer",
+          "format": "uint64",
+          "minimum": 0.0
+        }
+      }
+    },
+    "Genome": {
+      "type": "object",
+      "required": [
+        "adaptability",
+        "appearance_seed",
+        "bravery",
+        "caution",
+        "curiosity",
+        "intelligence_potential",
+        "laziness",
+        "learning_rate",
+        "lifespan",
+        "memory_capacity",
+        "metabolism_rate",
+        "obedience",
+        "playfulness",
+        "sociability"
+      ],
+      "properties": {
+        "adaptability": {
+          "type": "number",
+          "format": "double"
+        },
+        "appearance_seed": {
+          "type": "integer",
+          "format": "uint64",
+          "minimum": 0.0
+        },
+        "bravery": {
+          "type": "number",
+          "format": "double"
+        },
+        "caution": {
+          "type": "number",
+          "format": "double"
+        },
+        "curiosity": {
+          "type": "number",
+          "format": "double"
+        },
+        "intelligence_potential": {
+          "type": "number",
+          "format": "double"
+        },
+        "laziness": {
+          "type": "number",
+          "format": "double"
+        },
+        "learning_rate": {
+          "type": "number",
+          "format": "double"
+        },
+        "lifespan": {
+          "type": "number",
+          "format": "double"
+        },
+        "memory_capacity": {
+          "type": "integer",
+          "format": "uint",
+          "minimum": 0.0
+        },
+        "metabolism_rate": {
+          "type": "number",
+          "format": "double"
+        },
+        "obedience": {
+          "type": "number",
+          "format": "double"
+        },
+        "playfulness": {
+          "type": "number",
+          "format": "double"
+        },
+        "sociability": {
+          "type": "number",
+          "format": "double"
+        }
+      }
+    },
+    "Memorial": {
+      "type": "object",
+      "required": [
+        "age",
+        "cause",
+        "tick",
+        "version"
+      ],
+      "properties": {
+        "age": {
+          "type": "number",
+          "format": "double"
+        },
+        "cause": {
+          "type": "string"
+        },
+        "tick": {
+          "type": "integer",
+          "format": "uint64",
+          "minimum": 0.0
+        },
+        "version": {
+          "type": "integer",
+          "format": "uint32",
+          "minimum": 0.0
+        }
+      }
+    },
+    "Model": {
+      "type": "string",
+      "enum": [
+        "kce0",
+        "kce1",
+        "kce2",
+        "kce3",
+        "kce4",
+        "kce5"
+      ]
+    },
+    "Observation": {
+      "type": "object",
+      "required": [
+        "file_changes",
+        "food_available",
+        "resource_load",
+        "security_warning",
+        "user_present"
+      ],
+      "properties": {
+        "file_changes": {
+          "type": "number",
+          "format": "double"
+        },
+        "food_available": {
+          "type": "boolean"
+        },
+        "resource_load": {
+          "type": "number",
+          "format": "double"
+        },
+        "security_warning": {
+          "type": "boolean"
+        },
+        "source_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "user_present": {
+          "type": "boolean"
+        }
+      }
+    },
+    "UserInteraction": {
+      "type": "object",
+      "required": [
+        "approval",
+        "care",
+        "text"
+      ],
+      "properties": {
+        "approval": {
+          "type": "number",
+          "format": "double"
+        },
+        "care": {
+          "type": "number",
+          "format": "double"
+        },
+        "text": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

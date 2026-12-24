@@ -1,0 +1,41 @@
+"""公開型のJSON Schemaをコードから生成する。"""
+
+from typing import Any
+
+from pydantic import create_model
+
+from kodama.config import CreatureConfig, Genome
+from kodama.core.contracts import (
+    ActionIntent,
+    ActionResult,
+    AuthorizedText,
+    CreatureState,
+    DecisionExplanation,
+    EmotionState,
+    EngineEvent,
+    Memorial,
+    Observation,
+    UserInteraction,
+)
+
+
+def contract_schema() -> dict:
+    types = (
+        CreatureConfig,
+        Genome,
+        CreatureState,
+        Observation,
+        ActionIntent,
+        ActionResult,
+        UserInteraction,
+        EmotionState,
+        DecisionExplanation,
+        AuthorizedText,
+        EngineEvent,
+        Memorial,
+    )
+    definitions: dict[str, Any] = {model.__name__: (model, ...) for model in types}
+    contract = create_model("KCEContract", **definitions)
+    schema = contract.model_json_schema()
+    schema["$id"] = "https://kodama.local/schemas/kce-v0.2.json"
+    return schema

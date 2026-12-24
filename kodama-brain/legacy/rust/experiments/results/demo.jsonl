@@ -1,0 +1,13 @@
+{"id":"kodama-0000000000000007-0000000000000001","action":"excrete","target_id":"nest","duration":1.0,"payload":{"discarded_records":0,"format":"kce.poop","version":1}}
+{"id":"kodama-0000000000000007-0000000000000002","action":"excrete","target_id":"nest","duration":1.0,"payload":{"discarded_records":0,"format":"kce.poop","version":1}}
+{"id":"kodama-0000000000000007-0000000000000003","action":"rest","target_id":null,"duration":1.0,"payload":null}
+{"id":"kodama-0000000000000007-0000000000000004","action":"generate","target_id":"nest","duration":1.0,"payload":{"format":"kce.safe_text","text":"こだま 森の","version":1}}
+{"id":"kodama-0000000000000007-0000000000000005","action":"approach","target_id":null,"duration":1.0,"payload":null}
+{"id":"kodama-0000000000000007-0000000000000006","action":"approach","target_id":null,"duration":1.0,"payload":null}
+{"id":"kodama-0000000000000007-0000000000000007","action":"eat","target_id":"sample","duration":1.0,"payload":null}
+{"id":"kodama-0000000000000007-0000000000000008","action":"explore","target_id":"sample","duration":1.0,"payload":null}
+{"id":"kodama-0000000000000007-0000000000000009","action":"explore","target_id":"sample","duration":1.0,"payload":null}
+{"id":"kodama-0000000000000007-000000000000000a","action":"rest","target_id":null,"duration":1.0,"payload":null}
+{"id":"kodama-0000000000000007-000000000000000b","action":"approach","target_id":null,"duration":1.0,"payload":null}
+{"id":"kodama-0000000000000007-000000000000000c","action":"export_bone","target_id":"nest","duration":1.0,"payload":{"edges":{"こだま\u001f森の":1},"format":"kce.bone","relation_kind":"cooccurrence_not_fact","version":1,"vocabulary":{"こだま":3,"森の":3}}}
+{"bone":{"edges":{"こだま\u001f森の":1},"format":"kce.bone","relation_kind":"cooccurrence_not_fact","version":1,"vocabulary":{"こだま":3,"森の":3}},"memorial":{"age":12.0,"cause":"lifespan","tick":12,"version":1},"state":{"age":12.0,"alive":false,"boredom":0.017761281264380868,"curiosity":0.5833333333333334,"energy":0.8911935936780958,"fatigue":0.25313537517256995,"fear":0.0,"health":1.0,"hunger":0.15840854176253913,"knowledge":14,"loneliness":0.007893902784169276,"memory_load":0.0859375,"stress":0.0,"tick":12,"trust":0.5}}

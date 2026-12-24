@@ -1,0 +1,2 @@
+# Optional plotting only; Rust runtime has no Python dependencies.
+matplotlib>=3.9,<4

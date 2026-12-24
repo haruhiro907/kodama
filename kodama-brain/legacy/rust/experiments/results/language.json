@@ -1,0 +1,154 @@
+{
+  "curve": [
+    {
+      "epoch": 0,
+      "trained_chars": 0,
+      "unigram_bpc": 20.084808387804376,
+      "variable_bpc": 20.084808387804376,
+      "vocabulary": 0
+    },
+    {
+      "epoch": 1,
+      "trained_chars": 108,
+      "unigram_bpc": 4.634313618869326,
+      "variable_bpc": 0.6273518487122068,
+      "vocabulary": 15
+    },
+    {
+      "epoch": 2,
+      "trained_chars": 216,
+      "unigram_bpc": 4.621138660906727,
+      "variable_bpc": 0.518067227525761,
+      "vocabulary": 95
+    },
+    {
+      "epoch": 3,
+      "trained_chars": 324,
+      "unigram_bpc": 4.616720133234817,
+      "variable_bpc": 0.502863735191129,
+      "vocabulary": 305
+    },
+    {
+      "epoch": 4,
+      "trained_chars": 432,
+      "unigram_bpc": 4.614505783966932,
+      "variable_bpc": 0.5061413696098841,
+      "vocabulary": 305
+    },
+    {
+      "epoch": 5,
+      "trained_chars": 540,
+      "unigram_bpc": 4.613175541067499,
+      "variable_bpc": 0.5142951992354465,
+      "vocabulary": 305
+    },
+    {
+      "epoch": 6,
+      "trained_chars": 648,
+      "unigram_bpc": 4.612288030514679,
+      "variable_bpc": 0.5236633294733763,
+      "vocabulary": 305
+    },
+    {
+      "epoch": 7,
+      "trained_chars": 756,
+      "unigram_bpc": 4.611653759947097,
+      "variable_bpc": 0.533065116920771,
+      "vocabulary": 305
+    },
+    {
+      "epoch": 8,
+      "trained_chars": 864,
+      "unigram_bpc": 4.611177873945527,
+      "variable_bpc": 0.5420971075308223,
+      "vocabulary": 305
+    },
+    {
+      "epoch": 9,
+      "trained_chars": 972,
+      "unigram_bpc": 4.610807631825094,
+      "variable_bpc": 0.5506335227559046,
+      "vocabulary": 305
+    },
+    {
+      "epoch": 10,
+      "trained_chars": 1080,
+      "unigram_bpc": 4.610511369697526,
+      "variable_bpc": 0.5586549145398828,
+      "vocabulary": 305
+    },
+    {
+      "epoch": 11,
+      "trained_chars": 1188,
+      "unigram_bpc": 4.610268928148546,
+      "variable_bpc": 0.5661829554907463,
+      "vocabulary": 305
+    },
+    {
+      "epoch": 12,
+      "trained_chars": 1296,
+      "unigram_bpc": 4.610066862395569,
+      "variable_bpc": 0.5732539234403995,
+      "vocabulary": 305
+    },
+    {
+      "epoch": 13,
+      "trained_chars": 1404,
+      "unigram_bpc": 4.60989586157192,
+      "variable_bpc": 0.5799075586811574,
+      "vocabulary": 305
+    },
+    {
+      "epoch": 14,
+      "trained_chars": 1512,
+      "unigram_bpc": 4.609749273302512,
+      "variable_bpc": 0.586182410451108,
+      "vocabulary": 305
+    },
+    {
+      "epoch": 15,
+      "trained_chars": 1620,
+      "unigram_bpc": 4.609622218085858,
+      "variable_bpc": 0.5921140316212354,
+      "vocabulary": 305
+    },
+    {
+      "epoch": 16,
+      "trained_chars": 1728,
+      "unigram_bpc": 4.609511035591069,
+      "variable_bpc": 0.5977344445528185,
+      "vocabulary": 305
+    },
+    {
+      "epoch": 17,
+      "trained_chars": 1836,
+      "unigram_bpc": 4.609412926273219,
+      "variable_bpc": 0.603072167354363,
+      "vocabulary": 305
+    },
+    {
+      "epoch": 18,
+      "trained_chars": 1944,
+      "unigram_bpc": 4.609325712388915,
+      "variable_bpc": 0.608152472092935,
+      "vocabulary": 305
+    },
+    {
+      "epoch": 19,
+      "trained_chars": 2052,
+      "unigram_bpc": 4.609247674443937,
+      "variable_bpc": 0.6129977219164943,
+      "vocabulary": 305
+    },
+    {
+      "epoch": 20,
+      "trained_chars": 2160,
+      "unigram_bpc": 4.609177436683908,
+      "variable_bpc": 0.6176277167958137,
+      "vocabulary": 305
+    }
+  ],
+  "note": "heldout sentence recombines training fragments; narrow compositional test, not semantic understanding",
+  "synthetic_heldout": "森のこだまは木の葉を見る。the little creature is green. ",
+  "synthetic_training": "森のこだまは眠る。森のこだまは遊ぶ。小さなこだまは木の葉を見る。the little creature sleeps. the little creature plays. the forest is green. "
+}

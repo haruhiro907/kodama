@@ -1,0 +1,28 @@
+{
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "python": "3.14.5 (main, May 10 2026, 10:21:34) [Clang 21.0.0 (clang-2100.0.123.102)]",
+  "rustc": "rustc 1.88.0 (6b00bc388 2025-06-23) (Homebrew)",
+  "command": [
+    "/Users/kawakamiyasumasa/Documents/AI_envaioment/kodama-brain/target/release/kce-cli",
+    "benchmark",
+    "dev",
+    "400"
+  ],
+  "elapsed_s": 2.737015708000399,
+  "child_user_s": 2.104451,
+  "child_system_s": 0.074491,
+  "peak_rss_bytes": 3686400,
+  "executable_sha256": "11452e4c63383f3d9ff9ece6087e8326f0d3dfdd3555b9b463bac9d91596051f",
+  "source_sha256": {
+    "crates/kce-cli/src/main.rs": "5dac7eb9a0869a68b20a2c03f3ee0ba95dc666bb6bad54294d29df1fc3230c97",
+    "crates/kce-core/src/dynamics.rs": "83b16543d661d2f7207d74d9f02c8a809d7894c19c5af3b52d6bb33d0d0cdfc5",
+    "crates/kce-core/src/immune.rs": "6954f6e6745ccdde5820ffacbb9dcf33007274328bcd2f4ff663d75cc20471eb",
+    "crates/kce-core/src/lib.rs": "4514f4216e40a3f3f64360d971f3619e30da5d1b11cc0eaeb2c792192cb34679",
+    "crates/kce-core/src/types.rs": "10a950b976cf5a34fe4e4f0ade4a34c164c9fa626b0e298eb6729cfe2255714a",
+    "crates/kce-core/tests/contracts.rs": "5d4daa3294095c5f06212e92522b91d80223cb81c7e42104a74f3867938d8cb9",
+    "crates/kce-language/src/lib.rs": "01b9485e286899701206049c8e583c387ba6bfcdc568ae6dd47700778f198179",
+    "crates/kce-learning/src/lib.rs": "0304971dd377d6e2bc1638f870a2c505e2120c389e452d7bf75ec8ec92da4f62",
+    "crates/kce-memory/src/lib.rs": "cb8abc00f2aa1d5b50e1c6d489c6de7ebe9312959cf8dfafb074e44ffda9ec58",
+    "crates/kce-simulator/src/lib.rs": "892166cd7c0f8a9830acb4a5b1f8024f83d193b8771e3fa302025f949b26aef0"
+  }
+}
