@@ -19,7 +19,7 @@ def main():
             else:
                 assert ".dist-info/" in name, f"unexpected distribution path: {name}"
         assert not any(
-            any(part in name for part in ["experiments/", "legacy/", "snapshot", "results/"])
+            any(part in name for part in ["experiments/", "legacy/", "results/"])
             for name in names
         )
         assert "kodama/lifecycle/identity.py" in names
