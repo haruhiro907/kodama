@@ -3,5 +3,5 @@
 from kodama.config import CreatureConfig, Genome
 from kodama.engine import CognitiveEngine
 
-__version__ = "0.3.0"
+__version__ = "0.4.0"
 __all__ = ["CognitiveEngine", "CreatureConfig", "Genome"]

@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING, Any
 from pydantic import BaseModel, TypeAdapter
 
 from kodama.cognition.development import CognitiveDevelopment
+from kodama.cognition.executive.controller import ExecutiveController
 from kodama.config import CreatureConfig
 from kodama.core.random import RandomStream
 from kodama.core.runtime import Runtime
@@ -19,6 +20,7 @@ from kodama.memory.episodic import Memory
 from kodama.social.grounding import SocialMemory
 from kodama.utility.action_selection import ActionController
 from kodama.world_model.adaptive import AdaptiveTransitionModel
+from kodama.world_model.change_detection import ChangingTransitionModel
 from kodama.world_model.transition import TransitionModel
 
 if TYPE_CHECKING:
@@ -43,7 +45,8 @@ def jsonable(value: Any) -> Any:
 
 def save_snapshot(engine: "CognitiveEngine") -> bytes:
     snapshot = {
-        "version": 3,
+        "version": 4,
+        "executive": engine.executive,
         "cognition": engine.cognition,
         "config": engine.config,
         "runtime": engine.runtime,
@@ -120,7 +123,7 @@ def load_snapshot(data: bytes, config: CreatureConfig) -> "CognitiveEngine":
     if source.get("version") == 1:
         source = _legacy_snapshot(source)
     if (
-        source.get("version") not in (2, 3)
+        source.get("version") not in (2, 3, 4)
         or CreatureConfig.model_validate(source["config"]) != config
     ):
         raise ValueError("snapshotのversion/config不一致。権限をimportできない")
@@ -132,24 +135,35 @@ def load_snapshot(data: bytes, config: CreatureConfig) -> "CognitiveEngine":
     else:
         restored.learner = TypeAdapter(LinearLearner).validate_python(source["learner"])
     restored.world = TypeAdapter(
-        AdaptiveTransitionModel if config.adaptive_world else TransitionModel
+        ChangingTransitionModel
+        if config.change_detection
+        else AdaptiveTransitionModel
+        if config.adaptive_world
+        else TransitionModel
     ).validate_python(source["world"])
     restored.memory = TypeAdapter(Memory).validate_python(source["memory"])
     restored.language = TypeAdapter(CharacterModel).validate_python(source["language"])
     restored.social = TypeAdapter(SocialMemory).validate_python(source["social"])
     restored.immune = TypeAdapter(AnomalyDetector).validate_python(source["immune"])
     restored.controller = TypeAdapter(ActionController).validate_python(source["controller"])
-    if source.get("version") == 3:
+    if source.get("version") in (3, 4):
         restored.cognition = TypeAdapter(CognitiveDevelopment).validate_python(source["cognition"])
     else:
         if config.purpose == "research":
             raise ValueError("由来のない旧snapshotを研究個体へ暗黙変換できない")
         restored.cognition.life.legacy_origin_unverified = True
         restored.cognition.life.restored(restored.runtime.state.alive)
+    if source.get("version") == 4:
+        restored.executive = TypeAdapter(ExecutiveController).validate_python(source["executive"])
+    elif config.executive_policy or config.change_detection:
+        raise ValueError("v0.4機構は旧snapshotへ暗黙追加できない")
     from kodama.persistence.development_validation import validate_development
 
     validate_components(restored)
     validate_development(restored)
+    from kodama.persistence.executive_validation import validate_executive
+
+    validate_executive(restored)
     restored.cognition.life.restored(restored.runtime.state.alive)
     return restored
 

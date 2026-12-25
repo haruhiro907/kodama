@@ -4,6 +4,7 @@ from math import ceil, isfinite
 from typing import Any
 
 from kodama.cognition.development import CognitiveDevelopment
+from kodama.cognition.executive.controller import ExecutiveController
 from kodama.config import CreatureConfig
 from kodama.core.contracts import (
     ACTION_INDEX,
@@ -32,6 +33,7 @@ from kodama.social.grounding import SocialMemory
 from kodama.utility.action_selection import ActionController
 from kodama.utility.evaluator import evaluate_candidates
 from kodama.world_model.adaptive import AdaptiveTransitionModel
+from kodama.world_model.change_detection import ChangingTransitionModel
 from kodama.world_model.transition import TransitionModel
 
 
@@ -61,7 +63,11 @@ class CognitiveEngine:
             )
         )
         self.world: TransitionModel = (
-            AdaptiveTransitionModel() if self.config.adaptive_world else TransitionModel()
+            ChangingTransitionModel()
+            if self.config.change_detection
+            else AdaptiveTransitionModel()
+            if self.config.adaptive_world
+            else TransitionModel()
         )
         self.memory = Memory(self.config.genome.memory_capacity)
         self.language = CharacterModel(
@@ -70,6 +76,9 @@ class CognitiveEngine:
         self.social = SocialMemory()
         self.immune = AnomalyDetector(self.config.detector)
         self.controller = ActionController()
+        self.executive = ExecutiveController()
+        self.executive.memory.capacity = min(256, self.config.genome.memory_capacity)
+        self.executive.memory.random = RandomStream.seeded(self.config.seed ^ 0x4B434534)
         self.cognition = CognitiveDevelopment(
             LifeIdentity(
                 instance_id=self.config.instance_id,
@@ -127,6 +136,10 @@ class CognitiveEngine:
             world_learning_observations=sum(self.world.count),
         )
 
+    def get_executive(self) -> dict[str, Any]:
+        """意思決定時に記録した診断を返す。cueや原文は含めない。"""
+        return self.executive.public()
+
     def learn_bone(self, source_id: str, bone: dict[str, Any]) -> None:
         from kodama.lifecycle.inheritance import bone_as_text
 
@@ -151,6 +164,8 @@ class CognitiveEngine:
             )
         if isinstance(self.world, AdaptiveTransitionModel):
             self.world.context = observation.source_id or ""
+        if isinstance(self.world, ChangingTransitionModel):
+            self.world.tick = self.runtime.state.tick
         alert = self.immune.observe(observation.file_changes, observation.security_warning)
         self.runtime.state.fear = 0.8 if alert else self.runtime.state.fear * 0.9
         self.runtime.observation = observation.model_copy()
@@ -239,6 +254,8 @@ class CognitiveEngine:
             and pending.intent.id == result.intent_id
         ):
             self.world.context = self.cognition.pending_source
+        if isinstance(self.world, ChangingTransitionModel):
+            self.world.tick = self.runtime.state.tick
         apply_feedback(
             self.runtime,
             result,
@@ -263,6 +280,15 @@ class CognitiveEngine:
                 self.learner,
                 max(1.0, pending.elapsed),
             )
+            if self.config.executive_policy:
+                self.executive.feedback(
+                    self,
+                    pending.before,
+                    pending.intent.action,
+                    result.success,
+                    pending.predicted,
+                    self.cognition.pending_source,
+                )
 
     def interact(self, interaction: UserInteraction) -> None:
         self._require_alive()
@@ -270,6 +296,12 @@ class CognitiveEngine:
         if len(interaction.text.encode()) > 8192:
             raise ValueError("interactionが大きすぎる")
         self.cognition.life.experience()
+        if self.config.executive_policy and self.config.intent_arbitration and interaction.text:
+            self.executive.instructions.receive(interaction.text, self.runtime.state.tick)
+        if self.config.executive_policy and interaction.approval and self.executive.memory.records:
+            last_record = self.executive.memory.records[-1]
+            if self.runtime.state.tick - last_record.tick <= 8:
+                last_record.approval = interaction.approval
         if self.config.context_grounding:
             if interaction.approval:
                 self.cognition.grounding.evaluate(interaction.approval, self.runtime.state)

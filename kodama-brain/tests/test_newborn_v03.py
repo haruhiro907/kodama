@@ -286,10 +286,10 @@ def test_protocol_reinitialization_cannot_erase_existing_lifetime():
     assert before == protocol.engine.save()
 
 
-def test_package_version_matches_v03():
+def test_package_version_matches_current_release():
     import kodama
 
-    assert kodama.__version__ == "0.3.0"
+    assert kodama.__version__ == "0.4.0"
 
 
 @pytest.mark.parametrize("hidden", ["weights", "world", "grounding"])

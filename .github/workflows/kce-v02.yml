@@ -24,7 +24,7 @@ jobs:
       - run: kodama-brain demo
       - run: python examples/ui_client.py
       - run: python -m pip wheel --no-deps --wheel-dir dist .
-      - run: python experiments/v03/check_wheel.py dist
+      - run: python experiments/v04/check_wheel.py dist
   rust-reference:
     runs-on: macos-latest
     defaults:

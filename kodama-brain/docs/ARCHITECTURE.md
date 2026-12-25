@@ -56,3 +56,25 @@ flowchart TD
 belief/goal/context grounding/concept/replay/adaptive worldは別々に有効化する。v0.2互換のスコアは既存evaluatorに残し、新しい加算項はcognition/development.pyで調停する。安全候補を新機構で追加しない。食料なしの観測はbeliefだけでeat許可へ変更せず、許される範囲で探索し、ホストの新たな観測を待つ。
 
 誕生と復元の責務はNEWBORN_SPEC.md、数式はALGORITHMS.md、採用/棄却は実験レポートを参照する。個体IDと遺伝子は独立であり、同じ遺伝子でも全学習状態は個別に構築する。
+
+## v0.4: Executiveの任意挿入
+
+```mermaid
+flowchart LR
+ A[既存観測・生理・安全候補] --> E[Executive Controller]
+ G[目的状態と継続] --> E
+ I[経験済みcue・指示調停] --> E
+ L[学習量・予測不確実性] --> E
+ M[有限検索記憶] --> E
+ P[実観測に基づく情報価値] --> E
+ E --> S[独立した最終安全検証]
+ S --> O[ActionIntent]
+ O --> H[外部ホストの実行・追加観測]
+ H --> F[実結果と経験更新]
+ F --> G
+ F --> L
+ F --> M
+ E --> T[判断時の構造化trace]
+```
+
+本番63ファイル。Executiveを無効にすると既存のv03/KCE5経路を維持する。推奨Eはv03の信念・対象別世界モデル・睡眠再生にExecutiveを加えた構成。目的継続などは個別の比較用機能として実装し、実証されなかった組合せは推奨にしない。新しいOS/ファイル権限、実行器、ネットワーク機能を頭脳へ追加していない。

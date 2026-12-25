@@ -22,7 +22,7 @@ def restore_existing(
     if len(data) > MAX_SNAPSHOT_BYTES or config.instance_id in deceased_ids:
         raise ValueError("容量超過または死亡台帳に登録済みの個体")
     source = json.loads(data)
-    if not isinstance(source, dict) or (source.get("version") != 3 and not allow_legacy):
+    if not isinstance(source, dict) or (source.get("version") not in (3, 4) and not allow_legacy):
         raise ValueError("由来のあるv3 snapshotが必要。旧版は明示的な移行のみ")
     origin = "research" if research else "production"
     if config.purpose != origin:

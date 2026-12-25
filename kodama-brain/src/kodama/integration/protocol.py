@@ -10,7 +10,7 @@ from kodama.core.contracts import ActionResult, AuthorizedText, Observation, Use
 from kodama.engine import CognitiveEngine
 from kodama.persistence.snapshot import jsonable
 
-PROTOCOL_VERSION = "0.3"
+PROTOCOL_VERSION = "0.4"
 MAX_REQUEST_BYTES = 2 * 1024 * 1024
 
 
@@ -23,7 +23,12 @@ class Protocol:
     def request(self, request: dict[str, Any]) -> dict[str, Any]:
         """旧{method,data}は受理。version付き要求には同じversionとidを返す。"""
         try:
-            if request.get("protocol_version", PROTOCOL_VERSION) not in ("0.1", "0.2", "0.3"):
+            if request.get("protocol_version", PROTOCOL_VERSION) not in (
+                "0.1",
+                "0.2",
+                "0.3",
+                "0.4",
+            ):
                 raise ValueError("未対応のprotocol_version")
             method = request["method"]
             argument: Any = request.get("data")
@@ -73,7 +78,7 @@ class Protocol:
             elif method == "ingest_text":
                 engine.ingest_text(AuthorizedText.model_validate(argument))
                 result = None
-            elif method in ("get_state", "get_emotion", "get_explanation", "bone"):
+            elif method in ("get_state", "get_emotion", "get_explanation", "get_executive", "bone"):
                 result = getattr(engine, method)()
             elif method == "events":
                 result = engine.drain_events()

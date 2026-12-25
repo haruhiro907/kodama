@@ -86,9 +86,29 @@ class CreatureConfig(Contract):
     vocabulary_replacement: bool = False
     use_world_model: bool = True
     use_curiosity: bool = True
+    executive_policy: bool = False
+    goal_commitment: bool = False
+    intent_arbitration: bool = False
+    change_detection: bool = False
+    adaptive_learning: bool = False
+    episodic_retrieval: bool = False
+    active_perception: bool = False
+    memory_strategy: Literal[
+        "fifo", "lru", "frequency", "importance", "reservoir", "diversity", "sleep"
+    ] = "importance"
 
     @model_validator(mode="after")
     def validate_authorization(self) -> "CreatureConfig":
+        if (
+            self.goal_commitment
+            or self.intent_arbitration
+            or self.adaptive_learning
+            or self.episodic_retrieval
+            or self.active_perception
+        ) and not self.executive_policy:
+            raise ValueError("v0.4調停機構にはExecutiveを有効にする")
+        if self.intent_arbitration and not self.context_grounding:
+            raise ValueError("指示仲裁には経験に基づく文脈接地が必要")
         if self.readable_ids & self.nest_ids:
             raise ValueError("読み取りIDとNest IDは分離する")
         for target in self.readable_ids | self.nest_ids:

@@ -19,3 +19,7 @@ v0.3は研究/本番のorigin・個体ID・設定・NEWBORNの学習値を復元
 死亡は同じengine内で吸収状態。ホストは死亡台帳を先に永続化し、本人restoreにdeceased_idsを渡す。台帳を意図的に隠すホストが過去の生存snapshotを与える場合、ファイルにアクセスしない頭脳単独では検出できない。詳細はNEWBORN_SPEC.mdとexamples/persistent_life.py。通常の再起動と新規誕生をUI側でも分ける。
 
 信念/接地/概念/計画価値/再生も本人のprivate snapshotにだけ入れる。公開骨の学習は誕生後の明示的な読書イベントで、頻度/重み/行動関連をコピーせず、再公開同意を引き継がない。wheel検査で研究データ・snapshot・重みファイルを排除する。
+
+## v0.4の境界
+
+Executiveの最終選択後にも元の許可と生理マスクを独立して検査する。禁止EXPORT_BONEを調停器が誤って返してもIntentを発行しない試験を追加した。検索経験は承認sourceと数値特徴だけを持ち、公開boneへ自動転記しない。指示cueはprivate snapshot内、get_executiveはcueを除いた状態だけを返す。snapshotを公開成果物へ保存しない。研究結果は構造化された測定値で、新生へ取り込むAPIを持たない。

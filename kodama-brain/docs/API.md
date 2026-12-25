@@ -65,3 +65,21 @@ assert resumed.get_cognition()["life"]["phase"] == "RESTORED"
 ```
 
 再探索のActionIntentを実行したホストは、実際に追加観測できたときだけobserveで結果を返す。reliability=.99は実際の検証済み観測に用い、真値を知る採点器の情報を通常のエージェントへ直接渡さない。ActionResultの成功だけでは資源不存在を確定できない。
+
+## v0.4 Executive API
+
+現在のprotocol_versionは `0.4`、snapshot versionは4。0.1/0.2/0.3要求を維持し、既存のmethod・ActionIntent・feedbackは変更しない。`get_executive()` / JSON method `get_executive` を追加した。
+
+```json
+{"protocol_version":"0.4","id":4,"method":"get_executive"}
+```
+
+返り値は判断時trace、目的遷移と成績、理解/実行を別軸にした指示状態、検索統計、学習制御の統計。traceのcandidatesは実際に使ったbenefit/learned/spontaneous/memory/information/totalを返す。許可除外、緊急、観測の信頼度、推定確率も含む。初回意思決定前のselected/資源確率は未観測のNone。元cue・本文・検索ベクトルは返さない。表示文は開発者用の固定説明で、個体が文章の意味を習得した証拠ではない。
+
+`executive_policy` が統合入口。`goal_commitment` / `intent_arbitration` / `adaptive_learning` / `episodic_retrieval` / `active_perception` はExecutiveを必要とする。指示調停には `context_grounding=True` も必要。`change_detection` は独立。`memory_strategy` はfifo/lru/frequency/importance/reservoir/diversity/sleep。すべての新機能は既定false、保持方式の既定importanceも機能が無効なら使わない。
+
+UIは指示の `understanding` と `execution` を両方表示する。UNKNOWNと、安全上BLOCKED、生命維持を優先したDEFERRED、低信頼によるDECLINED、実結果で確認したCOMPLETEDを混同しない。曖昧な指示の `request_clarification` はUI用状態であり、頭脳が未習得の自然文を発話する命令ではない。指示キューは4件、期限48tick。元cueはprivate snapshotのみに保持するため公開ログへsnapshotを出さない。
+
+同じ設定のversion3本人snapshotは新しい追加状態を空で復元できる。version3に存在しない機構を復元時に黙って有効化する設定変更は拒否する。version1/2は従来どおり明示的な旧形式移行APIが必要。研究由来、個体ID、死亡台帳はNEWBORN_SPECの制約を維持する。
+
+推奨設定は `experiments/configs/recommended-v04.json`。設定だけを読み、ホストで一意のinstance_idと承認済みID集合を設定して `birth` を呼ぶ。研究結果gzipやsnapshotを初期化へ渡さない。

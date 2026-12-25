@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING
 from kodama.core.contracts import ACTION_INDEX, ActionIntent, CreatureState, DecisionExplanation
 from kodama.core.runtime import PendingAction
 from kodama.homeostasis.dynamics import predict_effect
+from kodama.safety.policy import physiological_allowed, target_for
 from kodama.world_model.planner import rescore_with_planning
 
 if TYPE_CHECKING:
@@ -14,9 +15,10 @@ if TYPE_CHECKING:
 def choose_intent(engine: "CognitiveEngine", reward_before: CreatureState) -> list[ActionIntent]:
     runtime = engine.runtime
     scores, rejected = engine._scores()
-    scores = engine.cognition.prepare(
-        scores, engine.config, runtime.state, runtime.observation, engine.world
-    )
+    if not engine.config.executive_policy:
+        scores = engine.cognition.prepare(
+            scores, engine.config, runtime.state, runtime.observation, engine.world
+        )
     planning_config = engine.config
     if engine.config.adaptive_horizon:
         spread = max(
@@ -32,13 +34,20 @@ def choose_intent(engine: "CognitiveEngine", reward_before: CreatureState) -> li
     scores = rescore_with_planning(
         scores, runtime.state, planning_config, engine.world, runtime.observation
     )
-    selected = engine.controller.choose(
-        scores, runtime.state, engine.config, engine.random, runtime.last
-    )
-    if engine.config.goal_policy:
+    if engine.config.executive_policy:
+        selected, scores = engine.executive.choose(engine, scores, rejected)
+    else:
+        selected = engine.controller.choose(
+            scores, runtime.state, engine.config, engine.random, runtime.last
+        )
+    if engine.config.goal_policy and not engine.config.executive_policy:
         engine.cognition.goals.selected(
             selected.action, runtime.state, runtime.observation.food_available
         )
+    if not engine.allowed(
+        selected.action, target_for(selected.action, engine.config, runtime.observation)
+    ) or not physiological_allowed(selected.action, runtime.state):
+        raise ValueError("最終安全検証で行動を拒否した")
     if runtime.td is not None:
         transition = runtime.td
         engine.learner.update(
@@ -63,7 +72,11 @@ def choose_intent(engine: "CognitiveEngine", reward_before: CreatureState) -> li
     runtime.explanation = DecisionExplanation(
         tick=runtime.state.tick,
         selected=selected.action,
-        reason=f"生理的利益={selected.homeostasis:.4f}、学習価値={selected.learned:.4f}、予測不確実性罰則={selected.risk:.4f}",
+        reason=(
+            f"統合生理利益={selected.homeostasis:.4f}、実使用学習補正={selected.learned:.4f}、統合評価={selected.total:.4f}"
+            if engine.config.executive_policy
+            else f"生理的利益={selected.homeostasis:.4f}、学習価値={selected.learned:.4f}、予測不確実性罰則={selected.risk:.4f}"
+        ),
         scores=scores,
         rejected=rejected,
         controller_reason=engine.controller.reason

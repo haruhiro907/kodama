@@ -4,6 +4,7 @@ from typing import Any
 
 from pydantic import create_model
 
+from kodama.cognition.executive.explanation import ExecutiveTrace
 from kodama.config import CreatureConfig, Genome
 from kodama.core.contracts import (
     ActionIntent,
@@ -22,6 +23,7 @@ from kodama.lifecycle.identity import LifeIdentity
 
 def contract_schema() -> dict:
     types = (
+        ExecutiveTrace,
         LifeIdentity,
         CreatureConfig,
         Genome,
@@ -39,5 +41,5 @@ def contract_schema() -> dict:
     definitions: dict[str, Any] = {model.__name__: (model, ...) for model in types}
     contract = create_model("KCEContract", **definitions)
     schema = contract.model_json_schema()
-    schema["$id"] = "https://kodama.local/schemas/kce-v0.3.json"
+    schema["$id"] = "https://kodama.local/schemas/kce-v0.4.json"
     return schema

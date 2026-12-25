@@ -1,0 +1,16 @@
+{
+  "python_tests": 381,
+  "new_v04_tests": 35,
+  "ruff": "passed",
+  "format": "passed",
+  "mypy": "63 source files passed",
+  "rust_tests": 24,
+  "parity_transitions": 1350,
+  "parity_streams": 9,
+  "wheel_entries": 68,
+  "wheel_code_files": 63,
+  "wheel_no_knowledge_or_snapshots": true,
+  "legacy_source_unchanged": true,
+  "v03_archives_byte_identical": true,
+  "python": "3.12.5"
+}

@@ -105,3 +105,14 @@ MPLCONFIGDIR=/tmp/kce-v03-mpl python experiments/v03/plots.py
 python -m pip wheel --no-deps --wheel-dir dist .
 python experiments/v03/check_wheel.py dist
 ```
+
+## v0.4を読む順番
+
+1. `cognition/decision.py` のExecutive分岐と最終安全検証。
+2. `cognition/executive/controller.py` の尺度整合と実使用trace。
+3. `commitment.py` の目的状態遷移、`arbitration.py` の理解と実行の分離。
+4. `learning/adaptive_control.py` / `world_model/change_detection.py` / `memory/retrieval.py` / `perception/active.py` の任意機構。
+5. `persistence/executive_validation.py` と `tests/test_executive_v04.py` の誕生・本人復元・改ざん・安全保証。
+6. `experiments/v04/select_candidate.py` の最終前固定、各比較、`analyze.py` のseed集計。
+
+`experiments/results/v04/selection.json` は開発だけで選んだ設定とsource/script hashes。生結果はgzipを解凍して読める。`result_io.py` はローカルrawがなくてもgzipから解析する。負結果screen-v1/long-screen-v2/screen-v3も保存する。コードを変更した後に既存最終seedを新しい最終評価として再使用しない。

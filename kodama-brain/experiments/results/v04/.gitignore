@@ -1,0 +1,9 @@
+# Raw files remain locally. Large results are committed as lossless gzip.
+*.jsonl
+*.json
+!*.metadata.json
+!selection.json
+!summary.json
+!ci.json
+!verification.json
+!display-only-change.json

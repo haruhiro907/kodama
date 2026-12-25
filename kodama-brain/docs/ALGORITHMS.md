@@ -61,3 +61,11 @@ HomeostaticBenefit=D(s)-D(predicted_state)。行動学習のrewardは代謝前�
 `world_model/adaptive.py`: 対象ID×actionごとの経験残差cellを上限128で保持。既知の生理効果は既存dynamicsに残す。cell平均を初回1、以後η=.15のEMAで更新し、分散は `(1-η)(var+η error²)`。予測補正はn/(n+4)で縮小。未観測cellは補正0/不確実性.2。結果は実行時の対象へ結び付け、新しく観測した別対象へ誤って反映しない。
 
 `cognition/decision.py`: adaptive_horizonが有効なら上位3候補の不確実性が全て.06未満のときだけ設定された3/5段へ拡張し、それ以外は1段。経験のある候補だけを長く予測する。計算量と実Driveの利益は別に評価する。長い計画を既定で有利としない。
+
+## v0.4の数式と実装
+
+`cognition/executive/controller.py` の `GOAL_FOCUS_WEIGHT=.45`, `UTILITY_SCALE=1.45` により、`B=(D(s)-D(pred(s,a))+.45*(need_g(s)-need_g(pred(s,a))))/1.45`。`U=B+L+(curiosity+personality-cost-risk)/1.45+retrieval+information`。旧social項は再加算しない。目的の生理対応は本能だが、cueとの対応は誕生後のContextGroundingのみ。行動価値・世界残差・検索経験も誕生時には空。
+
+L有効時の有界補正、Cの変化点検出、Mの検索、Pの情報価値はEXECUTIVE_CONTROLLER.mdと各同名ソースに対応する。Lのnは行動ごとの訪問数、error_emaは実結果と予測の差の二乗EMA。CのRMS残差誤差は `sqrt(mean((residual-cell.mean)^2))`、CUSUMは `max(0,previous+error-.015)`、4経験以降に.08を超えると更新率を一時的に.5へ上げ、その後.15へ戻す。検出後も古い環境を一つ保存して再帰を比較する。n/(n+4)と時間減衰を使う予測は、固定EMAより必ず優れるものではない。
+
+Iの確信度は正の推定上位2値の相対marginと、文字bigram Jaccard≥.4の経験量から `margin*n/(n+4)`。margin<.25はAMBIGUOUS、確信度≥.5はUNDERSTOOD。これは統計的な関連性の指標で、校正済みの意味理解確率ではない。原cueの手動正解表を実行時に持たない。研究の正解表は外部採点だけで使用する。
