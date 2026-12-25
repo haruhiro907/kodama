@@ -1,4 +1,4 @@
-# Python公開APIとJSONプロトコル v0.4
+# Python公開APIとJSONプロトコル v0.5
 
 Python3.12以上、macOS/Windowsで同じ `kodama.CognitiveEngine` を使う。本番起動は `kodama-brain serve` または `python -m kodama.integration.protocol serve`。Rustは比較・参照用で、Pythonの実行には不要。
 
@@ -83,3 +83,9 @@ UIは指示の `understanding` と `execution` を両方表示する。UNKNOWN�
 同じ設定のversion3本人snapshotは新しい追加状態を空で復元できる。version3に存在しない機構を復元時に黙って有効化する設定変更は拒否する。version1/2は従来どおり明示的な旧形式移行APIが必要。研究由来、個体ID、死亡台帳はNEWBORN_SPECの制約を維持する。
 
 推奨設定は `experiments/configs/recommended-v04.json`。設定だけを読み、ホストで一意のinstance_idと承認済みID集合を設定して `birth` を呼ぶ。研究結果gzipやsnapshotを初期化へ渡さない。
+
+## v0.5とLab
+
+パッケージ0.5.0、保存形式5。JSON Linesの既存0.1–0.4要求とメソッドを維持する。v05のconfigはlearning_gate（legacy/fixed/bounded/shrink/uncertainty/context）、reward_mode（legacy/action_progress/goal/potential）、acquisition_separationを追加。すべて従来動作が既定。ゲートと獲得利用分離にはExecutiveが必要。ゲートの候補予測にはlearning_confidenceを追加し、effect_observedがないときは未観測。0なら観測した効果0。
+
+KODAMA Labは別配布`kodama-lab`。ホスト私有のmonitor/create_research/restore_researchをLabプロセスにのみ追加する。製品プロトコルの研究由来を迂回してbirthするAPIは追加しない。実行台帳・timeout・個体保存・ファイル許可は頭脳の外側。手順はKODAMA_LAB.md。

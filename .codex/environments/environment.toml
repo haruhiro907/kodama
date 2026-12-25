@@ -1,0 +1,10 @@
+version = 1
+name = "KODAMA Lab"
+
+[setup]
+script = ""
+
+[[actions]]
+name = "Run"
+icon = "run"
+command = "./kodama-brain/script/build_and_run.sh"

@@ -1,5 +1,6 @@
 """ActionResultを一度だけ学習へ反映する。生理更新と予測誤差の対応を保つ。"""
 
+from kodama.cognition.goals import GOALS, goal_complete, need_values
 from kodama.config import CreatureConfig
 from kodama.core.contracts import ACTION_INDEX, Action, ActionResult
 from kodama.core.runtime import Runtime, TDTransition
@@ -32,6 +33,27 @@ def apply_feedback(
     reward = clip(
         calculate_drive(pending.reward_before) - calculate_drive(runtime.state), -1.0, 1.0
     )
+    if config.reward_mode != "legacy":
+        progress = calculate_drive(pending.before, config.drive) - calculate_drive(
+            runtime.state, config.drive
+        )
+        if config.reward_mode == "action_progress":
+            reward = clip(progress - 0.008, -1, 1)
+        elif config.reward_mode == "potential":
+            # Phi=-Drive, r'=r+gamma*Phi(s')-Phi(s)。割引0.9とコードの対応。
+            reward = clip(
+                -0.008
+                + calculate_drive(pending.before, config.drive)
+                - 0.9 * calculate_drive(runtime.state, config.drive),
+                -1,
+                1,
+            )
+        else:
+            goal = max(range(4), key=lambda i: need_values(pending.before)[i])
+            completed = goal_complete(GOALS[goal], runtime.state) and not goal_complete(
+                GOALS[goal], pending.before
+            )
+            reward = clip(progress + 0.1 * completed - 0.008, -1, 1)
     actual = runtime.state.vector()
     residual = [value - predicted for value, predicted in zip(actual, pending.nominal, strict=True)]
     diagnostics = runtime.diagnostics

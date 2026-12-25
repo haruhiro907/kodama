@@ -1,0 +1,72 @@
+{
+  "rows": [
+    {
+      "label": "research-A",
+      "domain": "research",
+      "initial_vocabulary": 0,
+      "elapsed_span_seconds": 988.70021,
+      "virtual_age_seconds": 496.0,
+      "alive": true,
+      "events": {
+        "birth": 1,
+        "action_start": 496,
+        "action_end": 494,
+        "interaction": 7,
+        "reading": 1,
+        "recovered_pending": 1,
+        "restore": 1
+      },
+      "completed": 494,
+      "unsuccessful": 38,
+      "research_origin": true,
+      "observer_version": 0,
+      "note": "Span includes stops/offline; not continuous lifetime. No input, path, actual creature ID or learned content exported."
+    },
+    {
+      "label": "living-A",
+      "domain": "live",
+      "initial_vocabulary": 0,
+      "elapsed_span_seconds": 885.379649,
+      "virtual_age_seconds": 117.0,
+      "alive": true,
+      "events": {
+        "birth": 1,
+        "action_start": 117,
+        "action_end": 115,
+        "recovered_pending": 1,
+        "restore": 1,
+        "reading": 1,
+        "interaction": 3
+      },
+      "completed": 115,
+      "unsuccessful": 44,
+      "research_origin": false,
+      "observer_version": 1,
+      "note": "Span includes stops/offline; not continuous lifetime. No input, path, actual creature ID or learned content exported."
+    }
+  ],
+  "continuous_research_first_run": {
+    "wall_seconds": 660,
+    "logged_span_seconds": 658.89777,
+    "virtual_seconds": 477,
+    "completed": 476,
+    "unsuccessful": 37,
+    "alive": true
+  },
+  "native_file_reading": {
+    "confirmed_vocabulary_count": 72,
+    "graph_edges": 276,
+    "meaning_understanding": "not_measured",
+    "private_material": "synthetic only"
+  },
+  "unverified": [
+    "1h",
+    "6h",
+    "24h",
+    "Spaces",
+    "Mission Control",
+    "physical sleep",
+    "multi-display",
+    "native cross-window hit testing"
+  ]
+}

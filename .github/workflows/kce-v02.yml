@@ -24,7 +24,26 @@ jobs:
       - run: kodama-brain demo
       - run: python examples/ui_client.py
       - run: python -m pip wheel --no-deps --wheel-dir dist .
-      - run: python experiments/v04/check_wheel.py dist
+      - run: python experiments/v05/check_wheel.py dist
+  lab-macos:
+    runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: kodama-brain
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e ".[dev]" -e ./lab
+      - run: python -m pytest lab/tests -q
+        env:
+          QT_QPA_PLATFORM: offscreen
+      - run: ruff check lab
+      - run: ruff format --check lab
+      - run: mypy src lab/src
+      - run: python -m pip wheel --no-deps --wheel-dir dist ./lab
+      - run: python lab/check_wheel.py dist
   rust-reference:
     runs-on: macos-latest
     defaults:

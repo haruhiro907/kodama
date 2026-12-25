@@ -14,6 +14,7 @@ from kodama.core.random import RandomStream
 from kodama.core.runtime import Runtime
 from kodama.immune.detector import AnomalyDetector
 from kodama.language.character_model import CharacterModel
+from kodama.learning.context_gate import ContextLearningGate
 from kodama.learning.lin_ucb import DiagonalLinUCB
 from kodama.learning.linear import LinearLearner
 from kodama.memory.episodic import Memory
@@ -45,7 +46,8 @@ def jsonable(value: Any) -> Any:
 
 def save_snapshot(engine: "CognitiveEngine") -> bytes:
     snapshot = {
-        "version": 4,
+        "version": 5,
+        "learning_gate": engine.learning_gate,
         "executive": engine.executive,
         "cognition": engine.cognition,
         "config": engine.config,
@@ -123,7 +125,7 @@ def load_snapshot(data: bytes, config: CreatureConfig) -> "CognitiveEngine":
     if source.get("version") == 1:
         source = _legacy_snapshot(source)
     if (
-        source.get("version") not in (2, 3, 4)
+        source.get("version") not in (2, 3, 4, 5)
         or CreatureConfig.model_validate(source["config"]) != config
     ):
         raise ValueError("snapshotのversion/config不一致。権限をimportできない")
@@ -146,17 +148,30 @@ def load_snapshot(data: bytes, config: CreatureConfig) -> "CognitiveEngine":
     restored.social = TypeAdapter(SocialMemory).validate_python(source["social"])
     restored.immune = TypeAdapter(AnomalyDetector).validate_python(source["immune"])
     restored.controller = TypeAdapter(ActionController).validate_python(source["controller"])
-    if source.get("version") in (3, 4):
+    if source.get("version") in (3, 4, 5):
         restored.cognition = TypeAdapter(CognitiveDevelopment).validate_python(source["cognition"])
     else:
         if config.purpose == "research":
             raise ValueError("由来のない旧snapshotを研究個体へ暗黙変換できない")
         restored.cognition.life.legacy_origin_unverified = True
         restored.cognition.life.restored(restored.runtime.state.alive)
-    if source.get("version") == 4:
+    if source.get("version") in (4, 5):
         restored.executive = TypeAdapter(ExecutiveController).validate_python(source["executive"])
     elif config.executive_policy or config.change_detection:
         raise ValueError("v0.4機構は旧snapshotへ暗黙追加できない")
+    if source.get("version") == 5:
+        restored.learning_gate = TypeAdapter(ContextLearningGate).validate_python(
+            source["learning_gate"]
+        )
+    elif (
+        config.learning_gate != "legacy"
+        or config.reward_mode != "legacy"
+        or config.acquisition_separation
+    ):
+        raise ValueError("v0.5機構を旧個体へ暗黙追加できない")
+    restored.learning_gate.validate(
+        config.readable_ids, restored.runtime.state.tick, restored.cognition.life.phase == "NEWBORN"
+    )
     from kodama.persistence.development_validation import validate_development
 
     validate_components(restored)

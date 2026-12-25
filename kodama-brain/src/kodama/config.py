@@ -93,6 +93,11 @@ class CreatureConfig(Contract):
     adaptive_learning: bool = False
     episodic_retrieval: bool = False
     active_perception: bool = False
+    learning_gate: Literal["legacy", "fixed", "bounded", "shrink", "uncertainty", "context"] = (
+        "legacy"
+    )
+    reward_mode: Literal["legacy", "action_progress", "goal", "potential"] = "legacy"
+    acquisition_separation: bool = False
     memory_strategy: Literal[
         "fifo", "lru", "frequency", "importance", "reservoir", "diversity", "sleep"
     ] = "importance"
@@ -105,10 +110,14 @@ class CreatureConfig(Contract):
             or self.adaptive_learning
             or self.episodic_retrieval
             or self.active_perception
+            or self.learning_gate != "legacy"
+            or self.acquisition_separation
         ) and not self.executive_policy:
             raise ValueError("v0.4調停機構にはExecutiveを有効にする")
         if self.intent_arbitration and not self.context_grounding:
             raise ValueError("指示仲裁には経験に基づく文脈接地が必要")
+        if self.acquisition_separation and not self.intent_arbitration:
+            raise ValueError("獲得利用分離には指示仲裁を有効にする")
         if self.readable_ids & self.nest_ids:
             raise ValueError("読み取りIDとNest IDは分離する")
         for target in self.readable_ids | self.nest_ids:

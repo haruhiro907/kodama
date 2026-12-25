@@ -23,6 +23,7 @@ from kodama.core.runtime import Runtime
 from kodama.homeostasis.dynamics import metabolize
 from kodama.immune.detector import AnomalyDetector
 from kodama.language.character_model import CharacterModel
+from kodama.learning.context_gate import ContextLearningGate
 from kodama.learning.experience import apply_feedback
 from kodama.learning.lin_ucb import DiagonalLinUCB
 from kodama.learning.linear import LinearLearner, clip
@@ -77,6 +78,7 @@ class CognitiveEngine:
         self.immune = AnomalyDetector(self.config.detector)
         self.controller = ActionController()
         self.executive = ExecutiveController()
+        self.learning_gate = ContextLearningGate()
         self.executive.memory.capacity = min(256, self.config.genome.memory_capacity)
         self.executive.memory.random = RandomStream.seeded(self.config.seed ^ 0x4B434534)
         self.cognition = CognitiveDevelopment(
@@ -269,6 +271,14 @@ class CognitiveEngine:
         if isinstance(self.world, AdaptiveTransitionModel):
             self.world.context = self.runtime.observation.source_id or ""
         if pending is not None:
+            if self.config.learning_gate != "legacy":
+                self.learning_gate.observe(
+                    self.cognition.pending_source,
+                    pending.intent.action,
+                    result.effectiveness,
+                    result.success,
+                    self.runtime.state.tick,
+                )
             self.cognition.feedback(
                 self.config,
                 pending.before,

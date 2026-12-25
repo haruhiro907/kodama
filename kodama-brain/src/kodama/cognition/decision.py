@@ -61,6 +61,13 @@ def choose_intent(engine: "CognitiveEngine", reward_before: CreatureState) -> li
     intent = engine._intent(selected.action)
     nominal = predict_effect(runtime.state, selected.action).vector()
     predicted, _ = engine.world.predict(runtime.state, selected.action)
+    if engine.config.learning_gate != "legacy":
+        predicted, _, _ = engine.learning_gate.predict(
+            runtime.state,
+            runtime.observation.source_id or "",
+            selected.action,
+            engine.config.learning_gate,
+        )
     runtime.pending = PendingAction(
         intent=intent,
         before=runtime.state.model_copy(),

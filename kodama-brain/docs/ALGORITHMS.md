@@ -69,3 +69,11 @@ HomeostaticBenefit=D(s)-D(predicted_state)。行動学習のrewardは代謝前�
 L有効時の有界補正、Cの変化点検出、Mの検索、Pの情報価値はEXECUTIVE_CONTROLLER.mdと各同名ソースに対応する。Lのnは行動ごとの訪問数、error_emaは実結果と予測の差の二乗EMA。CのRMS残差誤差は `sqrt(mean((residual-cell.mean)^2))`、CUSUMは `max(0,previous+error-.015)`、4経験以降に.08を超えると更新率を一時的に.5へ上げ、その後.15へ戻す。検出後も古い環境を一つ保存して再帰を比較する。n/(n+4)と時間減衰を使う予測は、固定EMAより必ず優れるものではない。
 
 Iの確信度は正の推定上位2値の相対marginと、文字bigram Jaccard≥.4の経験量から `margin*n/(n+4)`。margin<.25はAMBIGUOUS、確信度≥.5はUNDERSTOOD。これは統計的な関連性の指標で、校正済みの意味理解確率ではない。原cueの手動正解表を実行時に持たない。研究の正解表は外部採点だけで使用する。
+
+## v0.5の効果ゲートと報酬対照
+
+`ContextLearningGate`の未知セルは存在せず、本能の効果係数1を使う。実行結果のy=success?effectiveness:0を、初回1、その後0.2のEMAで更新する。既観測4回以上で|y-mean|>0.6なら0.5で訂正する。平均、EMA分散、予測二乗誤差、成功EMA、最終tick、訂正回数を保持。mean=0は既知の失敗効果であり未知ではない。
+
+係数は`1+c*(mean-1)`、cはfixed=.5、bounded=1、shrink=n/(n+4)、uncertainty=shrink/(1+4*variance)、context=uncertainty*2^(-age/1024)/(1+error)。cは利用量の代理値であり校正確率ではない。係数は[0,1]、Executiveの学習残差は[-.5,.5]で有界。本能利益Iと効果予測利益Pから`U=I+clip(P-I,-.5,.5)+spontaneous`を作る。world/Qを二重加算しない。実行効果がホストから観測されない環境への一般化は未検証。
+
+reward_modeの対照は従来の代謝前後Drive差、行動直前/直後Drive差-.008、目的完了を初めて横切ったときの+.1、`-.008+Drive(before)-.9*Drive(after)`。最後はPhi=-Driveのpotential項を含むが、clipと有限エピソード・再初期化のため最適方策不変性を主張しない。高Driveで停滞しても正のshape報酬になる場合があり既定採用しない。外部approvalは接地/社会評価へ渡し、生命報酬と同一視しない。LinUCBにはGenome.learning_rateが作用しない。長期creditは既存Q/SARSA/SMDPとの診断に限り、新しい大規模learnerを足していない。

@@ -1,0 +1,11 @@
+# Reversible archives are committed; local raw results are retained.
+/dev-language.json
+/dev-life.json
+/final-language.json
+/final-life.json
+/final-long.json
+/performance-E.json
+/performance-selected.json
+/performance-v02.json
+/performance-v03.json
+/summary.json

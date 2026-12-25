@@ -43,6 +43,10 @@ class ExecutiveController:
             if config.intent_arbitration
             else None
         )
+        if config.acquisition_separation and request and request.identifier % 4 == 0:
+            request.execution = "DEFERRED"
+            request.reason = "safe_acquisition_opportunity"
+            request = None
         requested = ACTION_GOALS.get(request.target) if request and request.target else None
         goal = self.goals.prepare(state, config.goal_commitment, requested)
         goal_index = GOALS.index(goal)
@@ -68,6 +72,16 @@ class ExecutiveController:
                 )
             else:
                 homeostasis = item.homeostasis
+            gate_confidence = 0.0
+            gate_mean = None
+            if config.learning_gate != "legacy":
+                # Qは既知の生理利益と重複するので、この比較系では効果残差だけを利用する。
+                predicted, gate_confidence, gate_mean = engine.learning_gate.predict(
+                    state, observation.source_id or "", item.action, config.learning_gate
+                )
+                homeostasis = calculate_drive(state, config.drive) - calculate_drive(
+                    predicted, config.drive
+                )
             improvement = needs[goal_index] - need_values(predicted)[goal_index]
             benefit = (homeostasis + GOAL_FOCUS_WEIGHT * improvement) / UTILITY_SCALE
             learned = item.learned / UTILITY_SCALE
@@ -76,6 +90,14 @@ class ExecutiveController:
                     engine.learner.predict(ACTION_INDEX[item.action], state.features()),
                     engine.learner.visits[ACTION_INDEX[item.action]],
                 )
+            if config.learning_gate != "legacy":
+                nominal_benefit = (
+                    calculate_drive(state, config.drive)
+                    - calculate_drive(nominal, config.drive)
+                    + GOAL_FOCUS_WEIGHT * (needs[goal_index] - need_values(nominal)[goal_index])
+                ) / UTILITY_SCALE
+                learned = max(-0.5, min(0.5, benefit - nominal_benefit))
+                benefit = nominal_benefit
             spontaneous = (
                 item.curiosity + item.personality - item.cost - item.risk
             ) / UTILITY_SCALE
@@ -113,6 +135,15 @@ class ExecutiveController:
                 executive_memory=memory,
                 executive_information=information,
             )
+            if config.learning_gate != "legacy":
+                clone.prediction.update(
+                    learning_confidence=gate_confidence,
+                    energy=predicted.energy - state.energy,
+                    hunger=predicted.hunger - state.hunger,
+                    fatigue=predicted.fatigue - state.fatigue,
+                )
+                if gate_mean is not None:
+                    clone.prediction["effect_observed"] = gate_mean
             adjusted.append(clone)
         selected = max(enumerate(adjusted), key=lambda pair: (pair[1].total, pair[0]))[1]
         reason = "integrated_bounded_utility"

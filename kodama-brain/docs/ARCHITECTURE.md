@@ -1,4 +1,4 @@
-# Python本番アーキテクチャ v0.4
+# Python本番アーキテクチャ v0.5
 
 ```mermaid
 flowchart TD
@@ -27,7 +27,7 @@ flowchart TD
 
 世界モデルは行動別の平均残差を縮小して加える。文脈条件付きモデルや校正済み確率分布ではない。3/5段beamは既知代謝と残差を反復する軽量な候補。毎段の行動可能性を再確認するが、未来の食料位置やユーザー反応は既知として与えない。未知の外生変化を予知できない。
 
-Pythonへの移行では、Rustと一致させる互換アルゴリズムと、改善候補を混ぜない。v0.2で保存形式をversion2へ変更し、現行はversion4。旧v1は明示変換。version2からRustへ逆変換は提供しない。JSONの既存要求field・action名は保つ。
+Pythonへの移行では、Rustと一致させる互換アルゴリズムと、改善候補を混ぜない。v0.2で保存形式をversion2へ変更し、現行はversion5。旧v1は明示変換。version2からRustへ逆変換は提供しない。JSONの既存要求field・action名は保つ。
 
 ## v0.3の認知階層と由来
 
@@ -78,3 +78,9 @@ flowchart LR
 ```
 
 本番63ファイル。Executiveを無効にすると既存のv03/KCE5経路を維持する。推奨Eはv03の信念・対象別世界モデル・睡眠再生にExecutiveを加えた構成。目的継続などは個別の比較用機能として実装し、実証されなかった組合せは推奨にしない。新しいOS/ファイル権限、実行器、ネットワーク機能を頭脳へ追加していない。
+
+## v0.5: 実行効果の学習と研究身体
+
+`learning/context_gate.py`は未知のsource×actionセルを誕生後のActionResultから作り、平均効果を既知生理効果へ掛けて別状態にも適用する。クリッピングされた7次元残差の直接転用と、既知Drive利益に重複するQの加算を、この実験系列では使わない。Executiveの本能利益と実使用残差を分離し、既存の強制安全マスクを最後にも検査する。旧方式はlegacyのまま残す。snapshot5が本人のセルを保存する。
+
+LabのQt描画/交流/EnvironmentObserver/FileGateway/LifeStoreは`lab/`の独立パッケージで、頭脳にはOS・ファイル・GUI依存を追加しない。JSON Linesの子プロセスと単一workerで接続する。private知識と匿名統計・公開boneを分離し、実際の描画/移動/許可ファイル操作の完了だけfeedbackする。正式製品UIとウィンドウ管理の責務は共有しない。
