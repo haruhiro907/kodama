@@ -1,4 +1,4 @@
-# v0.3 新生個体・本人復元・研究由来の仕様
+# v0.4 新生個体・本人復元・研究由来の仕様
 
 ## 初期状態の保証
 
@@ -50,7 +50,7 @@ python examples/persistent_life.py --directory /path/to/private-life --steps 2
 
 ## 旧snapshotと互換性
 
-新形式はversion3。version1/2には由来情報がないため、通常restoreでは拒否し、明示的な `allow_legacy=True` か既存load経路だけで移行する。`legacy_origin_unverified=True` と表示し、本人と出所をホストが確認する。旧研究用データを本番へ持ち込んではならない。移行を新生と呼ばない。旧Rustへ逆変換するAPIは提供しない。
+現行形式はversion4。version3は同じ設定の本人データを追加状態なしで移行する。version1/2には由来情報がないため、通常restoreでは拒否し、明示的な `allow_legacy=True` か既存load経路だけで移行する。`legacy_origin_unverified=True` と表示し、本人と出所をホストが確認する。旧研究用データを本番へ持ち込んではならない。移行を新生と呼ばない。旧Rustへ逆変換するAPIは提供しない。
 
 ## 自動検査
 

@@ -1,4 +1,4 @@
-# Python公開APIとJSONプロトコル v0.2
+# Python公開APIとJSONプロトコル v0.4
 
 Python3.12以上、macOS/Windowsで同じ `kodama.CognitiveEngine` を使う。本番起動は `kodama-brain serve` または `python -m kodama.integration.protocol serve`。Rustは比較・参照用で、Pythonの実行には不要。
 
@@ -40,7 +40,7 @@ ActionResultは一意なintent_id、success、0–1のeffectiveness。存在し�
 
 ## 保存・公開の互換性
 
-Python snapshotはversion3（v0.2の保存形式はversion2）。Rust v1の同じconfigを明示変換して復元できる。逆方向の変換は提供しない。configが異なるsnapshotや未知versionは拒否し、現在状態は保持する。新生個体への知識継承とは区別し、学習済みsnapshotを初期設定として配布しない。
+Python snapshotはversion4（v0.3は3、v0.2は2）。Rust v1の同じconfigを明示変換して復元できる。逆方向の変換は提供しない。configが異なるsnapshotや未知versionは拒否し、現在状態は保持する。新生個体への知識継承とは区別し、学習済みsnapshotを初期設定として配布しない。
 
 骨はformat=kce.bone/version1で公開許可語だけ、メモリアルは別。許可語が0なら骨も空。privateのsaveは全文を再構成し得る文字統計を含み、公開禁止。古いsnapshotへ巻き戻すと同じIDが再出現するため、外部実行レイヤーは個体ID+intent IDの永続重複防止台帳を持つ。
 
@@ -50,7 +50,7 @@ haruhiroブランチのSprint0は `Brain.choose()/reward()/tick_state()` を直�
 
 ## v0.3の追加と移行
 
-現在のsnapshotはversion3、JSON protocol_versionは0.3。旧0.1/0.2の要求も引き続き受け付ける。Observationに `reliability`（0–1、既定.75）を追加した。旧スコアモードはこの値を使わず、beliefを有効にした個体だけが利用する。欠測を `food_available=false` に変換せず、新しい観測がなければobserveを呼ばない。
+v0.3で導入した形式はsnapshot3、JSON protocol_version 0.3（現在は4/0.4）。旧0.1/0.2の要求も引き続き受け付ける。Observationに `reliability`（0–1、既定.75）を追加した。旧スコアモードはこの値を使わず、beliefを有効にした個体だけが利用する。欠測を `food_available=false` に変換せず、新しい観測がなければobserveを呼ばない。
 
 birth(config)、create_research(config)、restore(data,config,deceased_ids=...)、restore_research(data,research_config)、learn_bone(source_id,bone)、get_cognition()を追加。仕様・初期値・本人/研究由来の境界・死亡台帳・旧形式の扱いはNEWBORN_SPEC.mdを優先する。既存loadは復元として扱い、NEWBORNへ戻らない。死亡個体へのloadは拒否する。
 

@@ -1,4 +1,4 @@
-# KODAMA Cognitive Engine v0.3
+# KODAMA Cognitive Engine v0.4
 
 Python 3.12以上で動く、CPU・完全ローカルの認知エンジン。知識ゼロの個体が、観測・行動結果・読書・ユーザーの反応から生涯にわたり学びます。外部LLMや学習済みモデルを使わず、頭脳はActionIntentを返します。
 
@@ -27,25 +27,25 @@ python examples/persistent_life.py --directory ./private-life --new --steps 8
 python examples/persistent_life.py --directory ./private-life --steps 2
 ```
 
-目的選択と基本行動、可変長SMDP学習、観測信念、文脈接地、有限概念、対象別世界モデル、睡眠時再生を追加しました。既存APIの挙動を保つため、追加機構は既定falseです。調整で選定した構成は `experiments/configs/recommended-v03.json`。設定と遺伝子だけを含み、学習済みデータは含みません。利用時はホストで個体IDと許可対象を設定してください。
+v0.4はExecutive Controller、目的の中断・再開、指示の理解/実行の分離、有界な学習利用、変化検出、有限検索記憶、能動知覚を追加しました。追加機構は既定falseです。開発比較から選んだ構成Eは `experiments/configs/recommended-v04.json`。設定と遺伝子だけを含み、ホストが一意の個体IDと許可対象を設定して誕生させます。
 
-独立最終1,050試行では、選定構成の14生活環境平均Driveがv0.2 KCE-10から5.03%改善しました。一方、中断回数は増加し、長期の部分観測で課題が残ります。文脈接地は人工cueの推定を改善しましたが、実際の指示追従は約20%で、汎用の意味理解を示していません。
+独立20seed主比較と10seed×1万tickの長期評価を実施しました。長期の非緊急中断はv0.3の平均177.9回から103.2回へ減りましたが、v0.2の37.9回には届きません。通常Driveと生活全体の目的達成率は改善を実証できていません。共同指示学習や複雑な記憶方式にも負結果があり、すべてを推奨へ有効化していません。条件・区間・未回復件数はレポートを参照してください。
 
 - [未学習状態・誕生と復元の仕様](docs/NEWBORN_SPEC.md)
 - [実測レポートと限界](docs/EXPERIMENT_REPORT.md) / [進捗](docs/PROGRESS.md)
 - [コードの読み方](docs/CODE_GUIDE.md) / [数式](docs/ALGORITHMS.md)
-- [公開API・UI接続](docs/API.md) / [v0.3 Schema](schemas/kce-v0.3.schema.json)
+- [公開API・UI接続](docs/API.md) / [v0.4 Schema](schemas/kce-v0.4.schema.json)
 - [設計](docs/ARCHITECTURE.md) / [安全境界](docs/SECURITY.md)
-- [評価計画](docs/EVALUATION_PLAN_v03.md) / [v0.2保存レポート](docs/EXPERIMENT_REPORT_v02.md)
+- [v0.4評価計画](docs/EVALUATION_PLAN_v04.md) / [Executive設計](docs/EXECUTIVE_CONTROLLER.md) / [v0.3保存レポート](docs/EXPERIMENT_REPORT_v03.md)
 
-本番は `src/kodama/`、実行時依存はPydanticのみ。研究用依存は `[dev]` と `requirements-dev-v03.lock` に分離しています。Rustの起動は不要で、旧実装と結果は `legacy/rust/` に保存しています。Python346テスト、macOS/WindowsのCI、Rust1,350遷移対照、配布wheelへの研究データ混入検査を維持します。
+本番は `src/kodama/`、実行時依存はPydanticのみ。研究用依存は `[dev]` と `requirements-dev-v04.lock` に分離しています。Rustの起動は不要で、旧実装と結果は `legacy/rust/` に保存しています。Python381テスト、macOS/WindowsのCI、Rust1,350遷移対照、配布wheelへの研究データ混入検査を維持します。
 
 ```sh
 ruff check src tests examples experiments
 ruff format --check src tests examples experiments
 mypy src
 python experiments/benchmarks/parity.py legacy/rust/target/release/kce-cli
-python experiments/v03/analysis.py
+python experiments/v04/analyze.py
 ```
 
 使用済み最終seedを新モデルの最終評価に再利用しません。保存済み結果の集計は再実行できます。新しい研究は別の結果名・未使用seedを割り当て、最終前に設定とソースhashを固定してください。

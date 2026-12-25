@@ -43,8 +43,8 @@ PCに宿る人工生命体。
 - mainへの直接pushはしない。各自のブランチで開発し、
   統合して動く状態になったらmainへPRする
 - アジャイル：スプリントごとに動くものを確認する
-## taisei: KCE v0.3
+## taisei: KCE v0.4
 
 Python 3.12の認知エンジン、JSON接続、比較実験は [`kodama-brain/`](kodama-brain/README.md) にあります。Rust v0.1は比較用に保存しています。別ブランチのWindows UI試作は変更せず、接続契約と移行手順を [`docs/API.md`](kodama-brain/docs/API.md) に記載しています。
 
-v0.3は未学習の誕生・本人復元・研究個体を分離し、目的階層と信念、経験学習を追加しました。[新生個体仕様](kodama-brain/docs/NEWBORN_SPEC.md)と[独立最終評価・未達課題](kodama-brain/docs/EXPERIMENT_REPORT.md)を参照してください。通常のアプリ再起動では本人の経験を保持し、新しい個体の誕生時だけ初期化します。
+v0.4は未学習の誕生・本人復元・研究個体の分離を維持し、Executive制御、目的継続、指示調停、有限検索記憶などを比較しました。推奨は開発評価で選んだ統合構成で、改善しなかった機構は既定へ一括採用していません。[新生個体仕様](kodama-brain/docs/NEWBORN_SPEC.md)と[独立最終評価・未達課題](kodama-brain/docs/EXPERIMENT_REPORT.md)を参照してください。通常のアプリ再起動では本人の経験を保持し、新しい個体の誕生時だけ初期化します。

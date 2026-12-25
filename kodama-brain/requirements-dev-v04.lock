@@ -1,3 +1,4 @@
+# Research dependencies only. Install this checkout separately with pip install -e .
 annotated-types==0.8.0
 ast_serialize==0.13.1
 contourpy==1.4.0
@@ -5,7 +6,6 @@ cycler==0.12.1
 fonttools==4.69.1
 iniconfig==2.3.1
 kiwisolver==1.5.1
--e git+https://github.com/haruhiro907/kodama.git@bf91d7574839ed236d48c13b2c74953914891c59#egg=kodama_cognitive_engine&subdirectory=kodama-brain
 librt==0.17.0
 matplotlib==3.11.2
 mypy==2.5.0

@@ -12,5 +12,23 @@
   "wheel_no_knowledge_or_snapshots": true,
   "legacy_source_unchanged": true,
   "v03_archives_byte_identical": true,
-  "python": "3.12.5"
+  "python": "3.12.5",
+  "v04_ipc": "birth/get_executive protocol0.4 passed",
+  "legacy_original_files": 66,
+  "legacy_manifest": "all SHA256 values match",
+  "frozen_sources": "unchanged after final start",
+  "development_recommended": "E; genotype/config only, no learned state",
+  "initial_zero_knowledge_trials": 1350,
+  "zero_knowledge_fields": [
+    "vocabulary",
+    "experience_memories",
+    "action_learning_observations",
+    "world_learning_observations",
+    "grounding_entries",
+    "plan_entries",
+    "concepts",
+    "replay_records",
+    "belief_sources"
+  ],
+  "production_source_hashes_match_selection": true
 }

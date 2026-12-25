@@ -170,7 +170,10 @@ def changes():
                     )
                     if recovery
                     else None,
-                    false_alarms=sum(row["false_alarms"] for row in subset),
+                    false_alarms=sum(
+                        len(row["detections"]) if scenario == "stationary" else row["false_alarms"]
+                        for row in subset
+                    ),
                     detections=sum(len(row["detections"]) for row in subset),
                     detection_count=len(delays),
                     undetected=sum(value is None for value in delays),
@@ -222,7 +225,21 @@ def main():
             for key, value in read_json(RESULTS / f"performance-{name}.json").items()
             if key not in ["latencies_us", "source_hashes"]
         }
-        for name in ["v02", "v03", "E", "G", "GL", "selected", "stress"]
+        for name in [
+            "v02",
+            "v03",
+            "E",
+            "G",
+            "GL",
+            "I",
+            "C",
+            "L",
+            "M",
+            "P",
+            "M-fifo",
+            "selected",
+            "stress",
+        ]
     }
     # 記憶の生試行・語彙統計は別gzipに保存済み。集計を小さく保つ。
     memory = summary["memory"]
