@@ -1,1 +1,7 @@
-IyBLT0RBTUEg44OJ44OD44OI57W15a655ae/IOippuS9nAoKYXBwZWFyYW5jZV9zZWVkIOOBi+OCieS9k+ODu+iAs+ODu+ebruODu+WPo+OBruODkeODvOODhOOCkumBuOOCk+OBp+mHjeOBreOCi+ippuS9nOOBp+OBmeOAggrlkIzjgZggc2VlZCDjgafjga/lv4XjgZrlkIzjgZjlrrnlp7/jgavjgarjgorjgb7jgZnjgILjgZfjgZrjgY/lnovjga/ogLPjgarjgZfjg7vop6bop5Ljga7jgb/jgafjgZnjgIIKCuWun+ihjDogYHB5IG1haW4ucHkgNDJg77yIUGlsbG93IOOBjOW/heimgTogYHB5IC1tIHBpcCBpbnN0YWxsIFBpbGxvd2DvvIkKc2VlZCDjgpLnnIHnlaXjgZnjgovjgajjg6njg7Pjg4Djg6Djgavmsbrjgb7jgorjgb7jgZnjgIIK
+# KODAMA ドット絵容姿 試作
+
+appearance_seed から体・耳・目・口のパーツを選んで重ねる試作です。
+同じ seed では必ず同じ容姿になります。しずく型は耳なし・触角のみです。
+
+実行: `py main.py 42`（Pillow が必要: `py -m pip install Pillow`）
+seed を省略するとランダムに決まります。

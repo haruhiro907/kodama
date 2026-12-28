@@ -1,1 +1,37 @@
-IiIiYXBwZWFyYW5jZV9zZWVkIOOBi+OCieODieODg+ODiOe1teODkeODvOODhOOCkumBuOOCk+OBp+e1hOOBv+eri+OBpuOCi+ippuS9nOOAggrlrp/ooYw6IHB5IG1haW4ucHkgW3NlZWRdCnNlZWQg44KS55yB55Wl44GZ44KL44Go44Op44Oz44OA44Og44CC5ZCM44GYIHNlZWQg44Gn44Gv5b+F44Ga5ZCM44GY5a655ae/44Gr44Gq44KL44CCCiIiIgppbXBvcnQgcmFuZG9tLCBzeXMKZnJvbSBwYXRobGliIGltcG9ydCBQYXRoCmZyb20gUElMIGltcG9ydCBJbWFnZQoKQVNTRVRTID0gUGF0aChfX2ZpbGVfXykucGFyZW50IC8gImFzc2V0cyIKQk9ESUVTID0gWyJyb3VuZCIsICJ0YWxsIiwgIndpZGUiLCAiZHJvcCJdCkVBUlMgPSBbInJvdW5kIiwgInBvaW50eSIsICJkcm9vcHkiLCAiYW50ZW5uYSIsIE5vbmVdICAjIE5vbmUgPSDogLPjgarjgZcKRVlFUyA9IFsiYmlnIiwgImRvdCIsICJzbGVlcHkiLCAic3RhciJdCk1PVVRIUyA9IFsic21hbGwiLCAic21pbGUiLCAieWF3biJdCgpkZWYgY2hvb3NlX3BhcnRzKGFwcGVhcmFuY2Vfc2VlZDogaW50KSAtPiBkaWN0OgogICAgcm5nID0gcmFuZG9tLlJhbmRvbShhcHBlYXJhbmNlX3NlZWQpCiAgICBib2R5ID0gcm5nLmNob2ljZShCT0RJRVMpCiAgICAjIOOBl+OBmuOBj+Wei+OBr+iAs+OBjOa1ruOBj+OBn+OCgeOAgeiAs+OBquOBl+ODu+inpuinkuOBruOBvwogICAgZWFyID0gcm5nLmNob2ljZShbTm9uZSwgImFudGVubmEiXSkgaWYgYm9keSA9PSAiZHJvcCIgZWxzZSBybmcuY2hvaWNlKEVBUlMpCiAgICByZXR1cm4geyJib2R5IjogYm9keSwgImVhciI6IGVhciwgImV5ZSI6IHJuZy5jaG9pY2UoRVlFUyksICJtb3V0aCI6IHJuZy5jaG9pY2UoTU9VVEhTKX0KCmRlZiBidWlsZChhcHBlYXJhbmNlX3NlZWQ6IGludCkgLT4gSW1hZ2UuSW1hZ2U6CiAgICBwYXJ0cyA9IGNob29zZV9wYXJ0cyhhcHBlYXJhbmNlX3NlZWQpCiAgICBjYW52YXMgPSBJbWFnZS5uZXcoIlJHQkEiLCAoMjU2LCAyNTYpLCAoMCwgMCwgMCwgMCkpCiAgICBvcmRlciA9IFtdCiAgICBpZiBwYXJ0c1siZWFyIl06IG9yZGVyLmFwcGVuZChmImVhcl97cGFydHNbJ2VhciddfSIpCiAgICBvcmRlciArPSBbZiJib2R5X3twYXJ0c1snYm9keSddfSIsIGYiZXllX3twYXJ0c1snZXllJ119IiwgZiJtb3V0aF97cGFydHNbJ21vdXRoJ119IiwgIm1vdXRoX2NoZWVrIl0KICAgIGZvciBuYW1lIGluIG9yZGVyOgogICAgICAgIGNhbnZhcy5hbHBoYV9jb21wb3NpdGUoSW1hZ2Uub3BlbihBU1NFVFMgLyBmIntuYW1lfS5wbmciKSkKICAgIHJldHVybiBjYW52YXMKCmlmIF9fbmFtZV9fID09ICJfX21haW5fXyI6CiAgICBzZWVkID0gaW50KHN5cy5hcmd2WzFdKSBpZiBsZW4oc3lzLmFyZ3YpID4gMSBlbHNlIHJhbmRvbS5yYW5kcmFuZ2UoMioqMzEpCiAgICBwcmludCgiYXBwZWFyYW5jZV9zZWVkOiIsIHNlZWQsIGNob29zZV9wYXJ0cyhzZWVkKSkKICAgIG91dCA9IFBhdGgoX19maWxlX18pLnBhcmVudCAvIGYia29kYW1hX3tzZWVkfS5wbmciCiAgICBidWlsZChzZWVkKS5zYXZlKG91dCkKICAgIHByaW50KCJzYXZlZDoiLCBvdXQpCg==
+"""appearance_seed からドット絵パーツを選んで組み立てる試作。
+実行: py main.py [seed]
+seed を省略するとランダム。同じ seed では必ず同じ容姿になる。
+"""
+import random, sys
+from pathlib import Path
+from PIL import Image
+
+ASSETS = Path(__file__).parent / "assets"
+BODIES = ["round", "tall", "wide", "drop"]
+EARS = ["round", "pointy", "droopy", "antenna", None]  # None = 耳なし
+EYES = ["big", "dot", "sleepy", "star"]
+MOUTHS = ["small", "smile", "yawn"]
+
+def choose_parts(appearance_seed: int) -> dict:
+    rng = random.Random(appearance_seed)
+    body = rng.choice(BODIES)
+    # しずく型は耳が浮くため、耳なし・触角のみ
+    ear = rng.choice([None, "antenna"]) if body == "drop" else rng.choice(EARS)
+    return {"body": body, "ear": ear, "eye": rng.choice(EYES), "mouth": rng.choice(MOUTHS)}
+
+def build(appearance_seed: int) -> Image.Image:
+    parts = choose_parts(appearance_seed)
+    canvas = Image.new("RGBA", (256, 256), (0, 0, 0, 0))
+    order = []
+    if parts["ear"]: order.append(f"ear_{parts['ear']}")
+    order += [f"body_{parts['body']}", f"eye_{parts['eye']}", f"mouth_{parts['mouth']}", "mouth_cheek"]
+    for name in order:
+        canvas.alpha_composite(Image.open(ASSETS / f"{name}.png"))
+    return canvas
+
+if __name__ == "__main__":
+    seed = int(sys.argv[1]) if len(sys.argv) > 1 else random.randrange(2**31)
+    print("appearance_seed:", seed, choose_parts(seed))
+    out = Path(__file__).parent / f"kodama_{seed}.png"
+    build(seed).save(out)
+    print("saved:", out)
