@@ -1,4 +1,5 @@
 """容姿生成デモ：ランダムな個体を12体並べて見る。実行: py main.py"""
+import random
 import time
 import tkinter as tk
 
@@ -20,7 +21,8 @@ class Demo:
         self.tick()
 
     def regenerate(self):
-        self.apps = [generate_appearance() for _ in range(COLS * ROWS)]
+        # デモ表示用の仮seedは呼び出し側で決めて渡す（本番では Genome.appearance_seed を渡す）
+        self.apps = [generate_appearance(random.randrange(1_000_000_000)) for _ in range(COLS * ROWS)]
 
     def tick(self):
         self.canvas.delete("all")
@@ -29,7 +31,9 @@ class Demo:
             cx = (i % COLS) * CELL + CELL // 2
             cy = (i // COLS) * CELL + CELL // 2
             draw_creature(self.canvas, cx, cy, app, t=t + i)
-            self.canvas.create_text(cx, cy + 58, text=f"seed {app.seed}", fill="#ffffff", font=("", 9))
+            self.canvas.create_text(
+                cx, cy + 58, text=f"appearance_seed {app.appearance_seed}", fill="#ffffff", font=("", 9)
+            )
         self.root.after(50, self.tick)
 
 
