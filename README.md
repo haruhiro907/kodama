@@ -1,5 +1,50 @@
-# KODAMA appearance reference
+# KODAMA
 
-`appearance-reference.jpg.b64.txt` is base64-encoded JPEG. Decode with: `base64 -d appearance-reference.jpg.b64.txt > appearance-reference.jpg`
+PCに宿る人工生命体。
 
-Image: amoeba-like irregular coarse pixel creatures, each differing in outline, color, pattern, eyes, arms and legs.
+土地を与える。知識ゼロから言葉と行動を学ぶ。
+
+## これは何か
+
+通常のデスクトップの一部に透明レイヤーを表示し、その土地（なわばり）で
+人工生命体が自律して生きるアプリです。指示チャットはありません。
+人間ができるのは、褒める・注意する・本を置く、といった刺激と報酬だけ。
+生命体は自分の内部状態（疲労・退屈・信頼など）から行動を選びます。
+
+外部LLMは使いません。知識も経験もゼロから学びます。
+
+- **言葉**：文字n-gram。読んだ文章だけから覚え、片言を話す
+- **行動**：文脈付きバンディット。褒められた行動は増え、注意された行動は減る
+- **意思決定**：Utility AI。`U = B(本能) + λQ(学習) − C(コスト)`
+- **性格**：シードから決まる遺伝子係数。同じ遺伝子でも、別IDと異なる生活経験を持つ個体を作れる
+- **ランダムさ**：ε-greedy探索。最初は多め、経験が増えると減る
+
+文章は主食ではなく「本」。成長は時間・睡眠・遊び・交流から生まれます。
+
+## 現在の状態
+
+技育CAMP Vol.8（キックオフ 2026-12-23、決勝 2027-01-09）で開発中。
+スプリント0（技術実証）の段階です。
+
+- Windows：透明・最前面レイヤー＋選択的クリック透過を実証済み（メモリ約12MB）
+- 頭脳試作：学習前後で行動選択率が変わることを数字で確認済み
+- 統合試作：頭脳が生命体を動かし、褒める／注意する／本を置くで関われる
+- Mac側実証・アイコン実移動・技術決定は進行中
+
+## 構成
+
+- `brain/` 頭脳（n-gram、バンディット、Utility AI）
+- `windows/` Windows側の表示・OS連携
+- `macos/` Mac側の表示・OS連携
+- `docs/` 計画・決定事項
+
+## 開発ルール
+
+- mainへの直接pushはしない。各自のブランチで開発し、
+  統合して動く状態になったらmainへPRする
+- アジャイル：スプリントごとに動くものを確認する
+## taisei: KCE v0.4
+
+Python 3.12の認知エンジン、JSON接続、比較実験は [`kodama-brain/`](kodama-brain/README.md) にあります。Rust v0.1は比較用に保存しています。別ブランチのWindows UI試作は変更せず、接続契約と移行手順を [`docs/API.md`](kodama-brain/docs/API.md) に記載しています。
+
+v0.4は未学習の誕生・本人復元・研究個体の分離を維持し、Executive制御、目的継続、指示調停、有限検索記憶などを比較しました。推奨は開発評価で選んだ統合構成で、改善しなかった機構は既定へ一括採用していません。[新生個体仕様](kodama-brain/docs/NEWBORN_SPEC.md)と[独立最終評価・未達課題](kodama-brain/docs/EXPERIMENT_REPORT.md)を参照してください。通常のアプリ再起動では本人の経験を保持し、新しい個体の誕生時だけ初期化します。
